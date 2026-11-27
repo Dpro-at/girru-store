@@ -89,7 +89,23 @@
           }
         ],
         "sha256": "085ccfddeefc0477921bbf28da61256527ce3c37bbe21a801bfb737959109ced"
-      }
+      },
+      "images": [
+        {
+          "path": "apps/agent-connect/media/cover-v1.jpg",
+          "sha256": "23772191d6eaea41568cfaf66f1089aca1d8e824706fc13348da6bf63ea624a3",
+          "size": 132206,
+          "type": "image/jpeg",
+          "alt": "A golden Girru mascot coordinating messaging services with purple teammates."
+        },
+        {
+          "path": "apps/agent-connect/media/screenshot-workspace-v1.png",
+          "sha256": "4bd9a01f343e973baaa6c428ee63ccac6f8a74dd5b892797ee414511d90e7ca6",
+          "size": 160608,
+          "type": "image/png",
+          "alt": "Actual Girru Agent Connect screenshot: Telegram setup in a separate local demo workspace. No account keys or trusted sender IDs have been entered."
+        }
+      ]
     },
     {
       "id": "browser",
@@ -162,7 +178,23 @@
           }
         ],
         "sha256": "7b198bdeaa5438baba279530d05a64d6472d33071710ea6e709a8341d2e1c975"
-      }
+      },
+      "images": [
+        {
+          "path": "apps/browser/media/cover-v1.jpg",
+          "sha256": "9261735461cd081eb80a8799364c68f2ea5e6acf6f5b732fe46a390bb24a469f",
+          "size": 128143,
+          "type": "image/jpeg",
+          "alt": "Girru mascots researching with a sculptural purple browser window."
+        },
+        {
+          "path": "apps/browser/media/screenshot-new-tab-v1.png",
+          "sha256": "a66a1e12712196262e5981e279fcde49c93d96da12292fe7d89dc7eab5e30878",
+          "size": 17269,
+          "type": "image/png",
+          "alt": "Actual Girru Browser screenshot: the new-tab page in a separate local browser profile, without importing personal browsing data."
+        }
+      ]
     },
     {
       "id": "code",
@@ -213,7 +245,23 @@
             "size": 453098780
           }
         }
-      }
+      },
+      "images": [
+        {
+          "path": "apps/code/media/cover-v1.jpg",
+          "sha256": "97633e3a895d5bc69951f8777e79989f4bf217fc1d4dcee6f52a6354644ed4aa",
+          "size": 129570,
+          "type": "image/jpeg",
+          "alt": "Girru mascots collaborating around a sculptural purple code editor."
+        },
+        {
+          "path": "apps/code/media/screenshot-editor-v1.png",
+          "sha256": "d9ae8c001f4c4aff64bd92841986c37754eb6fab08188cf539af51c7f1dca045",
+          "size": 81324,
+          "type": "image/png",
+          "alt": "Actual Code 1.0.1 editor screenshot with a local example TypeScript project."
+        }
+      ]
     },
     {
       "id": "genvr",
@@ -478,7 +526,23 @@
           }
         ],
         "sha256": "8c87ce5cce36f9ab1e0ec9b9b9fa45b768605d8815301772bb7951d9f4e1c198"
-      }
+      },
+      "images": [
+        {
+          "path": "apps/seo/media/cover-v1.jpg",
+          "sha256": "9d3cdfd46f3abcd78741e419e9b411e7596bc32228bd1c79aa52cdeba739f35a",
+          "size": 134676,
+          "type": "image/jpeg",
+          "alt": "Girru mascots planning content around a calendar and campaign desk."
+        },
+        {
+          "path": "apps/seo/media/screenshot-workspace-v1.png",
+          "sha256": "faff69eabf17aabb989c1e0039a81daae067f6ecf64ff1986c2eccb0423c1321",
+          "size": 71194,
+          "type": "image/png",
+          "alt": "Marketing interface screenshot: the original application component connected to a separate real Girru backend, showing its account connection screen with no connected marketing account."
+        }
+      ]
     },
     {
       "id": "terminal",
@@ -502,7 +566,23 @@
       ],
       "pricing": {
         "model": "free"
-      }
+      },
+      "images": [
+        {
+          "path": "apps/terminal/media/cover-v1.jpg",
+          "sha256": "40861137f18be0aebbe4480d71e814d2e6c8a7bfa26a8e4715b6637ec054c286",
+          "size": 90432,
+          "type": "image/jpeg",
+          "alt": "A golden and purple Girru mascot beside a sculptural command prompt."
+        },
+        {
+          "path": "apps/terminal/media/screenshot-workspace-v1.png",
+          "sha256": "d1cf18c077084231be68a74a4c15b3420079e07ab175bbef76fbcc517e486cbf",
+          "size": 47480,
+          "type": "image/png",
+          "alt": "Actual Girru Terminal screenshot: a real local shell running a small example Node.js task list in a separate demonstration workspace."
+        }
+      ]
     },
     {
       "id": "waf-security",
@@ -726,7 +806,23 @@
           }
         ],
         "sha256": "88b2c8b79b293e65e73a316ebee97c3c01879bbf22012c9c2e39854861c0496d"
-      }
+      },
+      "images": [
+        {
+          "path": "apps/waf-security/media/cover-v1.jpg",
+          "sha256": "12db09b2b7f184ae706e6a28cdc7263ec7224aa60394bdaeb390b74d395e69b8",
+          "size": 123360,
+          "type": "image/jpeg",
+          "alt": "Girru mascots inspecting a purple shield and monitoring panel."
+        },
+        {
+          "path": "apps/waf-security/media/screenshot-workspace-v1.png",
+          "sha256": "bbb8d3c6c09d3078050f9d925264efed8a5ecaa2c1f6a6a1b894ad5dbaa50260",
+          "size": 53067,
+          "type": "image/png",
+          "alt": "Security interface screenshot: the original published application UI connected to a separate real Girru backend, showing Add server in an empty demo workspace. No targets were added and no scans were run."
+        }
+      ]
     },
     {
       "id": "activity-coaching",

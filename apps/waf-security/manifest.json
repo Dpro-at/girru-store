@@ -24,5 +24,15 @@
   "pricing": {
     "model": "free"
   },
-  "hidden": false
+  "hidden": false,
+  "images": [
+    {
+      "src": "media/cover-v1.jpg",
+      "alt": "Girru mascots inspecting a purple shield and monitoring panel."
+    },
+    {
+      "src": "media/screenshot-workspace-v1.png",
+      "alt": "Security interface screenshot: the original published application UI connected to a separate real Girru backend, showing Add server in an empty demo workspace. No targets were added and no scans were run."
+    }
+  ]
 }

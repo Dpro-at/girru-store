@@ -20,5 +20,15 @@
   ],
   "pricing": {
     "model": "free"
-  }
+  },
+  "images": [
+    {
+      "src": "media/cover-v1.jpg",
+      "alt": "A golden Girru mascot coordinating messaging services with purple teammates."
+    },
+    {
+      "src": "media/screenshot-workspace-v1.png",
+      "alt": "Actual Girru Agent Connect screenshot: Telegram setup in a separate local demo workspace. No account keys or trusted sender IDs have been entered."
+    }
+  ]
 }

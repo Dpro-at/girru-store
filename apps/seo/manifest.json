@@ -25,5 +25,15 @@
   "pricing": {
     "model": "free"
   },
-  "hidden": false
+  "hidden": false,
+  "images": [
+    {
+      "src": "media/cover-v1.jpg",
+      "alt": "Girru mascots planning content around a calendar and campaign desk."
+    },
+    {
+      "src": "media/screenshot-workspace-v1.png",
+      "alt": "Marketing interface screenshot: the original application component connected to a separate real Girru backend, showing its account connection screen with no connected marketing account."
+    }
+  ]
 }

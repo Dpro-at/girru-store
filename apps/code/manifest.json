@@ -45,5 +45,15 @@
         "size": 453098780
       }
     }
-  }
+  },
+  "images": [
+    {
+      "src": "media/cover-v1.jpg",
+      "alt": "Girru mascots collaborating around a sculptural purple code editor."
+    },
+    {
+      "src": "media/screenshot-editor-v1.png",
+      "alt": "Actual Code 1.0.1 editor screenshot with a local example TypeScript project."
+    }
+  ]
 }

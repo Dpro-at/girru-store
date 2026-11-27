@@ -22,5 +22,15 @@
   ],
   "pricing": {
     "model": "free"
-  }
+  },
+  "images": [
+    {
+      "src": "media/cover-v1.jpg",
+      "alt": "Girru mascots researching with a sculptural purple browser window."
+    },
+    {
+      "src": "media/screenshot-new-tab-v1.png",
+      "alt": "Actual Girru Browser screenshot: the new-tab page in a separate local browser profile, without importing personal browsing data."
+    }
+  ]
 }
