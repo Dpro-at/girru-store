@@ -265,7 +265,36 @@
             "size": 181646087
           }
         }
-      }
+      },
+      "iconImage": {
+        "path": "apps/genvr/media/icon.gif",
+        "sha256": "5e1dcfb8311888c27f8d3a566fa027d0eb15075b9f6b0c62cee81f2e4511151c",
+        "size": 66476,
+        "type": "image/gif"
+      },
+      "images": [
+        {
+          "path": "apps/genvr/media/cover.jpg",
+          "sha256": "2ee4d3d4bc3967602d8c13677d1f6ed11699ae7980317c81f1a248579a5e7011",
+          "size": 351240,
+          "type": "image/jpeg",
+          "alt": "GenVR World SDK cover with illustrated voxel, stylized 3D and realistic environments, by Dpro."
+        },
+        {
+          "path": "apps/genvr/media/worlds.jpg",
+          "sha256": "7df8660a9d330f33a33f7fd77fa3c9fa96e31aa513b839b5de028724d00470de",
+          "size": 525879,
+          "type": "image/jpeg",
+          "alt": "World-building artwork showing a river connecting a voxel village, a stylized bridge and a realistic alpine forest."
+        },
+        {
+          "path": "apps/genvr/media/icon.gif",
+          "sha256": "5e1dcfb8311888c27f8d3a566fa027d0eb15075b9f6b0c62cee81f2e4511151c",
+          "size": 66476,
+          "type": "image/gif",
+          "alt": "Animated GenVR globe icon."
+        }
+      ]
     },
     {
       "id": "seo",

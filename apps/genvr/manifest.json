@@ -46,5 +46,20 @@
         "size": 181646087
       }
     }
-  }
+  },
+  "iconImage": "media/icon.gif",
+  "images": [
+    {
+      "src": "media/cover.jpg",
+      "alt": "GenVR World SDK cover with illustrated voxel, stylized 3D and realistic environments, by Dpro."
+    },
+    {
+      "src": "media/worlds.jpg",
+      "alt": "World-building artwork showing a river connecting a voxel village, a stylized bridge and a realistic alpine forest."
+    },
+    {
+      "src": "media/icon.gif",
+      "alt": "Animated GenVR globe icon."
+    }
+  ]
 }

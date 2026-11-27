@@ -16,6 +16,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - name: Check media paths, formats and limits
+        run: node --test scripts/tests/catalog-media.test.mjs
       - name: Every manifest is valid and index.json is up to date
         run: node scripts/build-index.mjs --check
 

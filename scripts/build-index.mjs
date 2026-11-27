@@ -4,6 +4,7 @@
 // an item that passes here shows in the Store. `--check` fails if index.json is out of date.
 // Node 20+, no packages.
 import fs from 'node:fs';
+import {readCatalogMedia} from './catalog-media.mjs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 
@@ -11,7 +12,7 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const KINDS = { apps: 'app', mcp: 'mcp', skills: 'skill', specialties: 'specialty' };
 const CATEGORIES = ['marketing', 'sales', 'developer', 'worlds', 'trading', 'productivity', 'more'];
 const PRICING = ['free']; // later: 'one-time', 'subscription' (paid apps, not open yet)
-const FIELDS = ['id', 'kind', 'name', 'summary', 'description', 'icon', 'maker', 'version', 'updated', 'category', 'permissions', 'worksWith', 'languages', 'pricing', 'runtime', 'hidden'];
+const FIELDS = ['id', 'kind', 'name', 'summary', 'description', 'icon', 'maker', 'version', 'updated', 'category', 'permissions', 'worksWith', 'languages', 'pricing', 'runtime', 'hidden', 'iconImage', 'images'];
 const ID = /^(?=[a-z0-9-]{1,64}$)[a-z0-9]+(?:-[a-z0-9]+)*$/; // no "--": app table prefixes never overlap
 const ICON = /^[a-z][a-z-]{0,39}$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -140,6 +141,7 @@ function readItem(folder, dir) {
     pricing: { model: m.pricing.model },
     ...(pkg ? { package: pkg } : {}),
     ...(runtime ? { runtime } : {}),
+    ...readCatalogMedia(ROOT,folder,dir,m),
   };
   return m.hidden===true?null:item;
 }
