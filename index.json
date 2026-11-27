@@ -10,6 +10,7 @@
         "browser",
         "code",
         "genvr",
+        "seo",
         "terminal",
         "waf-security"
       ]
@@ -18,6 +19,7 @@
       "id": "new",
       "title": "New in the store",
       "items": [
+        "seo",
         "waf-security",
         "agent-connect",
         "browser",
@@ -28,8 +30,7 @@
         "accountant",
         "activity-and-habits-coach",
         "activity-coaching",
-        "ai-application-developer",
-        "ai-application-engineering"
+        "ai-application-developer"
       ]
     }
   ],
@@ -264,6 +265,176 @@
             "size": 181646087
           }
         }
+      }
+    },
+    {
+      "id": "seo",
+      "kind": "app",
+      "source": "girru",
+      "name": "Marketing",
+      "summary": "Connect SEO Agent reports and approved social publishing.",
+      "description": "Connect your existing SEO Agent account using OAuth. Read its sites and Search Console reports, view social connections, and prepare explicitly approved social posts through its MCP tools. Publishing requires separate permission, host configuration and platform approval. Existing local SEO records are preserved. No account connection or publication happens when adding the app.",
+      "icon": "search",
+      "maker": "Girru",
+      "verified": true,
+      "version": "1.2.2",
+      "updated": "2026-11-27",
+      "category": "marketing",
+      "permissions": [
+        "Connects only to SEO Agent, and to a local development origin only when the operator explicitly enables it",
+        "Stores each user's SEO Agent OAuth connection encrypted through Girru",
+        "Reads selected-workspace website reports and social connection status",
+        "Adds optional publication tools requiring per-call approval and explicit SEO Agent write permission"
+      ],
+      "worksWith": [
+        "SEO Agent",
+        "agent-connect-dpro"
+      ],
+      "languages": [
+        "English"
+      ],
+      "pricing": {
+        "model": "free"
+      },
+      "package": {
+        "files": [
+          {
+            "path": "README.md",
+            "sha256": "1bb242cfcecc8cedd8e69fa5c7bd4d47978b92985277af2346cc25ff37f2f3e5",
+            "size": 5567
+          },
+          {
+            "path": "agentplayer.plugin.json",
+            "sha256": "518b7df177e4d437486afebfdfc41aaf305bc7e0b37a49bcd6c382f0f9f1a58a",
+            "size": 610
+          },
+          {
+            "path": "index.js",
+            "sha256": "1edc9e3d3bb29fe931772f4f045c76018fe3fa8edbee2c9bc0b05246662ee38c",
+            "size": 3195
+          },
+          {
+            "path": "migrations/001_seo_core.sql",
+            "sha256": "ee078ee16d60b6a0532cffcf6cc9e72364996efe97736ce1cccfa19e706c77ea",
+            "size": 3242
+          },
+          {
+            "path": "migrations/002_search_console.sql",
+            "sha256": "056347229fe40a13a7350e0418739c766c09071202601e446d151c854f149177",
+            "size": 1587
+          },
+          {
+            "path": "migrations/003_settings.sql",
+            "sha256": "54182d62e6eb4500e61170b8fdba83b74aabab90269ab0c310d0d71b334e454e",
+            "size": 968
+          },
+          {
+            "path": "src/marketing-runtime.js",
+            "sha256": "fc3b67ae011f3fcd04e7abac6771282db7edb266710722a0c83c91e36ed0c369",
+            "size": 2523
+          },
+          {
+            "path": "src/marketing.js",
+            "sha256": "76d45bc2dfa673fcbfb6c1a3e309f07966c34828dd1f69281ba4eb56934d207c",
+            "size": 12131
+          },
+          {
+            "path": "src/oauth.js",
+            "sha256": "6568fc51b17235d40a76857dba4327841aca31228b1a396053f8f4ee3e1b57ee",
+            "size": 9484
+          },
+          {
+            "path": "src/routes.js",
+            "sha256": "1506d382a4a94c0074d9ee696fa1fa0cd127e6b6bafb900bd559e93842fbb978",
+            "size": 13153
+          },
+          {
+            "path": "src/scrapers/base.js",
+            "sha256": "dc30a979c535224c47d7094f724c0f976d6a528e0ae671d08cc0126acd82625e",
+            "size": 2900
+          },
+          {
+            "path": "src/scrapers/hasdata.js",
+            "sha256": "fe92d65dbd978e373f69695e49578c928d7632a8e05158a4c2828f9a70d96ca7",
+            "size": 1205
+          },
+          {
+            "path": "src/scrapers/index.js",
+            "sha256": "f55ca6841a0984f2a342dd41b96a2556adc700ad547ee85d4ce967d9baaee37e",
+            "size": 3136
+          },
+          {
+            "path": "src/scrapers/scrapingant.js",
+            "sha256": "557c107e7a3de28b52a0bc3217a2fff7b0e58196011dd9cc4ea02c8dedd50604",
+            "size": 1560
+          },
+          {
+            "path": "src/scrapers/scrapingrobot.js",
+            "sha256": "b7476f9746b4a7303efb43b9793b255bddec0662de404713ac042a86fe3c0e41",
+            "size": 1620
+          },
+          {
+            "path": "src/scrapers/searchapi.js",
+            "sha256": "4ef655a9e6780d7214ef45f1df65f11580b4a749eda8c9d213f1a4cd2b9c2d04",
+            "size": 1128
+          },
+          {
+            "path": "src/scrapers/serpapi.js",
+            "sha256": "e863570f4e8bae2bfd4fc394ad67246dc5922267c713ca7486dda28f75c72ba0",
+            "size": 1090
+          },
+          {
+            "path": "src/scrapers/serper.js",
+            "sha256": "539a5d76891ad482caf34df71b296a0ccc4580da8daa847f277a86ee7037baf2",
+            "size": 1112
+          },
+          {
+            "path": "src/scrapers/serply.js",
+            "sha256": "816bc4dac4fc10bfb87b289b1eac6acc8fc1f6944cc7cab6b2f89428d7ca955e",
+            "size": 1074
+          },
+          {
+            "path": "src/scrapers/spaceserp.js",
+            "sha256": "2ad4b40d7467f6df2eb7319a6383ae5fc95dac372b2d2480e4948a443d8486e0",
+            "size": 1036
+          },
+          {
+            "path": "src/scrapers/valueserp.js",
+            "sha256": "3f084a494379e101eb5777e54fb07439dbac38696ea0ffcd5b1e41d5e327e8f3",
+            "size": 1078
+          },
+          {
+            "path": "src/services/ai-service.js",
+            "sha256": "47e8500c436e7f69db60a14b94903466b59a44df67716a73f04e772ce0acfd11",
+            "size": 2328
+          },
+          {
+            "path": "src/services/gsc-service.js",
+            "sha256": "bd201518092d3c0d41e41214c1f1ed84dc20ca16970248e82833306d1e9a2318",
+            "size": 2278
+          },
+          {
+            "path": "src/services/scraper-service.js",
+            "sha256": "366915ec5db192daff6ace04a625d66a5413b8f2f0ba350c6645a64dcc8040fd",
+            "size": 10370
+          },
+          {
+            "path": "src/services/wordpress-service.js",
+            "sha256": "28be3f9405a36255e4ee399aa61760385f3c9b4abfd748463f7d7f6d3c0332e0",
+            "size": 1467
+          },
+          {
+            "path": "src/tools.js",
+            "sha256": "39fd9924ac4ff4e465c160f38bcf072a14c9ef47e5cbaa34b1a14f9a8323d1bf",
+            "size": 14026
+          },
+          {
+            "path": "src/utils/countries.js",
+            "sha256": "ed4fc01c16230e33765e180b69fd5fa93b887c643f66ca2772165c2557f9fbdb",
+            "size": 1790
+          }
+        ],
+        "sha256": "8c87ce5cce36f9ab1e0ec9b9b9fa45b768605d8815301772bb7951d9f4e1c198"
       }
     },
     {

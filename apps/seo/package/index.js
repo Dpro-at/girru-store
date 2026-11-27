@@ -22,8 +22,8 @@ const __dirname = dirname(__filename);
 
 export default {
   id: 'seo',
-  name: 'SEO Keyword Tracker & Analytics',
-  version: '1.1.0',
+  name: 'Marketing',
+  version: '1.2.2',
 
   /**
    * Register extension on startup
@@ -44,8 +44,16 @@ export default {
       api.registerRoutes(registerSeoRoutes);
 
       // Register OAuth routes
-      const { registerOAuthRoutes } = await import('./src/oauth.js');
-      api.registerRoutes(registerOAuthRoutes);
+      try {
+        const { registerOAuthRoutes } = await import('./src/oauth.js');
+        api.registerRoutes(registerOAuthRoutes);
+      } catch (error) {
+        if (!['ERR_MODULE_NOT_FOUND', 'MODULE_NOT_FOUND'].includes(error.code) || !error.message.includes('src/credentials/index.js')) throw error;
+        api.log('warn', 'Legacy direct Google connection is unavailable on this host. Use the Marketing SEO Agent connection; existing records are preserved.');
+      }
+
+      const { registerMarketing } = await import('./src/marketing-runtime.js');
+      await registerMarketing(api);
 
       // 3. Register AI tools
       api.log('info', '[SEO] Registering AI tools...');
@@ -67,7 +75,10 @@ export default {
    */
   async onDisable(api) {
     // Unregister all SEO tools
+    const { MARKETING_TOOL_MAP } = await import('./src/marketing.js');
     const toolNames = [
+      ...Object.keys(MARKETING_TOOL_MAP),
+      'marketing_connection',
       'seo_track_keyword',
       'seo_analyze_serp',
       'seo_research_keywords',

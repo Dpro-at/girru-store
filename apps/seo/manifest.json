@@ -1,23 +1,23 @@
 {
   "id": "seo",
   "kind": "app",
-  "name": "SEO",
-  "summary": "Track your keyword rankings and competitors.",
-  "description": "Track where your sites rank for the keywords you choose, per device and country, and follow your competitors' positions. Search results come from the search APIs you add a key for (Serper, SerpApi and seven others). Connect Google Search Console with a read-only Google sign-in. Gives your agents SEO tools when you allow them.",
+  "name": "Marketing",
+  "summary": "Connect SEO Agent reports and approved social publishing.",
+  "description": "Connect your existing SEO Agent account using OAuth. Read its sites and Search Console reports, view social connections, and prepare explicitly approved social posts through its MCP tools. Publishing requires separate permission, host configuration and platform approval. Existing local SEO records are preserved. No account connection or publication happens when adding the app.",
   "icon": "search",
   "maker": "Girru",
-  "version": "1.1.0",
-  "updated": "2026-10-30",
+  "version": "1.2.2",
+  "updated": "2026-11-27",
   "category": "marketing",
   "permissions": [
-    "Sends the keywords you track to the search APIs you add a key for",
-    "Reads the search API keys you save in Girru's credentials",
-    "Connects Google Search Console with read-only access, only when you choose to",
-    "Keeps your sites, keywords and rankings in its own tables",
-    "Adds SEO tools that agents can use once you allow them"
+    "Connects only to SEO Agent, and to a local development origin only when the operator explicitly enables it",
+    "Stores each user's SEO Agent OAuth connection encrypted through Girru",
+    "Reads selected-workspace website reports and social connection status",
+    "Adds optional publication tools requiring per-call approval and explicit SEO Agent write permission"
   ],
   "worksWith": [
-    "Google Search Console"
+    "SEO Agent",
+    "agent-connect-dpro"
   ],
   "languages": [
     "English"
@@ -25,5 +25,5 @@
   "pricing": {
     "model": "free"
   },
-  "hidden": true
+  "hidden": false
 }
