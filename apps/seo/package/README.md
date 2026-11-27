@@ -74,3 +74,5 @@ local-only drafts per Girru user and OAuth connection. Publication, scheduling,
 provider mutations and media upload remain disabled in this integration. The host
 uses the package's editor/previews/account view, without demo fixtures. Marketing
 can also be opened and pinned from My apps/the footer after installation.
+
+Continuation: [Marketing integration handoff](../../../docs/MARKETING_HANDOFF.md).

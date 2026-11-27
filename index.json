@@ -300,8 +300,8 @@
         "files": [
           {
             "path": "README.md",
-            "sha256": "fd8858bbf67772a9803061363d6822423c06f0634ed1001448a92892a6fe123d",
-            "size": 5483
+            "sha256": "1bb242cfcecc8cedd8e69fa5c7bd4d47978b92985277af2346cc25ff37f2f3e5",
+            "size": 5567
           },
           {
             "path": "agentplayer.plugin.json",
@@ -434,7 +434,7 @@
             "size": 1790
           }
         ],
-        "sha256": "97ef742982fcb2d0c3466d430e96c40f0811b0022674c351f3bc03ece4df3f1f"
+        "sha256": "8c87ce5cce36f9ab1e0ec9b9b9fa45b768605d8815301772bb7951d9f4e1c198"
       }
     },
     {
