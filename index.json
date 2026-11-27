@@ -281,6 +281,20 @@
           "alt": "GenVR World SDK cover with illustrated voxel, stylized 3D and realistic environments, by Dpro."
         },
         {
+          "path": "apps/genvr/media/studio-voxel.jpg",
+          "sha256": "e9a1e179ab15d9597c3c016be72aa8b6c701dfb7e70dd040d0ba60f3ec3db506",
+          "size": 198656,
+          "type": "image/jpeg",
+          "alt": "Actual GenVR Studio 0.3.0-preview.22 screenshot: Build tools, a voxel starter world with a lake and robot, and the Properties panel."
+        },
+        {
+          "path": "apps/genvr/media/studio-library.jpg",
+          "sha256": "6e5641952a795daeda248bf1d0753c6649039329f1f854797b291621dd5e13a3",
+          "size": 229310,
+          "type": "image/jpeg",
+          "alt": "Actual GenVR Studio 0.3.0-preview.22 screenshot: the Items library with voxel trees, rocks, furniture and buildings beside the world viewport."
+        },
+        {
           "path": "apps/genvr/media/worlds.jpg",
           "sha256": "7df8660a9d330f33a33f7fd77fa3c9fa96e31aa513b839b5de028724d00470de",
           "size": 525879,
