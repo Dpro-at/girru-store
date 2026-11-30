@@ -10,7 +10,7 @@ Browser is drawn by Girru inside its own window, with one engine for the owner a
 
 ## Actions
 
-`navigate`, `back`, `snapshot`, `click`, `type`, `fill`, `hover`, `key`, `select`, `screenshot`, `wait`, `tabs`, plus `start_shortcuts` and `bookmarks` for the owner's start page and bookmarks bar. The last two change anything only after the owner agrees in Girru.
+`navigate`, `back`, `snapshot`, `click`, `type`, `fill`, `hover`, `key`, `select`, `screenshot`, `wait`, `tabs`, plus `start_shortcuts` and `bookmarks` for the owner's start page and bookmarks bar (changes only after the owner agrees in Girru), and `rules`, which reads the agent's own Browser rules set by the owner in Settings › Apps › Browser › Agents and work (sign-ins, sites, what it must ask about). Agents cannot change their rules.
 
 ## Boundaries
 

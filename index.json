@@ -148,8 +148,8 @@
           },
           {
             "path": "index.js",
-            "sha256": "42492257e09913351c8da797ae9105e385e43e9b84a858be35df7898d6a7a8e5",
-            "size": 5664
+            "sha256": "318fd8ada7937b4a1b296ec91228664da2817cc8f702c88024a1c2cd4578148d",
+            "size": 5878
           },
           {
             "path": "package.json",
@@ -157,7 +157,7 @@
             "size": 18
           }
         ],
-        "sha256": "f3f4ee1360c11944f13ba05c2d3c15fd37cda268fd8c0266b7b5774165a280c2"
+        "sha256": "cc5f9569cc59e71a45721dd35841f4fe3ce31f3a71c77aa35e0e0810fed3a9a8"
       },
       "images": [
         {

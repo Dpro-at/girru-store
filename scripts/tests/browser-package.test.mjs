@@ -49,6 +49,8 @@ test('an agent reaches its own tab with one stable identity, and gets the broker
   const ids = b.seen.filter(s => s.route === '/agents').map(s => s.body.id);
   assert.equal(new Set(ids).size, 1, 'the same agent keeps one identity across chats');
   assert.equal(b.seen.find(s => s.route === '/agents').body.workspaceId, ids[0]);
+  assert.equal(b.seen.find(s => s.route === '/agents').body.agentKey, 'agent-1', 'the owner’s rules for this agent follow it');
+  assert.equal((await run('rules', {})).content[0].text, 'ok browser_rules');
   assert.equal((await run('bookmarks', { action: 'list' })).content[0].text, 'ok browser_bookmarks');
   const refused = await run('navigate', { url: 'http://127.0.0.1:41521/' });
   assert.equal(refused.error, 'This address is not allowed for agents.');
