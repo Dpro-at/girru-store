@@ -1,8 +1,8 @@
 {
   "id": "browser",
-  "name": "Browser automation",
-  "version": "1.0.0",
+  "name": "Browser",
+  "version": "2.0.0",
   "type": "app",
   "main": "index.js",
-  "permissions": []
+  "permissions": ["tools", "database"]
 }

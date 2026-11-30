@@ -19,10 +19,10 @@
       "id": "new",
       "title": "New in the store",
       "items": [
+        "browser",
         "seo",
         "waf-security",
         "agent-connect",
-        "browser",
         "genvr",
         "code",
         "3d-artist",
@@ -112,19 +112,19 @@
       "kind": "app",
       "source": "girru",
       "name": "Browser",
-      "summary": "A full Chromium browser workspace for Girru.",
-      "description": "A Chromium browser workspace that opens from the Girru application menu. On supported desktop platforms, installation requires a reviewed full native runtime archive. Existing browser profiles, cookies, passwords and keychains are never imported automatically. Agent automation remains separately enabled and requires its existing access grants. Full workspace availability depends on the installed desktop host and published platform runtime; an automation-only installation does not provide the workspace.",
+      "summary": "Browse the web inside Girru, with your agents in their own tabs.",
+      "description": "A browser drawn inside the Girru window: tabs, a start page with your shortcuts, a bookmarks bar, Girru's chat beside the page and developer tools. Each agent works in a tab of its own, with its own sign-ins and public web addresses only, while you watch and can take over. Site permissions, downloads and anything an agent may not decide alone are asked of you in Girru. Programs on this computer such as Playwright can use Browser tabs of their own through a private address. Nothing is downloaded: Browser uses the Chromium inside Girru, and existing browser profiles, cookies and passwords are never imported.",
       "icon": "globe",
       "maker": "Girru",
       "verified": true,
-      "version": "1.0.0",
-      "updated": "2026-11-05",
+      "version": "2.0.0",
+      "updated": "2026-12-01",
       "category": "productivity",
       "permissions": [
-        "Downloads and runs a full Chromium workspace when a reviewed desktop runtime is available",
-        "Agent automation remains separately enabled and keeps its existing access grants",
-        "Agent browser tools keep their existing separate grants",
-        "Keeps screenshots and downloads in the local data folder",
+        "Agents browse in tabs of their own, with their own sign-ins and public web addresses only",
+        "You see agent tabs and can take any of them over",
+        "Site permissions and downloads ask you in Girru",
+        "Agents change your start page or bookmarks only after you agree",
         "Does not import existing browser profiles, cookies or passwords"
       ],
       "worksWith": [],
@@ -138,46 +138,26 @@
         "files": [
           {
             "path": "agentplayer.plugin.json",
-            "sha256": "f2121ef81a51d43bef959c7ef85bdcb38926f3c242e0611809bb43e3c8d4d00e",
-            "size": 136
+            "sha256": "35328cf90726dfe63cb62a24798f34c27f522e2c51de15f4f0f6941fecd77244",
+            "size": 144
           },
           {
             "path": "app-host.npm",
-            "sha256": "00d8a6c9479557d03e89209387b67725f6de444c4dda371187085207da0a0158",
-            "size": 8641
-          },
-          {
-            "path": "host.js",
-            "sha256": "94156d236f131a0991b4107ef69800b9cb637d0c24032a90068aae45dfc8b12d",
-            "size": 211
+            "sha256": "3ae73de8b97a73782057796044b15315c1ee6b9b814da36408b5da9d34a66dd0",
+            "size": 63
           },
           {
             "path": "index.js",
-            "sha256": "806e903c6fc2dc99fad1d25976c66c8617344dc9b0bf49ff2171eb8e1c437559",
-            "size": 426
+            "sha256": "42492257e09913351c8da797ae9105e385e43e9b84a858be35df7898d6a7a8e5",
+            "size": 5664
           },
           {
             "path": "package.json",
             "sha256": "1239d4d885dcad42201a27ed9324f8f0f760b78700d8db9ced39a511cffe7eae",
             "size": 18
-          },
-          {
-            "path": "program/controller.js",
-            "sha256": "ec32df997a378cae844b6b29b5162c5e669146b07b989a6bfd14fd6c872d63f5",
-            "size": 32009
-          },
-          {
-            "path": "program/types.js",
-            "sha256": "db7e17949cdc4dd0c5c6999f78e6c172a221bbded81a92342d4b7443551fcccf",
-            "size": 1746
-          },
-          {
-            "path": "program/url-guard.js",
-            "sha256": "bcf0e0f3e91282155dacf5adc5cd78df40d1da605526d31c057c7dbad7889807",
-            "size": 177
           }
         ],
-        "sha256": "7b198bdeaa5438baba279530d05a64d6472d33071710ea6e709a8341d2e1c975"
+        "sha256": "f3f4ee1360c11944f13ba05c2d3c15fd37cda268fd8c0266b7b5774165a280c2"
       },
       "images": [
         {
@@ -186,13 +166,6 @@
           "size": 128143,
           "type": "image/jpeg",
           "alt": "Girru mascots researching with a sculptural purple browser window."
-        },
-        {
-          "path": "apps/browser/media/screenshot-new-tab-v1.png",
-          "sha256": "a66a1e12712196262e5981e279fcde49c93d96da12292fe7d89dc7eab5e30878",
-          "size": 17269,
-          "type": "image/png",
-          "alt": "Actual Girru Browser screenshot: the new-tab page in a separate local browser profile, without importing personal browsing data."
         }
       ]
     },

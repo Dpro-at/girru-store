@@ -2,18 +2,18 @@
   "id": "browser",
   "kind": "app",
   "name": "Browser",
-  "summary": "A full Chromium browser workspace for Girru.",
-  "description": "A Chromium browser workspace that opens from the Girru application menu. On supported desktop platforms, installation requires a reviewed full native runtime archive. Existing browser profiles, cookies, passwords and keychains are never imported automatically. Agent automation remains separately enabled and requires its existing access grants. Full workspace availability depends on the installed desktop host and published platform runtime; an automation-only installation does not provide the workspace.",
+  "summary": "Browse the web inside Girru, with your agents in their own tabs.",
+  "description": "A browser drawn inside the Girru window: tabs, a start page with your shortcuts, a bookmarks bar, Girru's chat beside the page and developer tools. Each agent works in a tab of its own, with its own sign-ins and public web addresses only, while you watch and can take over. Site permissions, downloads and anything an agent may not decide alone are asked of you in Girru. Programs on this computer such as Playwright can use Browser tabs of their own through a private address. Nothing is downloaded: Browser uses the Chromium inside Girru, and existing browser profiles, cookies and passwords are never imported.",
   "icon": "globe",
   "maker": "Girru",
-  "version": "1.0.0",
-  "updated": "2026-11-05",
+  "version": "2.0.0",
+  "updated": "2026-12-01",
   "category": "productivity",
   "permissions": [
-    "Downloads and runs a full Chromium workspace when a reviewed desktop runtime is available",
-    "Agent automation remains separately enabled and keeps its existing access grants",
-    "Agent browser tools keep their existing separate grants",
-    "Keeps screenshots and downloads in the local data folder",
+    "Agents browse in tabs of their own, with their own sign-ins and public web addresses only",
+    "You see agent tabs and can take any of them over",
+    "Site permissions and downloads ask you in Girru",
+    "Agents change your start page or bookmarks only after you agree",
     "Does not import existing browser profiles, cookies or passwords"
   ],
   "worksWith": [],
@@ -27,10 +27,6 @@
     {
       "src": "media/cover-v1.jpg",
       "alt": "Girru mascots researching with a sculptural purple browser window."
-    },
-    {
-      "src": "media/screenshot-new-tab-v1.png",
-      "alt": "Actual Girru Browser screenshot: the new-tab page in a separate local browser profile, without importing personal browsing data."
     }
   ]
 }
