@@ -131,11 +131,11 @@
     },
     {
       "name": "agent-connect-dpro",
-      "version": "0.2.0",
+      "version": "0.4.0",
       "path": "node_modules/agent-connect-dpro",
-      "url": "https://registry.npmjs.org/agent-connect-dpro/-/agent-connect-dpro-0.2.0.tgz",
-      "sha256": "e9e875f0e5bc7182be0ac9a7c246d3c90ca0b3b61f08d086613791b5ba02b13f",
-      "size": 8499192
+      "url": "https://registry.npmjs.org/agent-connect-dpro/-/agent-connect-dpro-0.4.0.tgz",
+      "sha256": "7bcf7d6c06228338ea68f9080427e64f7b7ce6f96b0c8c004f2da8ac56056eb2",
+      "size": 8545274
     },
     {
       "name": "debug",

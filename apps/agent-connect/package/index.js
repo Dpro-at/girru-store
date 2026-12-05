@@ -66,4 +66,4 @@ const pythonOptions = id => ({
   for (const tool of channelSendTools(api)) api.registerTool(tool);
 }
 
-export default {id:'agent-connect',name:'Agent Connect',version:'0.3.0',register:registerAgentConnect,async onDisable(api){await api?.channelHost?.stopAllChannels();for(const name of SEND_TOOL_NAMES)api?.unregisterTool?.(name);}};
+export default {id:'agent-connect',name:'Agent Connect',version:'0.4.0',register:registerAgentConnect,async onDisable(api){await api?.channelHost?.stopAllChannels();for(const name of SEND_TOOL_NAMES)api?.unregisterTool?.(name);}};
