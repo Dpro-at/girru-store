@@ -5151,7 +5151,7 @@
       "name": "Marketing agency",
       "summary": "Plan, write and publish for your clients, every week.",
       "description": "A small marketing team that plans the month, writes the posts and articles, checks your website for search and keeps the brand consistent. Every post waits for your OK before it goes out. Add it, then change any agent, skill or task.",
-      "icon": "megaphone",
+      "icon": "send",
       "maker": "Girru",
       "verified": true,
       "version": "1.0.0",
