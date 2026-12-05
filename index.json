@@ -166,6 +166,13 @@
           "size": 128143,
           "type": "image/jpeg",
           "alt": "Girru mascots researching with a sculptural purple browser window."
+        },
+        {
+          "path": "apps/browser/media/screenshot-new-tab-v2.png",
+          "sha256": "2b0af77e26b5ccb9a857de69737cd84e3ce66ce46f395403dfa8afaf7b078a0d",
+          "size": 63915,
+          "type": "image/png",
+          "alt": "Actual Girru Browser screenshot showing its dark new-tab page, address bar, search field and shortcut tiles."
         }
       ]
     },

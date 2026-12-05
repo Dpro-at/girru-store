@@ -27,6 +27,10 @@
     {
       "src": "media/cover-v1.jpg",
       "alt": "Girru mascots researching with a sculptural purple browser window."
+    },
+    {
+      "src": "media/screenshot-new-tab-v2.png",
+      "alt": "Actual Girru Browser screenshot showing its dark new-tab page, address bar, search field and shortcut tiles."
     }
   ]
 }
