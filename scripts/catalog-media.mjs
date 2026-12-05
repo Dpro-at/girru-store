@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 const TYPES={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',webp:'image/webp'};
 const FILE=/^media\/[A-Za-z0-9][A-Za-z0-9._-]{0,95}\.(png|jpe?g|gif|webp)$/;
 export function readCatalogMedia(root,folder,id,manifest){
-  if(!['apps','mcp','skills','specialties'].includes(folder)||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id))throw Error('Invalid media item');
+  if(!['apps','mcp','skills','specialties','setups'].includes(folder)||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id))throw Error('Invalid media item');
   let total=0;
   const file=(source,max)=>{
     if(typeof source!=='string'||!FILE.test(source))throw Error('Media must be a PNG, JPEG, WebP or GIF under the item media/ folder');

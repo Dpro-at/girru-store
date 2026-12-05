@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Builds index.json from the item folders (apps/, mcp/, skills/, specialties/), one
+// Builds index.json from the item folders (apps/, mcp/, skills/, specialties/, setups/), one
 // manifest.json per item. The rules match what Girru accepts (its parseStoreIndex), so
 // an item that passes here shows in the Store. `--check` fails if index.json is out of date.
 // Node 20+, no packages.
@@ -9,10 +9,10 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const KINDS = { apps: 'app', mcp: 'mcp', skills: 'skill', specialties: 'specialty' };
+const KINDS = { apps: 'app', mcp: 'mcp', skills: 'skill', specialties: 'specialty', setups: 'setup' };
 const CATEGORIES = ['marketing', 'sales', 'developer', 'worlds', 'trading', 'productivity', 'more'];
 const PRICING = ['free']; // later: 'one-time', 'subscription' (paid apps, not open yet)
-const FIELDS = ['id', 'kind', 'name', 'summary', 'description', 'icon', 'maker', 'version', 'updated', 'category', 'permissions', 'worksWith', 'languages', 'pricing', 'runtime', 'hidden', 'iconImage', 'images'];
+const FIELDS = ['id', 'kind', 'name', 'summary', 'description', 'icon', 'maker', 'version', 'updated', 'category', 'permissions', 'worksWith', 'languages', 'pricing', 'runtime', 'hidden', 'iconImage', 'images', 'setup'];
 const ID = /^(?=[a-z0-9-]{1,64}$)[a-z0-9]+(?:-[a-z0-9]+)*$/; // no "--": app table prefixes never overlap
 const ICON = /^[a-z][a-z-]{0,39}$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -101,6 +101,48 @@ function readRuntime(where, r, version) {
   return { version: r.version, protocolVersion: 1, archives };
 }
 
+// A setup (SETUPS-01): a ready company. It only points at items of this store (specialties,
+// skills, apps) and describes agents and regular tasks in plain words; it carries no code.
+// The same rules as Girru's parseSetup: Girru refuses a setup that breaks one.
+// Girru's repeating tasks run daily or weekly (card schedules); a setup asks for nothing else.
+const REPEAT = ['daily', 'weekly'];
+const DAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+const TIME = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
+const KEY = /^[a-z][a-z0-9-]{0,31}$/;
+const listed = (folder, id) => ID.test(id) && fs.existsSync(path.join(ROOT, folder, id, 'manifest.json')) && JSON.parse(fs.readFileSync(path.join(ROOT, folder, id, 'manifest.json'), 'utf8')).hidden !== true;
+const only = (o, keys, where, name) => { if (!o || typeof o !== 'object' || Array.isArray(o)) fail(where, `${name} must be an object`); for (const k of Object.keys(o)) if (!keys.includes(k)) fail(where, `${name} has an unknown field "${k}"`); };
+function readSetup(where, dir, s) {
+  only(s, ['team', 'apps', 'work', 'needs', 'about'], where, 'setup');
+  if (!Array.isArray(s.team) || s.team.length < 1 || s.team.length > 8) fail(where, 'setup.team lists 1 to 8 agents');
+  const ids = new Set();
+  const team = s.team.map((a, i) => {
+    const w = `setup.team[${i}]`;
+    only(a, ['id', 'name', 'role', 'specialty', 'skills', 'job', 'portrait'], where, w);
+    if (typeof a.id !== 'string' || !KEY.test(a.id) || ids.has(a.id)) fail(where, `${w}.id must be a unique short key (a-z, 0-9, -)`);
+    ids.add(a.id);
+    if (typeof a.specialty !== 'string' || !listed('specialties', a.specialty)) fail(where, `${w}.specialty must be a specialty of this store`);
+    if (!Array.isArray(a.skills) || a.skills.length > 8 || a.skills.some((k) => typeof k !== 'string' || !listed('skills', k))) fail(where, `${w}.skills must be at most 8 skills of this store`);
+    const portrait = a.portrait === undefined ? null : readCatalogMedia(ROOT, 'setups', dir, { images: [{ src: a.portrait, alt: `${a.name}, ${a.role}` }] }).images[0];
+    return { id: a.id, name: str(a.name, 40, where, `${w}.name`), role: str(a.role, 60, where, `${w}.role`), specialty: a.specialty, skills: [...new Set(a.skills)], job: str(a.job, 160, where, `${w}.job`), ...(portrait ? { portrait } : {}) };
+  });
+  if (!Array.isArray(s.apps) || s.apps.length > 6 || s.apps.some((x) => typeof x !== 'string' || !listed('apps', x))) fail(where, 'setup.apps must be at most 6 apps of this store');
+  if (!Array.isArray(s.work) || s.work.length > 10) fail(where, 'setup.work lists at most 10 tasks');
+  const keys = new Set();
+  const work = s.work.map((t, i) => {
+    const w = `setup.work[${i}]`;
+    only(t, ['id', 'title', 'by', 'when', 'ask'], where, w);
+    if (typeof t.id !== 'string' || !KEY.test(t.id) || keys.has(t.id)) fail(where, `${w}.id must be a unique short key`);
+    keys.add(t.id);
+    if (!ids.has(t.by)) fail(where, `${w}.by must be one of the team`);
+    only(t.when, ['repeat', 'day', 'time'], where, `${w}.when`);
+    const { repeat, day, time } = t.when;
+    if (!REPEAT.includes(repeat) || typeof time !== 'string' || !TIME.test(time)) fail(where, `${w}.when needs repeat (${REPEAT.join(', ')}) and time HH:MM`);
+    if (repeat === 'weekly' ? !DAYS.includes(day) : day !== undefined) fail(where, `${w}.when.day: a weekday for weekly, none for daily`);
+    return { id: t.id, title: str(t.title, 80, where, `${w}.title`), by: t.by, when: { repeat, ...(day !== undefined ? { day } : {}), time }, ask: str(t.ask, 1000, where, `${w}.ask`) };
+  });
+  return { team, apps: [...new Set(s.apps)], work, needs: strs(s.needs ?? [], 6, 200, where, 'setup.needs'), about: str(s.about, 1000, where, 'setup.about') };
+}
+
 function fail(where, why) { throw new Error(`${where}: ${why}`); }
 const str = (v, max, where, name, need = true) => {
   if (typeof v !== 'string' || (need && !v.trim()) || v.length > max || CONTROL.test(v)) fail(where, `${name} must be text of at most ${max} characters`);
@@ -134,6 +176,9 @@ function readItem(folder, dir) {
   // Browser no longer ships a native runtime (it is drawn inside Girru), so no app pairs a package with one.
   if (m.runtime !== undefined && pkg) fail(where, 'an app has either a package or a native runtime, not both');
   const runtime = m.runtime !== undefined ? readRuntime(where, m.runtime, m.version) : null;
+  if (m.setup !== undefined && folder !== 'setups') fail(where, 'only setups have a setup block');
+  if (folder === 'setups' && (typeof m.version !== 'string' || !/^\d+\.\d+\.\d+$/.test(m.version))) fail(where, 'a setup needs a version like 1.0.0');
+  const setup = folder === 'setups' ? readSetup(where, dir, m.setup) : null;
   const item = {
     id: m.id, kind: m.kind, source: 'girru',
     name: str(m.name, 150, where, 'name'), summary: str(m.summary, 200, where, 'summary'), description: str(m.description, 3000, where, 'description'),
@@ -143,6 +188,7 @@ function readItem(folder, dir) {
     ...(pkg ? { package: pkg } : {}),
     ...(runtime ? { runtime } : {}),
     ...readCatalogMedia(ROOT,folder,dir,m),
+    ...(setup ? { setup } : {}),
   };
   return m.hidden===true?null:item;
 }
@@ -151,6 +197,7 @@ export function buildIndex() {
   const items = [];
   for (const folder of Object.keys(KINDS)) {
     const base = path.join(ROOT, folder);
+    if (!fs.existsSync(base)) continue; // a store copy without this kind yet
     for (const dir of fs.readdirSync(base).sort()) {
       if (dir.startsWith('.')) continue; // .gitkeep
       if (!fs.statSync(path.join(base, dir)).isDirectory()) fail(`${folder}/${dir}`, 'only item folders belong here');

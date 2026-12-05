@@ -1,6 +1,6 @@
 # Girru Store
 
-Everything people can add to [Girru](https://github.com/Dpro-at/Girru): apps, MCP servers, skills and specialties. The Store inside Girru reads this repository's `index.json`, so a new item shows up without a new Girru release.
+Everything people can add to [Girru](https://github.com/Dpro-at/Girru): apps, MCP servers, skills, specialties and setups. The Store inside Girru reads this repository's `index.json`, so a new item shows up without a new Girru release.
 
 ## Layout
 
@@ -9,6 +9,7 @@ apps/<id>/manifest.json         an app (a page, tools and data of its own)
 mcp/<id>/manifest.json          an MCP server
 skills/<id>/manifest.json       a skill (written guidance)
 specialties/<id>/manifest.json  a specialty (a job an agent can have)
+setups/<id>/manifest.json       a setup (a ready company: agents, skills, apps and regular work)
 index.json                      built from the folders: never edit it by hand
 ```
 
@@ -35,7 +36,7 @@ One folder per item; the folder name is the item's id.
 }
 ```
 
-- `kind`: `app`, `mcp`, `skill` or `specialty` (it must match the folder it is in).
+- `kind`: `app`, `mcp`, `skill`, `specialty` or `setup` (it must match the folder it is in).
 - `category`: `marketing`, `sales`, `developer`, `worlds`, `trading`, `productivity` or `more`.
 - `icon`: a Girru icon name, or `null` for the item's first letter.
 - `permissions`: every thing the item can do, said plainly. Adding an item never gives its tools to an agent by itself.
@@ -111,3 +112,30 @@ Review the program before publishing. Backend programs have Node privileges, and
 Browser is the existing Puppeteer API/tool engine. It uses an existing Puppeteer cache or an operator-configured absolute `GIRRU_BROWSER_EXECUTABLE`; it never imports an existing browsing profile. Native browser workspace and Playwright MCP distribution remain separate work.
 
 A manifest may set `"hidden": true` to omit an item temporarily from the generated catalogue and collections while retaining its package. Remove the flag to list it again.
+
+## A setup
+
+A setup is a ready company that the owner adds with one approval. It holds no code: it only points at
+specialties, skills and apps of this store and describes the agents and their regular work in plain words.
+Besides the usual fields it has a `version` like `1.0.0` and a `setup` block:
+
+```json
+"setup": {
+  "team": [
+    { "id": "mira", "name": "Mira", "role": "Marketing lead", "specialty": "social-media-manager",
+      "skills": ["social-planning"], "job": "Plans the month and hands out the work.", "portrait": "media/agent-mira-v1.png" }
+  ],
+  "apps": ["seo", "browser"],
+  "work": [
+    { "id": "plan-week", "title": "Plan the week", "by": "mira",
+      "when": { "repeat": "weekly", "day": "mon", "time": "09:00" }, "ask": "Write this week's content plan for {company}." }
+  ],
+  "needs": ["Add your website in the SEO app so Mira can check it."],
+  "about": "{company} is the owner's company. What it sells, and to whom: {offer}."
+}
+```
+
+- `team`: 1 to 8 agents; `specialty`, `skills` and `apps` must be items of this store. A `portrait` is a 512 × 512 picture in the setup's `media/` folder.
+- `work.when.repeat`: `daily`, or `weekly` with a `day` (`mon` … `sun`); `time` is `HH:MM`.
+- `{company}` and `{offer}` are filled with what the owner writes when adding the setup.
+- Covers are 1280 × 640 (`media/cover-v1.jpg`); a page banner is 2400 × 400 (`media/banner-v1.jpg`).
