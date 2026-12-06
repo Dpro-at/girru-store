@@ -1,0 +1,114 @@
+{
+  "id": "clinic",
+  "kind": "setup",
+  "name": "Clinic",
+  "summary": "Book patients, remind them and keep the front desk calm.",
+  "description": "A front desk team that plans each day, drafts appointment reminders and gives you a weekly view of the bookings. It never gives medical advice and every message to a patient waits for your OK. Add it, then change any agent, skill or task.",
+  "icon": "heart",
+  "maker": "Girru",
+  "version": "1.0.0",
+  "updated": "2026-12-05",
+  "category": "productivity",
+  "permissions": [
+    "Adds 3 agents with their specialties and skills",
+    "Adds the Agent Connect app if you do not have it",
+    "Adds 3 regular tasks; messages to patients wait for your OK",
+    "Writes one short note about your clinic that the team can read"
+  ],
+  "worksWith": [],
+  "languages": [
+    "English"
+  ],
+  "pricing": {
+    "model": "free"
+  },
+  "images": [
+    {
+      "src": "media/cover-v1.jpg",
+      "alt": "Pink clinic reception desk with a booked calendar, heart, bell and plants"
+    },
+    {
+      "src": "media/banner-v1.jpg",
+      "alt": "Wide pink scene with a clinic calendar, heart, bell and plants"
+    }
+  ],
+  "setup": {
+    "team": [
+      {
+        "id": "fay",
+        "name": "Fay",
+        "role": "Front desk",
+        "specialty": "customer-support-specialist",
+        "skills": [
+          "communications-operations"
+        ],
+        "job": "Answers patients and takes bookings.",
+        "portrait": "media/agent-fay-v1.png"
+      },
+      {
+        "id": "noor",
+        "name": "Noor",
+        "role": "Reminders",
+        "specialty": "project-coordinator",
+        "skills": [
+          "communications-operations",
+          "summarize"
+        ],
+        "job": "Drafts appointment reminders.",
+        "portrait": "media/agent-noor-v1.png"
+      },
+      {
+        "id": "rami",
+        "name": "Rami",
+        "role": "Schedule",
+        "specialty": "scheduling-coordinator",
+        "skills": [
+          "note-taking"
+        ],
+        "job": "Plans each day and the week.",
+        "portrait": "media/agent-rami-v1.png"
+      }
+    ],
+    "apps": [
+      "agent-connect"
+    ],
+    "work": [
+      {
+        "id": "plan-day",
+        "title": "Plan the day",
+        "by": "rami",
+        "when": {
+          "repeat": "daily",
+          "time": "08:00"
+        },
+        "ask": "Write today's plan for {company}: appointments in order, gaps, anything the front desk should prepare. On Saturday and Sunday there is nothing to do: say so in one line."
+      },
+      {
+        "id": "reminders",
+        "title": "Tomorrow's reminders",
+        "by": "noor",
+        "when": {
+          "repeat": "daily",
+          "time": "17:00"
+        },
+        "ask": "Draft a short reminder for each patient booked tomorrow at {company}. Leave them for the owner's OK; never send by yourself. On Saturday and Sunday there is nothing to do: say so in one line."
+      },
+      {
+        "id": "week-bookings",
+        "title": "Week of bookings",
+        "by": "fay",
+        "when": {
+          "repeat": "weekly",
+          "day": "mon",
+          "time": "08:30"
+        },
+        "ask": "Give the owner a short view of this week's bookings at {company}: busy days, free slots, open requests."
+      }
+    ],
+    "needs": [
+      "Connect the channel your patients write on (WhatsApp or Telegram) in Agent Connect.",
+      "The team never gives medical advice; messages to patients wait for your OK."
+    ],
+    "about": "{company} is the owner's clinic. What it offers, and to whom: {offer}. The front desk team is friendly and short, never gives medical advice and passes every medical question to the clinic's staff."
+  }
+}

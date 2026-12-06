@@ -1,0 +1,117 @@
+{
+  "id": "tech-support",
+  "kind": "setup",
+  "name": "Tech support",
+  "summary": "Answer customers, sort tickets and keep the help pages fresh.",
+  "description": "A support desk that sorts new questions every morning, drafts answers, keeps the help pages up to date and sends you a short week summary. Answers to customers wait for your OK until you say otherwise. Add it, then change any agent, skill or task.",
+  "icon": "headset",
+  "maker": "Girru",
+  "version": "1.0.0",
+  "updated": "2026-12-05",
+  "category": "sales",
+  "permissions": [
+    "Adds 3 agents with their specialties and skills",
+    "Adds the Agent Connect and Browser apps if you do not have them",
+    "Adds 3 regular tasks; answers wait for your OK",
+    "Writes one short note about your company that the team can read"
+  ],
+  "worksWith": [],
+  "languages": [
+    "English"
+  ],
+  "pricing": {
+    "model": "free"
+  },
+  "images": [
+    {
+      "src": "media/cover-v1.jpg",
+      "alt": "Teal help desk with a headset, chat bubbles and ticket cards"
+    },
+    {
+      "src": "media/banner-v1.jpg",
+      "alt": "Wide teal scene with a headset, chat bubbles and ticket cards"
+    }
+  ],
+  "setup": {
+    "team": [
+      {
+        "id": "tara",
+        "name": "Tara",
+        "role": "Support lead",
+        "specialty": "customer-support-specialist",
+        "skills": [
+          "support-delivery",
+          "summarize"
+        ],
+        "job": "Watches the queue and writes the week summary.",
+        "portrait": "media/agent-tara-v1.png"
+      },
+      {
+        "id": "ravi",
+        "name": "Ravi",
+        "role": "Ticket specialist",
+        "specialty": "technical-support-specialist",
+        "skills": [
+          "support-delivery",
+          "web-search"
+        ],
+        "job": "Sorts new questions and drafts answers.",
+        "portrait": "media/agent-ravi-v1.png"
+      },
+      {
+        "id": "kai",
+        "name": "Kai",
+        "role": "Help pages writer",
+        "specialty": "knowledge-base-editor",
+        "skills": [
+          "technical-documentation"
+        ],
+        "job": "Keeps the help pages fresh.",
+        "portrait": "media/agent-kai-v1.png"
+      }
+    ],
+    "apps": [
+      "agent-connect",
+      "browser"
+    ],
+    "work": [
+      {
+        "id": "sort-questions",
+        "title": "Sort new questions",
+        "by": "ravi",
+        "when": {
+          "repeat": "daily",
+          "time": "09:00"
+        },
+        "ask": "Sort the new customer questions for {company} by how urgent they are and draft an answer for each. Leave the answers for the owner's OK. On Saturday and Sunday there is nothing to do: say so in one line."
+      },
+      {
+        "id": "week-summary",
+        "title": "Week summary",
+        "by": "tara",
+        "when": {
+          "repeat": "weekly",
+          "day": "fri",
+          "time": "16:00"
+        },
+        "ask": "Write the owner a short summary of this week's support for {company}: what people asked most, what is still open, one thing to improve."
+      },
+      {
+        "id": "help-pages",
+        "title": "Review the help pages",
+        "by": "kai",
+        "when": {
+          "repeat": "weekly",
+          "day": "wed",
+          "time": "10:00"
+        },
+        "ask": "List the help pages of {company} that this week's questions show are missing or out of date, and draft the changes for the owner."
+      }
+    ],
+    "needs": [
+      "Connect the channel your customers write on (Telegram or WhatsApp) in Agent Connect.",
+      "Answers wait for your OK until you change that."
+    ],
+    "about": "{company} is the owner's company. What it sells, and to whom: {offer}. The support team answers its customers politely and briefly, never promises refunds or dates, and asks the owner when unsure."
+  }
+}
