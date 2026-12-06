@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Builds index.json from the item folders (apps/, mcp/, skills/, specialties/, setups/), one
-// manifest.json per item. The rules match what Girru accepts (its parseStoreIndex), so
-// an item that passes here shows in the Store. `--check` fails if index.json is out of date.
+// Builds index.json from the item folders (apps/, mcp/, skills/, specialties/) and setups.json
+// from setups/, one manifest.json per item. The rules match what Girru accepts (its parseStoreIndex),
+// so an item that passes here shows in the Store. `--check` fails if either file is out of date.
 // Node 20+, no packages.
 import fs from 'node:fs';
 import {readCatalogMedia} from './catalog-media.mjs';
@@ -193,7 +193,8 @@ function readItem(folder, dir) {
   return m.hidden===true?null:item;
 }
 
-export function buildIndex() {
+// Every item folder, checked. Setups are checked here too (they point at the other items).
+function readAll() {
   const items = [];
   for (const folder of Object.keys(KINDS)) {
     const base = path.join(ROOT, folder);
@@ -206,6 +207,16 @@ export function buildIndex() {
   }
   const ids = new Set();
   for (const i of items) { if (ids.has(i.id)) fail(i.id, 'the same id is used twice'); ids.add(i.id); }
+  return items;
+}
+
+/**
+ * index.json: every item except setups. Girru versions before Setups refuse an index with a kind they
+ * do not know, so setups live in their own file (setups.json) that only newer Girru versions read.
+ */
+export function buildIndex() {
+  const items = readAll().filter((i) => i.kind !== 'setup');
+  const ids = new Set(items.map((i) => i.id));
   const byNew = [...items].sort((a, b) => (b.updated ?? '').localeCompare(a.updated ?? '') || a.id.localeCompare(b.id));
   return {
     schema: 1,
@@ -219,17 +230,24 @@ export function buildIndex() {
   };
 }
 
+/** setups.json: the setups, in the same item shape as index.json. */
+export function buildSetups() {
+  return { schema: 1, items: readAll().filter((i) => i.kind === 'setup') };
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   try {
     const built = buildIndex();
     // Girru's own limits: past them the Store refuses the whole index.
     if (built.items.length > 2000 || built.collections.length > 20 || built.collections.some((c) => c.items.length > 60)) throw new Error('index.json is over Girru\'s limits (2000 items, 20 collections, 60 items each)');
-    const text = JSON.stringify(built, null, 2) + '\n';
-    const file = path.join(ROOT, 'index.json');
-    if (process.argv.includes('--check')) {
-      const now = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
-      if (now !== text) { console.error('index.json is out of date: run node scripts/build-index.mjs and commit it'); process.exit(1); }
-      console.log('index.json is up to date');
-    } else { fs.writeFileSync(file, text); console.log(`index.json: ${JSON.parse(text).items.length} items`); }
+    const files = { 'index.json': JSON.stringify(built, null, 2) + '\n', 'setups.json': JSON.stringify(buildSetups(), null, 2) + '\n' };
+    for (const [name, text] of Object.entries(files)) {
+      const file = path.join(ROOT, name);
+      if (process.argv.includes('--check')) {
+        const now = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+        if (now !== text) { console.error(`${name} is out of date: run node scripts/build-index.mjs and commit it`); process.exit(1); }
+        console.log(`${name} is up to date`);
+      } else { fs.writeFileSync(file, text); console.log(`${name}: ${JSON.parse(text).items.length} items`); }
+    }
   } catch (error) { console.error(error.message); process.exit(1); }
 }

@@ -1,7 +1,7 @@
 # Adding to the Girru Store
 
 1. Fork this repository and add one folder for your item under `apps/`, `mcp/`, `skills/`, `specialties/` or `setups/`, with a `manifest.json` (see the README).
-2. Run `node scripts/build-index.mjs` and commit the updated `index.json`.
+2. Run `node scripts/build-index.mjs` and commit the updated `index.json` (and `setups.json` when you changed a setup).
 3. Open a pull request that says what the item does and why it asks for each permission.
 
 ## Review

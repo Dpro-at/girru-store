@@ -1,6 +1,6 @@
 # Girru Store
 
-Everything people can add to [Girru](https://github.com/Dpro-at/Girru): apps, MCP servers, skills, specialties and setups. The Store inside Girru reads this repository's `index.json`, so a new item shows up without a new Girru release.
+Everything people can add to [Girru](https://github.com/Dpro-at/Girru): apps, MCP servers, skills, specialties and setups. The Store inside Girru reads this repository's `index.json` (and, from the Girru version that has Setups, `setups.json`), so a new item shows up without a new Girru release.
 
 ## Layout
 
@@ -10,7 +10,8 @@ mcp/<id>/manifest.json          an MCP server
 skills/<id>/manifest.json       a skill (written guidance)
 specialties/<id>/manifest.json  a specialty (a job an agent can have)
 setups/<id>/manifest.json       a setup (a ready company: agents, skills, apps and regular work)
-index.json                      built from the folders: never edit it by hand
+index.json                      built from the folders except setups/: never edit it by hand
+setups.json                     built from setups/: never edit it by hand
 ```
 
 One folder per item; the folder name is the item's id.
@@ -117,6 +118,8 @@ A manifest may set `"hidden": true` to omit an item temporarily from the generat
 
 A setup is a ready company that the owner adds with one approval. It holds no code: it only points at
 specialties, skills and apps of this store and describes the agents and their regular work in plain words.
+Setups are listed in `setups.json`, not in `index.json`: Girru versions from before Setups refuse an index with a kind they do not know, so keeping them apart leaves those versions' Store working.
+
 Besides the usual fields it has a `version` like `1.0.0` and a `setup` block:
 
 ```json
