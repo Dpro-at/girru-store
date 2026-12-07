@@ -10,6 +10,7 @@ async function fixture(t,id='browser'){
  for(const dir of ['apps','mcp','skills','specialties','scripts'])await fs.mkdir(path.join(root,dir));
  await fs.copyFile(path.join(source,'scripts/build-index.mjs'),path.join(root,'scripts/build-index.mjs'));
  await fs.copyFile(path.join(source,'scripts/catalog-media.mjs'),path.join(root,'scripts/catalog-media.mjs'));
+ await fs.copyFile(path.join(source,'scripts/avatars.mjs'),path.join(root,'scripts/avatars.mjs'));
  const app=path.join(root,'apps',id);await fs.mkdir(path.join(app,'package'),{recursive:true});
  const manifest=JSON.parse(await fs.readFile(path.join(source,'apps/browser/manifest.json'),'utf8'));manifest.id=id;
  manifest.runtime={version:manifest.version,protocolVersion:1,archives:{'darwin-arm64':{url:'https://github.com/Dpro-at/girru-store/releases/download/synthetic/browser.tar.gz',sha256:'a'.repeat(64),size:100}}};

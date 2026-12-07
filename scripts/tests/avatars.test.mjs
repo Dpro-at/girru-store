@@ -1,0 +1,61 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { createHash } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import { buildAvatars } from '../avatars.mjs';
+
+const source = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0]);
+const manifest = (x = {}) => ({ schema: 1, id: 'test-kit', kind: 'avatar', type: '2d-layers', name: { en: 'Test' }, summary: { en: 'A test kit' }, version: '1.0.0', updated: '2026-12-07', maker: 'Girru', license: 'own-art', madeWithAI: true, gender: 'none', framing: 'head', style: 'flat-2d', canvas: [100, 100], crops: { head: [0, 0, 100, 100] }, expressions: [{ id: 'smile', label: { en: 'Smile' }, talk: true }], ...x });
+async function kit(t, change = (m) => m, extra = async () => {}) {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'girru-avatars-'));
+  t.after(() => fs.rm(root, { recursive: true, force: true }));
+  const dir = path.join(root, 'avatars', 'test-kit');
+  await fs.mkdir(path.join(dir, 'layers', 'expressions'), { recursive: true });
+  await fs.writeFile(path.join(dir, 'avatar.json'), JSON.stringify(change(manifest())));
+  for (const f of ['cover.png', 'layers/face.png', 'layers/mouth_closed.png', 'layers/expressions/smile.png', 'layers/expressions/smile_talk.png']) await fs.writeFile(path.join(dir, f), PNG);
+  await fs.writeFile(path.join(dir, 'LICENSE.md'), 'Own art.\n');
+  await fs.writeFile(path.join(dir, 'README.md'), 'A test kit.\n');
+  await extra(dir);
+  return () => buildAvatars(root);
+}
+
+test('an avatar is listed with every file, its size and SHA-256', async (t) => {
+  const { items } = (await kit(t))();
+  assert.equal(items.length, 1);
+  const a = items[0];
+  assert.equal(a.kind, 'avatar');
+  assert.deepEqual(a.crops, { head: [0, 0, 100, 100] });
+  assert.deepEqual(a.package.files.map((f) => f.path), ['LICENSE.md', 'README.md', 'avatar.json', 'cover.png', 'layers/expressions/smile.png', 'layers/expressions/smile_talk.png', 'layers/face.png', 'layers/mouth_closed.png']);
+  assert.equal(a.package.sha256, createHash('sha256').update(JSON.stringify(a.package.files)).digest('hex'));
+  assert.ok(a.package.files.every((f) => /^[a-f0-9]{64}$/.test(f.sha256) && f.size > 0));
+});
+
+test('an avatar holds pictures and text only, in the known places', async (t) => {
+  assert.throws(await kit(t, (m) => m, (d) => fs.writeFile(path.join(d, 'layers', 'run.js'), 'x')), /layers\/run\.js/);
+  assert.throws(await kit(t, (m) => m, (d) => fs.mkdir(path.join(d, 'media'))), /only layers\//);
+  assert.throws(await kit(t, (m) => m, (d) => fs.writeFile(path.join(d, 'layers', 'fake.webp'), PNG)), /not the image its name says/);
+  assert.throws(await kit(t, (m) => m, (d) => fs.symlink('/etc/hosts', path.join(d, 'layers', 'x.png'))), /is a link/);
+  assert.throws(await kit(t, (m) => m, (d) => fs.rm(path.join(d, 'LICENSE.md'))), /LICENSE\.md is missing/);
+});
+
+test('the manifest follows Girru\'s rules', async (t) => {
+  assert.throws(await kit(t, (m) => ({ ...m, id: 'other' })), /equal the folder name/);
+  assert.throws(await kit(t, (m) => ({ ...m, type: '3d' })), /type must be/);
+  assert.throws(await kit(t, (m) => ({ ...m, license: 'unknown' })), /license must be/);
+  assert.throws(await kit(t, (m) => ({ ...m, script: 'x' })), /unknown field "script"/);
+  assert.throws(await kit(t, (m) => ({ ...m, expressions: [{ id: 'dance' }] })), /expressions\[0\]\.id/);
+  assert.throws(await kit(t, (m) => ({ ...m, expressions: [{ id: 'sad', talk: false }] })), /no layers\/expressions\/sad/);
+  assert.throws(await kit(t, (m) => ({ ...m, crops: { head: [0, 0, 200, 100] } })), /inside the canvas/);
+  assert.equal((await kit(t, (m) => ({ ...m, hidden: true })))().items.length, 0);
+});
+
+test('avatars.json is in step with the folders and index.json never lists an avatar', async () => {
+  const index = JSON.parse(await fs.readFile(path.join(source, 'index.json'), 'utf8'));
+  const avatars = JSON.parse(await fs.readFile(path.join(source, 'avatars.json'), 'utf8'));
+  assert.ok(index.items.every((x) => x.kind !== 'avatar'));
+  assert.deepEqual(avatars, buildAvatars(source));
+});
