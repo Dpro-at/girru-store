@@ -1,6 +1,6 @@
 # Girru Store
 
-Everything people can add to [Girru](https://github.com/Dpro-at/Girru): apps, MCP servers, skills, specialties and setups. The Store inside Girru reads this repository's `index.json` (and, from the Girru version that has Setups, `setups.json`), so a new item shows up without a new Girru release.
+Everything people can add to [Girru](https://github.com/Dpro-at/Girru): apps, MCP servers, skills, specialties, setups and avatars. The Store inside Girru reads this repository's `index.json` (and, from the Girru versions that have them, `setups.json` and `avatars.json`), so a new item shows up without a new Girru release.
 
 ## Layout
 
@@ -12,6 +12,8 @@ specialties/<id>/manifest.json  a specialty (a job an agent can have)
 setups/<id>/manifest.json       a setup (a ready company: agents, skills, apps and regular work)
 index.json                      built from the folders except setups/: never edit it by hand
 setups.json                     built from setups/: never edit it by hand
+avatars/<id>/avatar.json        an avatar (a 2D layer character for agents), with cover, layers/, LICENSE.md, README.md
+avatars.json                    built from avatars/: never edit it by hand
 ```
 
 One folder per item; the folder name is the item's id.
@@ -142,3 +144,24 @@ Besides the usual fields it has a `version` like `1.0.0` and a `setup` block:
 - `work.when.repeat`: `daily`, or `weekly` with a `day` (`mon` … `sun`); `time` is `HH:MM`.
 - `{company}` and `{offer}` are filled with what the owner writes when adding the setup.
 - Covers are 1280 × 640 (`media/cover-v1.jpg`); a page banner is 2400 × 400 (`media/banner-v1.jpg`).
+
+## An avatar
+
+An avatar is a character an agent can wear in Girru: pictures and text only, no code, no permissions.
+Avatars are listed in `avatars.json`, not in `index.json`, for the same reason as setups.
+
+```
+avatars/<id>/
+  avatar.json          schema 1, kind "avatar", type "2d-layers", name, summary, version, updated, maker,
+                       license (own-art, CC0-1.0 or CC-BY-4.0), madeWithAI, gender, framing, style,
+                       canvas + crops (head/half/full boxes), expressions (standard ids)
+  cover.webp|png       the card picture, at most 1 MB
+  layers/              transparent PNG/WebP layers on one canvas, named by Girru's layer kit
+  layers/expressions/  each listed expression, and <id>_talk for one with "talk": true
+  LICENSE.md           who made it, whether AI tools were used, how it may be used
+  README.md            a short description for reviewers
+```
+
+Limits: 128 layers, 2.5 MB a layer, 24 MB in all; lower-case file names only. `avatars.json` lists every
+file with its size and SHA-256, and Girru checks each one before it writes anything. Only your own art, or
+art under a licence that allows it; never characters, textures or motion files of other products.

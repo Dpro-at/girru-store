@@ -1,0 +1,706 @@
+{
+  "schema": 1,
+  "items": [
+    {
+      "schema": 1,
+      "id": "mohamed",
+      "kind": "avatar",
+      "type": "2d-layers",
+      "name": {
+        "en": "Mohamed"
+      },
+      "summary": {
+        "en": "Full-body painted character: talks with a mouth shape for each sound, blinks, and moves his hands (think, point, wave, explain)."
+      },
+      "version": "1.0.0",
+      "updated": "2026-12-07",
+      "maker": "Girru",
+      "license": "own-art",
+      "madeWithAI": true,
+      "gender": "boy",
+      "framing": "full-body",
+      "style": "painted-3d",
+      "canvas": [
+        1024,
+        2048
+      ],
+      "crops": {
+        "head": [
+          305,
+          7,
+          420,
+          448
+        ],
+        "half": [
+          130,
+          0,
+          780,
+          1140
+        ],
+        "full": [
+          0,
+          0,
+          1024,
+          2048
+        ]
+      },
+      "expressions": [
+        {
+          "id": "smile",
+          "label": {
+            "en": "Smile"
+          },
+          "talk": false
+        },
+        {
+          "id": "happy",
+          "label": {
+            "en": "Happy"
+          },
+          "talk": false
+        },
+        {
+          "id": "laugh",
+          "label": {
+            "en": "Laugh"
+          },
+          "talk": false
+        },
+        {
+          "id": "thinking",
+          "label": {
+            "en": "Thinking"
+          },
+          "talk": false
+        },
+        {
+          "id": "surprised",
+          "label": {
+            "en": "Surprised"
+          },
+          "talk": false
+        },
+        {
+          "id": "shy",
+          "label": {
+            "en": "Shy"
+          },
+          "talk": false
+        },
+        {
+          "id": "sad",
+          "label": {
+            "en": "Sad"
+          },
+          "talk": false
+        },
+        {
+          "id": "worried",
+          "label": {
+            "en": "Worried"
+          },
+          "talk": false
+        },
+        {
+          "id": "angry",
+          "label": {
+            "en": "Angry"
+          },
+          "talk": false
+        },
+        {
+          "id": "wink",
+          "label": {
+            "en": "Wink"
+          },
+          "talk": false
+        }
+      ],
+      "package": {
+        "files": [
+          {
+            "path": "LICENSE.md",
+            "sha256": "ebb8776f3dac25b37b14e4ac64c62dd581d0bbfccb62c586dc30e9a19e40dae6",
+            "size": 425
+          },
+          {
+            "path": "README.md",
+            "sha256": "749f79100a47cdccf7549b88edf3429de3fc82df8c86c97ae1628a88a525391e",
+            "size": 510
+          },
+          {
+            "path": "avatar.json",
+            "sha256": "a588ce6474494633db9a477267242e60e7c1079133115407183a78f99faded6c",
+            "size": 1756
+          },
+          {
+            "path": "cover.png",
+            "sha256": "9912c00386c1f9a9bccbb33dbb74fec10ca7d97c16c9d4485d3cb7edba12b1ea",
+            "size": 263805
+          },
+          {
+            "path": "layers/arm_left.webp",
+            "sha256": "b6f3eb0a0ac6a55397920d5bb5898206e9089a8a392217cfc3a7ab5c2f464dd7",
+            "size": 77190
+          },
+          {
+            "path": "layers/arm_right.webp",
+            "sha256": "2018709c7d221d0a7eb2746200df2476527674b818d2006deabc8632cd4612d6",
+            "size": 80734
+          },
+          {
+            "path": "layers/body.webp",
+            "sha256": "de7bba520bf985182521bf3b3087f388fbe9618c85d5f33731b63259fb613112",
+            "size": 265764
+          },
+          {
+            "path": "layers/explain_arm_left.webp",
+            "sha256": "b6f3eb0a0ac6a55397920d5bb5898206e9089a8a392217cfc3a7ab5c2f464dd7",
+            "size": 77190
+          },
+          {
+            "path": "layers/explain_arm_right.webp",
+            "sha256": "11d097402cf216f17a11262c3dcb5e2226237d4bd557c7e126e883a437a3bbfd",
+            "size": 42692
+          },
+          {
+            "path": "layers/explain_arm_right_1.webp",
+            "sha256": "76967134ccf0d87c77b012665b0774e101228e3e3ce542673ff316ab164b0630",
+            "size": 19448
+          },
+          {
+            "path": "layers/explain_arm_right_10.webp",
+            "sha256": "4360331dad81e5ef1dd60433ed440cb1a6f5bab8d58582c78cfc7ea7bed19460",
+            "size": 19214
+          },
+          {
+            "path": "layers/explain_arm_right_11.webp",
+            "sha256": "223082932371afc27f29d4ed7ca68a844ad8290e27d00f6c62817ca853167476",
+            "size": 20236
+          },
+          {
+            "path": "layers/explain_arm_right_12.webp",
+            "sha256": "eabc057f3013ea470400690f51fae4ce44065d9f9cd439f331d42937e4295049",
+            "size": 19624
+          },
+          {
+            "path": "layers/explain_arm_right_13.webp",
+            "sha256": "8885e0436e9c859c61aa0cddb9eb253f27d4ba8603350a11fc31017a0e1cd5d9",
+            "size": 17640
+          },
+          {
+            "path": "layers/explain_arm_right_14.webp",
+            "sha256": "9559c9be5c43a8f03c243edc20eeffc1af5216a8da20fed96ab48dcb932ff0cd",
+            "size": 19178
+          },
+          {
+            "path": "layers/explain_arm_right_15.webp",
+            "sha256": "bd439baf082528262973e9b5ae9e4272d3835f292efabb0a16e9808c1ecb5178",
+            "size": 18070
+          },
+          {
+            "path": "layers/explain_arm_right_16.webp",
+            "sha256": "511f83f5ca147a426ab21e608cedf80b76925c99169d721c22fe2db3241141a4",
+            "size": 18000
+          },
+          {
+            "path": "layers/explain_arm_right_17.webp",
+            "sha256": "292230e3085b094bc0bb8a68d0ec5ca190c29eb46c0345e54e3d45445ead1421",
+            "size": 16630
+          },
+          {
+            "path": "layers/explain_arm_right_2.webp",
+            "sha256": "66b297836e4d4d5da33be9ed21e0d96b1a81213959cc9399a641c20fb21d8dac",
+            "size": 23046
+          },
+          {
+            "path": "layers/explain_arm_right_3.webp",
+            "sha256": "0f110c4ba1b7412e000083a50869ff2a5f03b69952a210e093e8011ef7b77d00",
+            "size": 20894
+          },
+          {
+            "path": "layers/explain_arm_right_4.webp",
+            "sha256": "6dcfd37e3143e979bd39079636464fa58c83378dfa6069b7d3a9e5e4201034ab",
+            "size": 21378
+          },
+          {
+            "path": "layers/explain_arm_right_5.webp",
+            "sha256": "becc2d6947bb9e13e7af9111208581847dabe7477f38458c961811df18d38d46",
+            "size": 17472
+          },
+          {
+            "path": "layers/explain_arm_right_6.webp",
+            "sha256": "7ce5548be24bfad7c89d8fb0221900e41745e7c6abfef373d670e8ec0f9ac0f2",
+            "size": 20366
+          },
+          {
+            "path": "layers/explain_arm_right_7.webp",
+            "sha256": "a27f16ecc9ef65bd4335f80a801efbff5254106ae8e3cb752c5b53f8e5a592c2",
+            "size": 20200
+          },
+          {
+            "path": "layers/explain_arm_right_8.webp",
+            "sha256": "c76f3e704fc5b2b2ef9ab27758029b782c467896913f52a0327e91d8ca0c92d8",
+            "size": 19984
+          },
+          {
+            "path": "layers/explain_arm_right_9.webp",
+            "sha256": "31252bff84608402d1b8369f70cd8291ff62791d8f2d438ef8a5af5de52c636f",
+            "size": 18318
+          },
+          {
+            "path": "layers/expressions/angry.webp",
+            "sha256": "f9a92f1464fe4a9a47e96f98fdd5a9dc008cbed4d579a9e6e767b7b312de57c8",
+            "size": 14918
+          },
+          {
+            "path": "layers/expressions/angry_mouth.webp",
+            "sha256": "304719f729b74520a627982d277aff8a0277c4d448297bfbd4c17e5443968a1e",
+            "size": 10924
+          },
+          {
+            "path": "layers/expressions/happy.webp",
+            "sha256": "cb533c4f47d5a3d09fdcec6d1fd904f065186044141010e6fb50207e7db76c7d",
+            "size": 16032
+          },
+          {
+            "path": "layers/expressions/happy_mouth.webp",
+            "sha256": "580fc2224a5461ab4050d9bb1c6d5ac2e289e0a3d9e2ec350d5917c3129328a0",
+            "size": 11072
+          },
+          {
+            "path": "layers/expressions/laugh.webp",
+            "sha256": "3ace16dc1098a7b40007ce7dc8b8d7049c71f3ac5d4a18e39c76fa9c0be5f9b1",
+            "size": 15466
+          },
+          {
+            "path": "layers/expressions/laugh_mouth.webp",
+            "sha256": "e0a1e4acee920ca7773bf49c2ec4f68d8acf356b6a08b12c12280b6467334c53",
+            "size": 10982
+          },
+          {
+            "path": "layers/expressions/sad.webp",
+            "sha256": "1c8324b02f5c1603d21335ce7dcd3b2c8b0e1afc89bdcbde1bfc084d0f8236a7",
+            "size": 14978
+          },
+          {
+            "path": "layers/expressions/sad_mouth.webp",
+            "sha256": "46d9aad5e90371f81d14ab74dad496c52c08b9d276389ec6e73eeb860bce5dc9",
+            "size": 10872
+          },
+          {
+            "path": "layers/expressions/shy.webp",
+            "sha256": "6b3ff045c7b83d67c7da7a29617c17c5793d6d18ebab7753af9373babbbd8c73",
+            "size": 15126
+          },
+          {
+            "path": "layers/expressions/shy_mouth.webp",
+            "sha256": "0d6f59616fe18216c54e4c28aab8a6b6360148ca515d919c19c19a8ab72729a5",
+            "size": 11008
+          },
+          {
+            "path": "layers/expressions/smile.webp",
+            "sha256": "a57ba581c353cdb5f3d97bda816230326b066a10f8f8cb4356d2e6b4dc68dadc",
+            "size": 15548
+          },
+          {
+            "path": "layers/expressions/smile_mouth.webp",
+            "sha256": "513ef8232cb1d13a9ad0d6d8e9da71ae624a1875eb12a5802d47a35a7d32dc52",
+            "size": 10932
+          },
+          {
+            "path": "layers/expressions/surprised.webp",
+            "sha256": "0d98a55ae67610ab4d7bebcce3d2f63632ac70c6ed724d93c3f54ab8dc1d86d6",
+            "size": 16064
+          },
+          {
+            "path": "layers/expressions/surprised_mouth.webp",
+            "sha256": "dff4786bc0dc06b8f938152edb4e978778264688aedfb87745f250ac3a382657",
+            "size": 10844
+          },
+          {
+            "path": "layers/expressions/thinking.webp",
+            "sha256": "1a54b92ef8b5fcfcae6c09c4fef88720508c1fa4132a97f4b9de4f997def82e8",
+            "size": 15620
+          },
+          {
+            "path": "layers/expressions/thinking_mouth.webp",
+            "sha256": "d8e8dd78c307b47aaded4e101527823d9a93e9f89f930b16af1271ba8052b815",
+            "size": 11018
+          },
+          {
+            "path": "layers/expressions/wink.webp",
+            "sha256": "f1c44fe8512057cfca27e40010bc02dd7120a1fd1de02f314e9e0da71aeaa32f",
+            "size": 7966
+          },
+          {
+            "path": "layers/expressions/wink_mouth.webp",
+            "sha256": "6c4d9065383980a47a5a0d86e16563b8e0d970916e67f0b920858ee4a65ad1d4",
+            "size": 10822
+          },
+          {
+            "path": "layers/expressions/worried.webp",
+            "sha256": "9f5455ae51d962c677277db4b77e92abc71d3b62acd7a4ded9b8bb7a92160c1c",
+            "size": 15664
+          },
+          {
+            "path": "layers/expressions/worried_mouth.webp",
+            "sha256": "1339093300c8ecc9503eded567483860d1d73e8a14d36486601aa511a7ba3f3c",
+            "size": 10938
+          },
+          {
+            "path": "layers/eyes_closed.webp",
+            "sha256": "796c6fd268cece661478125e1302427369555e48a3837877144cbbc3884e8660",
+            "size": 13778
+          },
+          {
+            "path": "layers/eyes_open.webp",
+            "sha256": "a74c766ae22e6155f45ababf3fc7bfeb9e060be32c89f6e765596599859ae95c",
+            "size": 14444
+          },
+          {
+            "path": "layers/face.webp",
+            "sha256": "39ff990a7ee58707749dbaa4029d37cbd2e90326614eb4b58cf163c390224050",
+            "size": 77014
+          },
+          {
+            "path": "layers/legs.webp",
+            "sha256": "13a52f58692eab43cc44040c80d9cc8b7538a994569a6294a2f61588386f5a90",
+            "size": 221468
+          },
+          {
+            "path": "layers/mouth_closed.webp",
+            "sha256": "671919f7d059d97276a41b1c1a3a3450b122b7987a96595ea468b909cb7645ac",
+            "size": 11242
+          },
+          {
+            "path": "layers/mouth_fv.webp",
+            "sha256": "f66f6a4ee298e9f1ff519aa58e237c6190b8490ef39567a8525d0a4d4f5af272",
+            "size": 13262
+          },
+          {
+            "path": "layers/mouth_half.webp",
+            "sha256": "b193cfd4dd7a8b15e3f41667bc1c8f690b621181f46071fba8764e8ee869761c",
+            "size": 13238
+          },
+          {
+            "path": "layers/mouth_l.webp",
+            "sha256": "de59338716baf3e3e8eaed3953094164982e10efafc8a6f5fd5203678529169c",
+            "size": 13340
+          },
+          {
+            "path": "layers/mouth_mbp.webp",
+            "sha256": "3ad9618b23ee7702dba490c3e6babba0d8c42ffe9aeb8ce637dfd5cfc68b2bb9",
+            "size": 13250
+          },
+          {
+            "path": "layers/mouth_open.webp",
+            "sha256": "0552eaff28a40e989ff57c5c7f69234533ab0a1510dcc9b35744c2303637cd6d",
+            "size": 11252
+          },
+          {
+            "path": "layers/mouth_round.webp",
+            "sha256": "6e1127692ab710bed9bf3214ed5015c890cbe11d5037bc23c053df08176ebad6",
+            "size": 10818
+          },
+          {
+            "path": "layers/mouth_wide.webp",
+            "sha256": "b6509415484ee55d29b3fda8a64a6c2dc06cb3bae45d212ea7de50f5cf41c200",
+            "size": 10964
+          },
+          {
+            "path": "layers/point_arm_left.webp",
+            "sha256": "b6f3eb0a0ac6a55397920d5bb5898206e9089a8a392217cfc3a7ab5c2f464dd7",
+            "size": 77190
+          },
+          {
+            "path": "layers/point_arm_right.webp",
+            "sha256": "237ed25dea57ba1a89fed224bdc5e36104aac537b70697b02443f79194f6eb06",
+            "size": 44258
+          },
+          {
+            "path": "layers/point_arm_right_1.webp",
+            "sha256": "76967134ccf0d87c77b012665b0774e101228e3e3ce542673ff316ab164b0630",
+            "size": 19448
+          },
+          {
+            "path": "layers/point_arm_right_10.webp",
+            "sha256": "c3b5a096ac218da68ddba8bb1db3bb8aae40afe95374b4d001cd57bd2881e27e",
+            "size": 17754
+          },
+          {
+            "path": "layers/point_arm_right_11.webp",
+            "sha256": "b22d5790a2cd02b06c29cba97314eacfd4fc5751d915f522d0de7427c1d85c90",
+            "size": 15304
+          },
+          {
+            "path": "layers/point_arm_right_12.webp",
+            "sha256": "4559fd036435d259ddc320fc41ea18fe3c9764a759cff9139be40c2a17a1175a",
+            "size": 19744
+          },
+          {
+            "path": "layers/point_arm_right_13.webp",
+            "sha256": "0be279388a04a926c1bbfded4c26b142f95eb7cd6cb012dab4fdb6696d5f3bf2",
+            "size": 18612
+          },
+          {
+            "path": "layers/point_arm_right_14.webp",
+            "sha256": "26e0eaa6dc434b4157c390220f4586bfa759eb0fe2badd8ee82c26d45da64753",
+            "size": 19682
+          },
+          {
+            "path": "layers/point_arm_right_15.webp",
+            "sha256": "3c46b84ff2b129422847a24d81e023d90c0c902f5277c10f23d347cd5c1cf873",
+            "size": 17896
+          },
+          {
+            "path": "layers/point_arm_right_16.webp",
+            "sha256": "468346b1d115a81db03fae40629f60415da839fc049b8b682dddc6530dc17000",
+            "size": 18162
+          },
+          {
+            "path": "layers/point_arm_right_17.webp",
+            "sha256": "171e2ddfc1572d07baca6ddb1c796a3ed02043dbfae9a64b2399dcd899d89653",
+            "size": 16786
+          },
+          {
+            "path": "layers/point_arm_right_2.webp",
+            "sha256": "3298161d976860ee2bb5cdb71c775353a55c873a0ce809bb149819aac5cdc5f8",
+            "size": 23206
+          },
+          {
+            "path": "layers/point_arm_right_3.webp",
+            "sha256": "4bcc3495c22b74c2a89c6fe184d7721092ad28420fdc72ba606747c336f1cd4a",
+            "size": 22660
+          },
+          {
+            "path": "layers/point_arm_right_4.webp",
+            "sha256": "8666991c7eb6c3c1e2026931d25dcf358308d342e1c7995b70595acef9168191",
+            "size": 22894
+          },
+          {
+            "path": "layers/point_arm_right_5.webp",
+            "sha256": "dda04ad377a87809e7f64c75a51652ef72056f3cf4d0d5e0020150f3775084b5",
+            "size": 19292
+          },
+          {
+            "path": "layers/point_arm_right_6.webp",
+            "sha256": "f1f0122bce756cf7375460107d6df99fe9aae40b75c50738f29ef14134179b93",
+            "size": 21932
+          },
+          {
+            "path": "layers/point_arm_right_7.webp",
+            "sha256": "06bce75dc4629a5306d56b8d13dcb32a471dafc5d3cfadb4ebb71d5734dd3ba7",
+            "size": 21586
+          },
+          {
+            "path": "layers/point_arm_right_8.webp",
+            "sha256": "7c4ff957d77baece4f863470b34a27cb950c86db2e6bfdb47a4b029efea8e4e8",
+            "size": 20602
+          },
+          {
+            "path": "layers/point_arm_right_9.webp",
+            "sha256": "f8359224a665633d1443fc4c919f4fbd93b0ebca0996b02d34cd03383b84d347",
+            "size": 17932
+          },
+          {
+            "path": "layers/ready_arm_right.webp",
+            "sha256": "beb0ec46850d69ee28f1f1daec312fedfacdcc06098c0c98452c71a856e89d2f",
+            "size": 55796
+          },
+          {
+            "path": "layers/think_arm_left.webp",
+            "sha256": "b6f3eb0a0ac6a55397920d5bb5898206e9089a8a392217cfc3a7ab5c2f464dd7",
+            "size": 77190
+          },
+          {
+            "path": "layers/think_arm_right.webp",
+            "sha256": "c17431ca7a9334185978fb7dcfa9dfd3ccd8778e7b872668fac762a48b8adfe3",
+            "size": 73816
+          },
+          {
+            "path": "layers/think_arm_right_1.webp",
+            "sha256": "2018709c7d221d0a7eb2746200df2476527674b818d2006deabc8632cd4612d6",
+            "size": 80734
+          },
+          {
+            "path": "layers/think_arm_right_10.webp",
+            "sha256": "3264513abdea258c7d406988d40045b9dd09d3aad06c9a878acbd457a371a1d8",
+            "size": 26608
+          },
+          {
+            "path": "layers/think_arm_right_11.webp",
+            "sha256": "0deb15643fef0f0b6fd1eefd87df9e5f70f74a66565da37b514d1d38e0a4068a",
+            "size": 27398
+          },
+          {
+            "path": "layers/think_arm_right_12.webp",
+            "sha256": "6dea0735c930add7634e5bf3fb0492309fe1b1c100ecc4dc371ec3ec11089953",
+            "size": 27932
+          },
+          {
+            "path": "layers/think_arm_right_13.webp",
+            "sha256": "8bda33fab664b5b5892e0900c2abe4d20a84d03b6f66b1c03f14551b5ed9bd25",
+            "size": 86842
+          },
+          {
+            "path": "layers/think_arm_right_14.webp",
+            "sha256": "37ccc928a96852df8e775a7939655c70703c5411c74a62bc27ca75477f3ba5b9",
+            "size": 29200
+          },
+          {
+            "path": "layers/think_arm_right_15.webp",
+            "sha256": "2aace22c7ee6868c1df4864941d5de8f47bf263c54d30bd4284e7721b51d7910",
+            "size": 27254
+          },
+          {
+            "path": "layers/think_arm_right_16.webp",
+            "sha256": "6717c6a08850be012085646f16ec4745f08cf39d05afeea1dc677ae935f14201",
+            "size": 25954
+          },
+          {
+            "path": "layers/think_arm_right_17.webp",
+            "sha256": "20b885210c89fc273b75341ab3268ee450c4b3a2f506a957784bfa494626dad8",
+            "size": 74208
+          },
+          {
+            "path": "layers/think_arm_right_2.webp",
+            "sha256": "f6ccb296ba1f9083cb8958942205c7a66a0098e999246890b3bd0675dbe21193",
+            "size": 26494
+          },
+          {
+            "path": "layers/think_arm_right_3.webp",
+            "sha256": "330fb2cdd85c70ed73c081884b1656002cdb058606199030ea3e16a6a44a6a71",
+            "size": 27502
+          },
+          {
+            "path": "layers/think_arm_right_4.webp",
+            "sha256": "b68e907d28de587b32453a64bc8d6c95d8be59cce7c1ca824ae1a053756bae46",
+            "size": 27540
+          },
+          {
+            "path": "layers/think_arm_right_5.webp",
+            "sha256": "f7d7479210962f94c6fb6bff5a048116f4ddff5b0050dce6dcf326b0d144f019",
+            "size": 81320
+          },
+          {
+            "path": "layers/think_arm_right_6.webp",
+            "sha256": "5b7db86bc0e7828e3b9d4ba13f52d3b9308ef4600a3be75adfcdee2f84204266",
+            "size": 26770
+          },
+          {
+            "path": "layers/think_arm_right_7.webp",
+            "sha256": "2be263cc593c8765f63029c46b199d519090c2aace8e0acd629e48d9b915d716",
+            "size": 27194
+          },
+          {
+            "path": "layers/think_arm_right_8.webp",
+            "sha256": "17fe7eb4a55e984b05611b8221e9e79a1a885cca0a8d9fb811a34cd338f02f8c",
+            "size": 26734
+          },
+          {
+            "path": "layers/think_arm_right_9.webp",
+            "sha256": "f51287d4aaa0a9961c2bac45d4e14b831ed4eb36136ea0b510233f63d5b784aa",
+            "size": 86498
+          },
+          {
+            "path": "layers/wave_arm_left.webp",
+            "sha256": "b6f3eb0a0ac6a55397920d5bb5898206e9089a8a392217cfc3a7ab5c2f464dd7",
+            "size": 77190
+          },
+          {
+            "path": "layers/wave_arm_right.webp",
+            "sha256": "7cc3f39e6590df02c9efd298472a1c130ca4c77fabba89113a505b4f11d319f9",
+            "size": 50552
+          },
+          {
+            "path": "layers/wave_arm_right_1.webp",
+            "sha256": "76967134ccf0d87c77b012665b0774e101228e3e3ce542673ff316ab164b0630",
+            "size": 19448
+          },
+          {
+            "path": "layers/wave_arm_right_10.webp",
+            "sha256": "7f6ab0bbc964cb31931fe1341b152cd8a4471c80d927dff1c32a0f1b62bcf6d1",
+            "size": 20850
+          },
+          {
+            "path": "layers/wave_arm_right_11.webp",
+            "sha256": "f680ae9b6905f3b9d226420c425c1d4a93d51f8f6c6781b9502064306f85e80c",
+            "size": 19030
+          },
+          {
+            "path": "layers/wave_arm_right_12.webp",
+            "sha256": "76bc787be2cfd783067595a65ed3b2158c0735ed5c7787516644fce9c6bb3b27",
+            "size": 23896
+          },
+          {
+            "path": "layers/wave_arm_right_13.webp",
+            "sha256": "a44c7c1711cb31e3546538e178da613e283527e5afdc2a82fc56ac7cddc4d04b",
+            "size": 21810
+          },
+          {
+            "path": "layers/wave_arm_right_14.webp",
+            "sha256": "9707a92bde9f0b00545734ba32a1ca1d804d7f2939c11e94c4f27b2d6ea3a289",
+            "size": 23610
+          },
+          {
+            "path": "layers/wave_arm_right_15.webp",
+            "sha256": "62c41213ee41b8abe15203eedf964e63cc1e1945ca1a247ee68f57202b7fa5a6",
+            "size": 22776
+          },
+          {
+            "path": "layers/wave_arm_right_16.webp",
+            "sha256": "62a99658e2d74c2af72a24dc852f697e01ee967708de743ea67811bcc984b9b8",
+            "size": 23434
+          },
+          {
+            "path": "layers/wave_arm_right_17.webp",
+            "sha256": "b03c33e91af6cd9120e93e8b05bfc343fe34ecae78c52ecf63f03b4f81821dc7",
+            "size": 20884
+          },
+          {
+            "path": "layers/wave_arm_right_2.webp",
+            "sha256": "50aa496f516625935bf21b92dac89e581d99119835c9c3f3d2a26e20b44997f0",
+            "size": 23482
+          },
+          {
+            "path": "layers/wave_arm_right_3.webp",
+            "sha256": "67cbacd5921f05c6e0ec499bdc344081325f0548ce196e09b22c0eb80492ef7a",
+            "size": 26498
+          },
+          {
+            "path": "layers/wave_arm_right_4.webp",
+            "sha256": "8bad4c24ae8a3a89de51a9a695f9e3d414cf2fdac2d3b5a0b7d794e3cfcaec13",
+            "size": 27264
+          },
+          {
+            "path": "layers/wave_arm_right_5.webp",
+            "sha256": "8471a04a4a7a65f22062c0d30d94bfd23e64bfe9ecb5a537264a98094c62160e",
+            "size": 23902
+          },
+          {
+            "path": "layers/wave_arm_right_6.webp",
+            "sha256": "6e8cceb7f098670dec6860a55c37ba150002fcf869633356d9f2cfdfaaeb6778",
+            "size": 25910
+          },
+          {
+            "path": "layers/wave_arm_right_7.webp",
+            "sha256": "d22c56044516d185652143101222c8877d6fc34a77b2bbf909c66a8d6f55b011",
+            "size": 27302
+          },
+          {
+            "path": "layers/wave_arm_right_8.webp",
+            "sha256": "53fd367b5000af06c8e93d0ea9013fc3c3b30393f5a413a709e2e06067a5fc0b",
+            "size": 25614
+          },
+          {
+            "path": "layers/wave_arm_right_9.webp",
+            "sha256": "5c747e8d6ce96531d3f42f44922ca8f8a09e7e9b97f75149fa0059ee375c93ae",
+            "size": 22562
+          }
+        ],
+        "sha256": "22b2d33cd11a57a7e08a162f83dcdd25b90249f85f40b8f9de00b525dd276f40"
+      }
+    }
+  ]
+}

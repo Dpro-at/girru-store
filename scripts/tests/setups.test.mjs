@@ -9,7 +9,7 @@ const source=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 async function fixture(t,change=m=>m){
  const root=await fs.mkdtemp(path.join(os.tmpdir(),'girru-setups-'));t.after(()=>fs.rm(root,{recursive:true,force:true}));
  await fs.mkdir(path.join(root,'scripts'));
- for(const f of ['build-index.mjs','catalog-media.mjs'])await fs.copyFile(path.join(source,'scripts',f),path.join(root,'scripts',f));
+ for(const f of ['build-index.mjs','catalog-media.mjs','avatars.mjs'])await fs.copyFile(path.join(source,'scripts',f),path.join(root,'scripts',f));
  const m=JSON.parse(await fs.readFile(path.join(source,'setups/marketing-agency/manifest.json'),'utf8'));
  for(const [folder,ids] of [['specialties',m.setup.team.map(a=>a.specialty)],['skills',m.setup.team.flatMap(a=>a.skills)],['apps',m.setup.apps]])
   for(const id of new Set(ids)){const d=path.join(root,folder,id);await fs.mkdir(d,{recursive:true});const x=JSON.parse(await fs.readFile(path.join(source,folder,id,'manifest.json'),'utf8'));delete x.images;delete x.iconImage;delete x.runtime;await fs.writeFile(path.join(d,'manifest.json'),JSON.stringify(x));if(folder==='apps'&&await fs.stat(path.join(source,folder,id,'package')).catch(()=>null))await fs.cp(path.join(source,folder,id,'package'),path.join(d,'package'),{recursive:true});}

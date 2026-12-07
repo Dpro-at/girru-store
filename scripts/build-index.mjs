@@ -1,12 +1,13 @@
 #!/usr/bin/env node
-// Builds index.json from the item folders (apps/, mcp/, skills/, specialties/) and setups.json
-// from setups/, one manifest.json per item. The rules match what Girru accepts (its parseStoreIndex),
+// Builds index.json from the item folders (apps/, mcp/, skills/, specialties/), setups.json
+// from setups/ (one manifest.json per item) and avatars.json from avatars/ (scripts/avatars.mjs). The rules match what Girru accepts (its parseStoreIndex),
 // so an item that passes here shows in the Store. `--check` fails if either file is out of date.
 // Node 20+, no packages.
 import fs from 'node:fs';
 import {readCatalogMedia} from './catalog-media.mjs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
+import { buildAvatars } from './avatars.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const KINDS = { apps: 'app', mcp: 'mcp', skills: 'skill', specialties: 'specialty', setups: 'setup' };
@@ -240,7 +241,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     const built = buildIndex();
     // Girru's own limits: past them the Store refuses the whole index.
     if (built.items.length > 2000 || built.collections.length > 20 || built.collections.some((c) => c.items.length > 60)) throw new Error('index.json is over Girru\'s limits (2000 items, 20 collections, 60 items each)');
-    const files = { 'index.json': JSON.stringify(built, null, 2) + '\n', 'setups.json': JSON.stringify(buildSetups(), null, 2) + '\n' };
+    const files = { 'index.json': JSON.stringify(built, null, 2) + '\n', 'setups.json': JSON.stringify(buildSetups(), null, 2) + '\n', 'avatars.json': JSON.stringify(buildAvatars(ROOT), null, 2) + '\n' };
     for (const [name, text] of Object.entries(files)) {
       const file = path.join(ROOT, name);
       if (process.argv.includes('--check')) {
