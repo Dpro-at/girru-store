@@ -12,7 +12,7 @@
       "summary": {
         "en": "Full-body painted character: talks with a mouth shape for each sound, blinks, and moves his hands (think, point, wave, explain)."
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "updated": "2026-12-07",
       "maker": "Girru",
       "license": "own-art",
@@ -130,7 +130,7 @@
           },
           {
             "path": "avatar.json",
-            "sha256": "a588ce6474494633db9a477267242e60e7c1079133115407183a78f99faded6c",
+            "sha256": "63630dd9622fdf23f1f5cb792171e3459e5b5cd8d5105bf734749f6caf12dae3",
             "size": 1756
           },
           {
@@ -255,8 +255,8 @@
           },
           {
             "path": "layers/expressions/angry_mouth.webp",
-            "sha256": "304719f729b74520a627982d277aff8a0277c4d448297bfbd4c17e5443968a1e",
-            "size": 10924
+            "sha256": "9e255f48fa72dbbacb7694e006bcd276ea531163ea82c99b8decc6ddf24606b7",
+            "size": 10198
           },
           {
             "path": "layers/expressions/happy.webp",
@@ -265,8 +265,8 @@
           },
           {
             "path": "layers/expressions/happy_mouth.webp",
-            "sha256": "580fc2224a5461ab4050d9bb1c6d5ac2e289e0a3d9e2ec350d5917c3129328a0",
-            "size": 11072
+            "sha256": "d5ceea229d9063f4c61b0b6917b3877051395e8c86caff75e89651c612f6855a",
+            "size": 10414
           },
           {
             "path": "layers/expressions/laugh.webp",
@@ -275,8 +275,8 @@
           },
           {
             "path": "layers/expressions/laugh_mouth.webp",
-            "sha256": "e0a1e4acee920ca7773bf49c2ec4f68d8acf356b6a08b12c12280b6467334c53",
-            "size": 10982
+            "sha256": "1bd374937b11a919d72ecf28c04e69b3875f3ef9fa0bef6e5d51f754ba947e24",
+            "size": 10170
           },
           {
             "path": "layers/expressions/sad.webp",
@@ -285,8 +285,8 @@
           },
           {
             "path": "layers/expressions/sad_mouth.webp",
-            "sha256": "46d9aad5e90371f81d14ab74dad496c52c08b9d276389ec6e73eeb860bce5dc9",
-            "size": 10872
+            "sha256": "8f11c4c781c0c3f61e0bb107a078ea1798fb3818eccdb4c48819a3e6fee40e81",
+            "size": 10222
           },
           {
             "path": "layers/expressions/shy.webp",
@@ -295,8 +295,8 @@
           },
           {
             "path": "layers/expressions/shy_mouth.webp",
-            "sha256": "0d6f59616fe18216c54e4c28aab8a6b6360148ca515d919c19c19a8ab72729a5",
-            "size": 11008
+            "sha256": "1948c5ac5e423c2ef04bc0bf7c9d76b59d3ab95e96665ed2b616d4a4e38fc858",
+            "size": 10332
           },
           {
             "path": "layers/expressions/smile.webp",
@@ -305,8 +305,8 @@
           },
           {
             "path": "layers/expressions/smile_mouth.webp",
-            "sha256": "513ef8232cb1d13a9ad0d6d8e9da71ae624a1875eb12a5802d47a35a7d32dc52",
-            "size": 10932
+            "sha256": "f43235c921051eff70626cd762fca082fa935b5a3555840f04bdc31f163e2c12",
+            "size": 10264
           },
           {
             "path": "layers/expressions/surprised.webp",
@@ -315,8 +315,8 @@
           },
           {
             "path": "layers/expressions/surprised_mouth.webp",
-            "sha256": "dff4786bc0dc06b8f938152edb4e978778264688aedfb87745f250ac3a382657",
-            "size": 10844
+            "sha256": "07877501f672197ac7275691c2c4cb52e074e7573bee6932c5f1e2110989c44b",
+            "size": 10090
           },
           {
             "path": "layers/expressions/thinking.webp",
@@ -325,8 +325,8 @@
           },
           {
             "path": "layers/expressions/thinking_mouth.webp",
-            "sha256": "d8e8dd78c307b47aaded4e101527823d9a93e9f89f930b16af1271ba8052b815",
-            "size": 11018
+            "sha256": "cdb03cc4ae779983904f25548065f05e0ef731cace4126cf4d9a98941f66f7c3",
+            "size": 10318
           },
           {
             "path": "layers/expressions/wink.webp",
@@ -335,8 +335,8 @@
           },
           {
             "path": "layers/expressions/wink_mouth.webp",
-            "sha256": "6c4d9065383980a47a5a0d86e16563b8e0d970916e67f0b920858ee4a65ad1d4",
-            "size": 10822
+            "sha256": "c147f3e0ddd0dd07a3fab095c01179b7c5d076b86b31500cb43a5878217bbc22",
+            "size": 10034
           },
           {
             "path": "layers/expressions/worried.webp",
@@ -345,8 +345,8 @@
           },
           {
             "path": "layers/expressions/worried_mouth.webp",
-            "sha256": "1339093300c8ecc9503eded567483860d1d73e8a14d36486601aa511a7ba3f3c",
-            "size": 10938
+            "sha256": "f70f399ff8e19be2dbbc295938aacde76621b5792946257fa1e2a351a534a81b",
+            "size": 10342
           },
           {
             "path": "layers/eyes_closed.webp",
@@ -699,7 +699,7 @@
             "size": 22562
           }
         ],
-        "sha256": "22b2d33cd11a57a7e08a162f83dcdd25b90249f85f40b8f9de00b525dd276f40"
+        "sha256": "2ba47e000875346469e52fababf05ed8d47d63b3b87ae326b9ca5f7e3aac12a4"
       }
     }
   ]
