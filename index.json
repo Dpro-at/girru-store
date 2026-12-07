@@ -19,10 +19,10 @@
       "id": "new",
       "title": "New in the store",
       "items": [
+        "agent-connect",
         "browser",
         "seo",
         "waf-security",
-        "agent-connect",
         "genvr",
         "code",
         "3d-artist",
@@ -41,12 +41,12 @@
       "source": "girru",
       "name": "Agent Connect",
       "summary": "Your messaging channels, added when you need them.",
-      "description": "Connect the 33 integrations provided by the existing Agent Connect package. Telegram and Discord use its Node transports; other channels retain their optional isolated Python setup. Adding the app does not sign in to a new account or install Python providers. Previously enabled channels can resume after restart. Your channel settings and history stay when you remove it.",
+      "description": "Connect the 33 integrations provided by the existing Agent Connect package. Telegram and Discord use its Node transports; other channels retain their optional isolated Python setup. Adding the app does not sign in to a new account or install Python providers. Voice notes on Telegram and WhatsApp are written out on your computer and answered with a voice note. Previously enabled channels can resume after restart. Your channel settings and history stay when you remove it.",
       "icon": "message",
       "maker": "Girru",
       "verified": true,
-      "version": "0.3.0",
-      "updated": "2026-11-05",
+      "version": "0.4.0",
+      "updated": "2026-12-05",
       "category": "productivity",
       "permissions": [
         "Connects the channels you explicitly enable",
@@ -64,12 +64,12 @@
         "files": [
           {
             "path": "agentplayer.plugin.json",
-            "sha256": "e813b4d7eab1963276e65bf620c692b9f399d5ec5e960b8be5bdf73e1cc7886c",
+            "sha256": "750eadfa335b488d2ea214c0be81cf7b9d964d0fd027fb71ce154cc6c5ad8790",
             "size": 581
           },
           {
             "path": "index.js",
-            "sha256": "65f127557981c5a20faf866321fad3adeb23d191026f60cee431bc49e25eb81d",
+            "sha256": "142a4b1ed593e4331ecf3723df973ec366ba20ec5d7e0517054bd69acd61d270",
             "size": 3971
           },
           {
@@ -79,7 +79,7 @@
           },
           {
             "path": "runtime-packages.npm",
-            "sha256": "2996b312d498696fa07331a7a654294f034913168067e2b800140dc239388a69",
+            "sha256": "dbc13cf10437a7ee30107767bb0de919b1428afddad028528732f93c4dd41a76",
             "size": 10978
           },
           {
@@ -88,7 +88,7 @@
             "size": 1618
           }
         ],
-        "sha256": "085ccfddeefc0477921bbf28da61256527ce3c37bbe21a801bfb737959109ced"
+        "sha256": "42818a3d4e0b32499485f5c21c8c94fd00fe45c8cd70b8744a13e81e1c618f8b"
       },
       "images": [
         {

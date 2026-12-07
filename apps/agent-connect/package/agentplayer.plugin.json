@@ -2,7 +2,7 @@
   "id": "agent-connect",
   "name": "Agent Connect",
   "description": "The existing Agent Connect package, installed separately. Configure channels in Settings \u203a Channels.",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "type": "channel",
   "author": "Dpro",
   "main": "index.js",

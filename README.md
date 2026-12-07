@@ -94,7 +94,7 @@ Platforms: `darwin-arm64`, `darwin-x64`, `win32-x64`, `linux-x64`. `runtime.vers
 
 ## Agent Connect
 
-Agent Connect uses the existing `agent-connect-dpro` 0.2.0 package and its 33 integrations. Its reviewed `runtime-packages.npm` descriptor pins the library and 35 dependencies to exact npm archive URLs, sizes and SHA-256 hashes. Girru extracts these archives into the app folder without invoking npm or running package scripts. The descriptor is a reserved root package file; older Girru clients list the catalogue but cannot add this app until they support that file.
+Agent Connect uses the existing `agent-connect-dpro` package and its 33 integrations; its version changes are listed in [apps/agent-connect/CHANGELOG.md](apps/agent-connect/CHANGELOG.md). Its reviewed `runtime-packages.npm` descriptor pins the library and 35 dependencies to exact npm archive URLs, sizes and SHA-256 hashes. Girru extracts these archives into the app folder without invoking npm or running package scripts. The descriptor is a reserved root package file; older Girru clients list the catalogue but cannot add this app until they support that file.
 
 Get Agent Connect from the Store, restart Girru, then open Settings → Channels to enable it and configure a connection. Getting the app does not connect an account or install Python. Telegram and Discord use the existing Node transports; the other integrations need the package's existing optional Python environment. An in-place update preserves the owner's existing enabled setting. Removing the app stops its connections and keeps channel settings, credentials, history and provider state. Re-adding it leaves it disabled until the owner enables it again and restarts Girru.
 
