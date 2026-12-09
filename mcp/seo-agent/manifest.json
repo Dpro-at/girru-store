@@ -1,0 +1,27 @@
+{
+  "id": "seo-agent",
+  "kind": "mcp",
+  "name": "SEO Agent",
+  "summary": "SEO Agent tools for any agent: sites, keywords, competitors, content briefs and SEO checks.",
+  "description": "Gives your agents the tools of your SEO Agent account: list your sites, read Search Console and Bing reports, track keywords, follow competitors, find keyword opportunities, write content briefs and check a page's SEO. Add it in MCP connections as a remote server: address https://seo-agent.net/api/mcp (streamable HTTP), signed in with your SEO Agent account (OAuth). The connection starts switched off, and you choose which agents may use which tools. SEO Agent has a free trial; after it, the subscription is paid to SEO Agent from your own account. For the full marketing page with approved social publishing, add the Marketing app instead.",
+  "icon": "search",
+  "maker": "Girru",
+  "version": "1.0.0",
+  "updated": "2026-12-09",
+  "category": "marketing",
+  "permissions": [
+    "Connects only to SEO Agent at seo-agent.net, signed in with your own SEO Agent account",
+    "Reads your sites, Search Console and Bing reports, tracked keywords, competitors and saved posts",
+    "Can add, change or delete tracked keywords, competitors and saved posts, each only with your approval",
+    "Gives no tools to an agent until you grant them in Girru"
+  ],
+  "worksWith": [
+    "SEO Agent"
+  ],
+  "languages": [
+    "English"
+  ],
+  "pricing": {
+    "model": "free"
+  }
+}
