@@ -11,6 +11,7 @@ skills/<id>/manifest.json       a skill (written guidance)
 specialties/<id>/manifest.json  a specialty (a job an agent can have)
 setups/<id>/manifest.json       a setup (a ready company: agents, skills, apps and regular work)
 index.json                      built from the folders except setups/: never edit it by hand
+index.sig.json                  the maintainer's signature over index.json and setups.json (signing/)
 setups.json                     built from setups/: never edit it by hand
 avatars/<id>/avatar.json        an avatar (a 2D layer character for agents), with cover, layers/, LICENSE.md, README.md
 avatars.json                    built from avatars/: never edit it by hand
@@ -65,6 +66,8 @@ node scripts/build-index.mjs
 ```
 
 `node scripts/build-index.mjs --check` fails when `index.json` is out of date; it runs on every pull request.
+
+`index.sig.json` is the maintainer's signature over `index.json` and `setups.json` (Ed25519 + ML-DSA-65). Girru versions that pin the Store key use the index only as signed; see `signing/README.md`.
 
 ## Adding an item
 
