@@ -2,7 +2,8 @@
 
 1. Fork this repository and add one folder for your item under `apps/`, `mcp/`, `skills/`, `specialties/` or `setups/`, with a `manifest.json`, or under `avatars/` with an `avatar.json` (see the README).
 2. Run `node scripts/build-index.mjs` and commit the updated `index.json` (and `setups.json` or `avatars.json` when you changed a setup or an avatar).
-3. Open a pull request that says what the item does and why it asks for each permission.
+3. Do not edit `index.sig.json`: a maintainer signs the index after merging (see `signing/README.md`).
+4. Open a pull request that says what the item does and why it asks for each permission.
 
 ## Review
 
