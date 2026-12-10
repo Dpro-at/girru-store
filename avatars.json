@@ -3,6 +3,1512 @@
   "items": [
     {
       "schema": 1,
+      "id": "avatar11",
+      "kind": "avatar",
+      "type": "2d-layers",
+      "owner": {
+        "id": "girru",
+        "name": "Girru"
+      },
+      "path": "avatars/girru/avatar11",
+      "figure": "person",
+      "portrays": "fictional",
+      "name": {
+        "en": "Avatar 11"
+      },
+      "summary": {
+        "en": "Avatar 11: full-body painted character. Talks with a mouth shape for each sound, blinks and shows 9 expressions."
+      },
+      "version": "0.1.0",
+      "updated": "2026-12-11",
+      "maker": "Girru",
+      "license": "own-art",
+      "madeWithAI": true,
+      "gender": "girl",
+      "framing": "full-body",
+      "style": "painted-3d",
+      "canvas": [
+        1024,
+        2048
+      ],
+      "crops": {
+        "head": [
+          306,
+          71,
+          420,
+          420
+        ],
+        "half": [
+          122,
+          0,
+          780,
+          1140
+        ],
+        "full": [
+          0,
+          0,
+          1024,
+          2048
+        ]
+      },
+      "expressions": [
+        {
+          "id": "smile",
+          "label": {
+            "en": "Smile"
+          },
+          "talk": false
+        },
+        {
+          "id": "happy",
+          "label": {
+            "en": "Happy"
+          },
+          "talk": false
+        },
+        {
+          "id": "laugh",
+          "label": {
+            "en": "Laugh"
+          },
+          "talk": false
+        },
+        {
+          "id": "thinking",
+          "label": {
+            "en": "Thinking"
+          },
+          "talk": false
+        },
+        {
+          "id": "surprised",
+          "label": {
+            "en": "Surprised"
+          },
+          "talk": false
+        },
+        {
+          "id": "shy",
+          "label": {
+            "en": "Shy"
+          },
+          "talk": false
+        },
+        {
+          "id": "sad",
+          "label": {
+            "en": "Sad"
+          },
+          "talk": false
+        },
+        {
+          "id": "worried",
+          "label": {
+            "en": "Worried"
+          },
+          "talk": false
+        },
+        {
+          "id": "angry",
+          "label": {
+            "en": "Angry"
+          },
+          "talk": false
+        }
+      ],
+      "package": {
+        "files": [
+          {
+            "path": "LICENSE.md",
+            "sha256": "9bb9cefd350de902a9aef29a989e0913d6fcb7ba47e140d24719bf9bf369f255",
+            "size": 383
+          },
+          {
+            "path": "README.md",
+            "sha256": "5d4610fe2c1ff94734b8f5311b7e84a2ca67c848a140cb97451dfb4e305f1911",
+            "size": 367
+          },
+          {
+            "path": "avatar.json",
+            "sha256": "8ffd4001c36c861e6e836f06fa6474215e06a06d077c43c961ba066be0024eba",
+            "size": 1751
+          },
+          {
+            "path": "cover.png",
+            "sha256": "558e0f5dd0d4e9b18c4c44a327840640ad3072c1fa170a1d6739077590abf127",
+            "size": 98568
+          },
+          {
+            "path": "layers/body.webp",
+            "sha256": "57da7f5b2b5f5a5f7b4dbbbe7d3fa3a603c2af770e760ee4f50e697c08c2fd41",
+            "size": 728050
+          },
+          {
+            "path": "layers/expressions/angry.webp",
+            "sha256": "ea1e869740b9994c9af9902c909ba04bb174f8efacc9a2439e981ee283093c2b",
+            "size": 17572
+          },
+          {
+            "path": "layers/expressions/happy.webp",
+            "sha256": "b6847a6fc3345430e35185dc592eacd4082b18ca9e92a95da7decb0011db06d5",
+            "size": 17030
+          },
+          {
+            "path": "layers/expressions/laugh.webp",
+            "sha256": "68d419619d4f975fd9ef896d5a19f394649a02d183eb237237896212247a1170",
+            "size": 16402
+          },
+          {
+            "path": "layers/expressions/sad.webp",
+            "sha256": "7398f66e69b136801edefba8654b5ef88e4c14315526a3c0d3a5b589de87bbb0",
+            "size": 17354
+          },
+          {
+            "path": "layers/expressions/shy.webp",
+            "sha256": "2e69bd4ccaa5b0bd81fdee7b0afcdd663c25829fd883ee52b4dfe04ab1f5380c",
+            "size": 16630
+          },
+          {
+            "path": "layers/expressions/smile.webp",
+            "sha256": "48e8b76050c1f6bb01d949dba838ad90ebcb4723744bc2e4f43ff40de6025a80",
+            "size": 17034
+          },
+          {
+            "path": "layers/expressions/surprised.webp",
+            "sha256": "800ca99b76613f81ca81d4c1a7f9c0d3f89682cb7a256a713a5920ac49fec755",
+            "size": 18180
+          },
+          {
+            "path": "layers/expressions/thinking.webp",
+            "sha256": "50a0db6954e662c2bc3418a2aee42a1d343a13732bc515b1487a291ae0cd5599",
+            "size": 17506
+          },
+          {
+            "path": "layers/expressions/worried.webp",
+            "sha256": "f1359cf7d8059661b267f7dad1093a8ffc7f5702e07661adbf0c957280a8b10e",
+            "size": 17886
+          },
+          {
+            "path": "layers/eyes_closed.webp",
+            "sha256": "0de878d985aa3b8acb2cf3202fda16127b7cdced019726d89e64884366f37b9b",
+            "size": 8826
+          },
+          {
+            "path": "layers/eyes_open.webp",
+            "sha256": "ba118ec509b4bce6e6cca05139c4aeea54c45c4e38c345287cbe4f7ae8c69476",
+            "size": 128
+          },
+          {
+            "path": "layers/face.webp",
+            "sha256": "11bf2b1b6e3a567d9a86c449e759a0303c8d2aa5f6f2bae95fef6f8511c8d4d6",
+            "size": 190118
+          },
+          {
+            "path": "layers/mouth_closed.webp",
+            "sha256": "2e54752b10cf4a2e0ffe2a0c4a2888b246ae51b6a0b7556480c1f8ddb24ce235",
+            "size": 7184
+          },
+          {
+            "path": "layers/mouth_fv.webp",
+            "sha256": "c36b1998da4c155f3ccc9faddaaa1ba67f5730eaf46fbe401dce31b4edd25bf1",
+            "size": 7424
+          },
+          {
+            "path": "layers/mouth_half.webp",
+            "sha256": "c1c52627451c09c7ae82cd9b116cfa36b19967945c739d4df37dd330a27940d3",
+            "size": 7646
+          },
+          {
+            "path": "layers/mouth_l.webp",
+            "sha256": "6e9ab9867b6f0b6f8727249f73e52d70a312b36f7423e9acc88d58c525d687f6",
+            "size": 7644
+          },
+          {
+            "path": "layers/mouth_mbp.webp",
+            "sha256": "b3694da90caec6355e84a3c63f995bc0dbe89fb69c35112cf7411bda9c719bb6",
+            "size": 7146
+          },
+          {
+            "path": "layers/mouth_open.webp",
+            "sha256": "b946ccbe38459519869701ca9fce38164e86e34bea4817f4b9a2182745919482",
+            "size": 7978
+          },
+          {
+            "path": "layers/mouth_round.webp",
+            "sha256": "a776cd99d37a92e6e0747b3c578bb58967d0fbe6e63cd9ccc82732f36fd34653",
+            "size": 7690
+          },
+          {
+            "path": "layers/mouth_wide.webp",
+            "sha256": "e53614d0c8d0cd66a1d9e5f1dcd96e6ef64ffbad2750a7846212267c6f4a5abe",
+            "size": 7806
+          }
+        ],
+        "sha256": "86adee077c00f901687fca0a24bb7851174c05699397f3678ee26b02a2a8df83"
+      }
+    },
+    {
+      "schema": 1,
+      "id": "kai",
+      "kind": "avatar",
+      "type": "2d-layers",
+      "owner": {
+        "id": "girru",
+        "name": "Girru"
+      },
+      "path": "avatars/girru/kai",
+      "figure": "person",
+      "portrays": "fictional",
+      "name": {
+        "en": "Kai"
+      },
+      "summary": {
+        "en": "Kai: full-body painted character. Talks with a mouth shape for each sound, blinks and shows 9 expressions."
+      },
+      "version": "0.1.0",
+      "updated": "2026-12-11",
+      "maker": "Girru",
+      "license": "own-art",
+      "madeWithAI": true,
+      "gender": "girl",
+      "framing": "full-body",
+      "style": "painted-3d",
+      "canvas": [
+        1024,
+        2048
+      ],
+      "crops": {
+        "head": [
+          303,
+          88,
+          430,
+          430
+        ],
+        "half": [
+          122,
+          3,
+          780,
+          1140
+        ],
+        "full": [
+          0,
+          0,
+          1024,
+          2048
+        ]
+      },
+      "expressions": [
+        {
+          "id": "smile",
+          "label": {
+            "en": "Smile"
+          },
+          "talk": false
+        },
+        {
+          "id": "happy",
+          "label": {
+            "en": "Happy"
+          },
+          "talk": false
+        },
+        {
+          "id": "laugh",
+          "label": {
+            "en": "Laugh"
+          },
+          "talk": false
+        },
+        {
+          "id": "thinking",
+          "label": {
+            "en": "Thinking"
+          },
+          "talk": false
+        },
+        {
+          "id": "surprised",
+          "label": {
+            "en": "Surprised"
+          },
+          "talk": false
+        },
+        {
+          "id": "shy",
+          "label": {
+            "en": "Shy"
+          },
+          "talk": false
+        },
+        {
+          "id": "sad",
+          "label": {
+            "en": "Sad"
+          },
+          "talk": false
+        },
+        {
+          "id": "worried",
+          "label": {
+            "en": "Worried"
+          },
+          "talk": false
+        },
+        {
+          "id": "angry",
+          "label": {
+            "en": "Angry"
+          },
+          "talk": false
+        }
+      ],
+      "package": {
+        "files": [
+          {
+            "path": "LICENSE.md",
+            "sha256": "adc537be6685147929030a95efd8c17ba0af45e82fa70843dac0ee34b5c2b6d8",
+            "size": 371
+          },
+          {
+            "path": "README.md",
+            "sha256": "17bab303853e1c72fcf5d68346137ca8ec162952fa141c997a6ac268be7568cf",
+            "size": 361
+          },
+          {
+            "path": "avatar.json",
+            "sha256": "35fc82158bbb761e686d2f215290c840d348bf802ced296c29be35a58b9c7c24",
+            "size": 1734
+          },
+          {
+            "path": "cover.png",
+            "sha256": "14f85f6a4865e123dd0e87acc3579ff4f889a5b31068dee1d930db66bd4d2aec",
+            "size": 78063
+          },
+          {
+            "path": "layers/body.webp",
+            "sha256": "b34a58f049433bbcf31885ea139c22a8397c31b6a8b25468cc51050953a00189",
+            "size": 680184
+          },
+          {
+            "path": "layers/expressions/angry.webp",
+            "sha256": "ad53b3dcb671b30b7580ca13d0f0242eff22590100ef1dc1cffb7619676203ca",
+            "size": 21034
+          },
+          {
+            "path": "layers/expressions/happy.webp",
+            "sha256": "447b5dad14d5f16901331bc6a7cccb957465f46c05fa36a5fdb758fe6a3aab19",
+            "size": 20764
+          },
+          {
+            "path": "layers/expressions/laugh.webp",
+            "sha256": "e1f4ae4c6c3336c1d7ffe26c461c5e828d2578551cb0f9afae6f3199d6a84258",
+            "size": 20336
+          },
+          {
+            "path": "layers/expressions/sad.webp",
+            "sha256": "415df13084b725196ad1d4ce98159eacd155742e726cd2405c4ad2a975301182",
+            "size": 20606
+          },
+          {
+            "path": "layers/expressions/shy.webp",
+            "sha256": "e8dced52245bfd11dee7831c8bb6a73ad4f6cdf86c5a82a453ec0210549043a1",
+            "size": 20522
+          },
+          {
+            "path": "layers/expressions/smile.webp",
+            "sha256": "885dbe89c69938228bc0bfbb101b49b67bd836c5f30e76d796761e1b26a408b8",
+            "size": 20650
+          },
+          {
+            "path": "layers/expressions/surprised.webp",
+            "sha256": "731b34d925e5648afde4bbdf182f3c38b8a6af45aeecf745dcf44fe637846a59",
+            "size": 21064
+          },
+          {
+            "path": "layers/expressions/thinking.webp",
+            "sha256": "fd64d1adeab3a6546f974c5d932e6aac164e6342131679610ce760aaf0500353",
+            "size": 21452
+          },
+          {
+            "path": "layers/expressions/worried.webp",
+            "sha256": "4124e9d6a4f90ab723ea895c12fc4b2498214b6bd472e06d7d47dc1973fbd153",
+            "size": 20614
+          },
+          {
+            "path": "layers/eyes_closed.webp",
+            "sha256": "2d8795d83428c3f710d222bc2f96c99ba7df0ce88616d49a406d1947a1649a48",
+            "size": 10074
+          },
+          {
+            "path": "layers/eyes_open.webp",
+            "sha256": "ba118ec509b4bce6e6cca05139c4aeea54c45c4e38c345287cbe4f7ae8c69476",
+            "size": 128
+          },
+          {
+            "path": "layers/face.webp",
+            "sha256": "3a1b27872bed089a66f9322f2049e7546130a21c28d41cc3652fddfa6e490333",
+            "size": 127670
+          },
+          {
+            "path": "layers/glasses.webp",
+            "sha256": "639ffffad2da3b43f08169c52337fea3a8ae8502ea69f2b1ae22726d7095b6dc",
+            "size": 4920
+          },
+          {
+            "path": "layers/mouth_closed.webp",
+            "sha256": "34d46d9eeb894bccff4b1d03a691639f4e1abb6f643ec5f0ad0c603667bc382e",
+            "size": 7218
+          },
+          {
+            "path": "layers/mouth_fv.webp",
+            "sha256": "071aee9f7105e1f5aed1c1c7e6e8e31ed0b38a776ab6c8ada67573ae63c0428e",
+            "size": 7188
+          },
+          {
+            "path": "layers/mouth_half.webp",
+            "sha256": "1fed9d6b419da7b1919e04b991194b3cd0d371c5e6258cfc257a910493ce235d",
+            "size": 7636
+          },
+          {
+            "path": "layers/mouth_l.webp",
+            "sha256": "bc35a6851403a7dea679e5d072c3d324db863af64c4181a59f40e95a45cad398",
+            "size": 7572
+          },
+          {
+            "path": "layers/mouth_mbp.webp",
+            "sha256": "7f3e145aedfd667104963ea30addbac65be93ed1d67c0d9cf3e4e736028c9764",
+            "size": 7214
+          },
+          {
+            "path": "layers/mouth_open.webp",
+            "sha256": "de1b8c69fc2497433414a1b70ee935750187dec9d7cd5183bf988d3d57ba15db",
+            "size": 7504
+          },
+          {
+            "path": "layers/mouth_round.webp",
+            "sha256": "87f67b9a392082cafd3856e53013a0bd866d1b496506d63c4142520727431a05",
+            "size": 7220
+          },
+          {
+            "path": "layers/mouth_wide.webp",
+            "sha256": "3b226afd2ac45b3806a856598409483c9c1ea9690a33ed220e584902900fdc1c",
+            "size": 7646
+          }
+        ],
+        "sha256": "86465fe69aef1982e7179451fd45fcf586ae8e98ce9918ef2c6d881e3c995423"
+      }
+    },
+    {
+      "schema": 1,
+      "id": "cole",
+      "kind": "avatar",
+      "type": "2d-layers",
+      "owner": {
+        "id": "girru",
+        "name": "Girru"
+      },
+      "path": "avatars/girru/cole",
+      "figure": "person",
+      "portrays": "fictional",
+      "name": {
+        "en": "Cole"
+      },
+      "summary": {
+        "en": "Cole: full-body painted character. Talks with a mouth shape for each sound, blinks and shows 9 expressions."
+      },
+      "version": "0.1.0",
+      "updated": "2026-12-07",
+      "maker": "Girru",
+      "license": "own-art",
+      "madeWithAI": true,
+      "gender": "boy",
+      "framing": "full-body",
+      "style": "painted-3d",
+      "canvas": [
+        1024,
+        2048
+      ],
+      "crops": {
+        "head": [
+          286,
+          61,
+          450,
+          450
+        ],
+        "half": [
+          122,
+          0,
+          780,
+          1140
+        ],
+        "full": [
+          0,
+          0,
+          1024,
+          2048
+        ]
+      },
+      "expressions": [
+        {
+          "id": "smile",
+          "label": {
+            "en": "Smile"
+          },
+          "talk": false
+        },
+        {
+          "id": "happy",
+          "label": {
+            "en": "Happy"
+          },
+          "talk": false
+        },
+        {
+          "id": "laugh",
+          "label": {
+            "en": "Laugh"
+          },
+          "talk": false
+        },
+        {
+          "id": "thinking",
+          "label": {
+            "en": "Thinking"
+          },
+          "talk": false
+        },
+        {
+          "id": "surprised",
+          "label": {
+            "en": "Surprised"
+          },
+          "talk": false
+        },
+        {
+          "id": "shy",
+          "label": {
+            "en": "Shy"
+          },
+          "talk": false
+        },
+        {
+          "id": "sad",
+          "label": {
+            "en": "Sad"
+          },
+          "talk": false
+        },
+        {
+          "id": "worried",
+          "label": {
+            "en": "Worried"
+          },
+          "talk": false
+        },
+        {
+          "id": "angry",
+          "label": {
+            "en": "Angry"
+          },
+          "talk": false
+        }
+      ],
+      "package": {
+        "files": [
+          {
+            "path": "LICENSE.md",
+            "sha256": "12c427503527af930bdcf165671d6825a260f5ec11f783e28841f89ab90d4127",
+            "size": 373
+          },
+          {
+            "path": "README.md",
+            "sha256": "e60833d59e48edcd6f30e27979d3be5703c6baa2af281997a8e8591ae4c7db49",
+            "size": 362
+          },
+          {
+            "path": "avatar.json",
+            "sha256": "e47be32d19e24eb16150d775f4bee699f58c28096571efd38008a260bf35b7cc",
+            "size": 1736
+          },
+          {
+            "path": "cover.png",
+            "sha256": "0b7eedee587385fc414d17cc300a883dcf73e2ce630b5369dfd32b8230b596d9",
+            "size": 79694
+          },
+          {
+            "path": "layers/body.webp",
+            "sha256": "497f76058781b12db053828cc9b77594a40adb7617f22fda527e93f1066b1552",
+            "size": 814062
+          },
+          {
+            "path": "layers/expressions/angry.webp",
+            "sha256": "a551a51078ba4a9038adc6c07e9483c14d657647a36a29ff09536f68e10a4004",
+            "size": 18892
+          },
+          {
+            "path": "layers/expressions/happy.webp",
+            "sha256": "c83a7cd125c880c2ebde9f22827c1ec3b38b12c2e3c21bf9d68d6bb9a7a785ec",
+            "size": 19480
+          },
+          {
+            "path": "layers/expressions/laugh.webp",
+            "sha256": "973cc94b3a7f7841645631bd3bc65324e45720c79ab4873d58e7bfe2d7ef515f",
+            "size": 18812
+          },
+          {
+            "path": "layers/expressions/sad.webp",
+            "sha256": "3b87532ddfc402b7087c2c1f784ff026f7dc8c149a001183bbdd51efb1f72158",
+            "size": 19778
+          },
+          {
+            "path": "layers/expressions/shy.webp",
+            "sha256": "cc7508b9050f2ada9430b81698914b7eb12cbdd9bdb725a1f2061249161f46ec",
+            "size": 18492
+          },
+          {
+            "path": "layers/expressions/smile.webp",
+            "sha256": "2f99704e4f6af954b341805ff66c6ff64dd04c78fe555d81bec8d2ec245cbe4c",
+            "size": 19494
+          },
+          {
+            "path": "layers/expressions/surprised.webp",
+            "sha256": "2974a1da7c08917db1a56d5b5453dc23a06d1a9125cb4d8b088b83fcb48e3e06",
+            "size": 20134
+          },
+          {
+            "path": "layers/expressions/thinking.webp",
+            "sha256": "3eb8e1d209b055eb49b08c55859438a28c076c9a6c311a6f4e1354e0b352f436",
+            "size": 19206
+          },
+          {
+            "path": "layers/expressions/worried.webp",
+            "sha256": "4caff3756ec7e45f6e122d257becb7bb72221b3146f2ac662b151b2f336cc847",
+            "size": 19984
+          },
+          {
+            "path": "layers/eyes_closed.webp",
+            "sha256": "331310a3ad863f85df5759ddf90767816dfb515f902c86fd6617f67299330bbb",
+            "size": 9658
+          },
+          {
+            "path": "layers/eyes_open.webp",
+            "sha256": "ba118ec509b4bce6e6cca05139c4aeea54c45c4e38c345287cbe4f7ae8c69476",
+            "size": 128
+          },
+          {
+            "path": "layers/face.webp",
+            "sha256": "a8a33d6dada3fc5d2d4b03b645751e6e474613de7eec45e9318b452d7a9042f0",
+            "size": 126010
+          },
+          {
+            "path": "layers/mouth_closed.webp",
+            "sha256": "0cb375b426cee651b4829d592283529c8df50c7a417fc382ba00a4bb83c68ec0",
+            "size": 12002
+          },
+          {
+            "path": "layers/mouth_fv.webp",
+            "sha256": "e946727af98abfefb85be5214964ef0201ef06869a104c7c043066a1cc21b9f4",
+            "size": 13094
+          },
+          {
+            "path": "layers/mouth_half.webp",
+            "sha256": "9f0d1532ebd34faed6995cd8e0b9c8d99ff62b02d57a825363fbc9f716d7c2b3",
+            "size": 13608
+          },
+          {
+            "path": "layers/mouth_l.webp",
+            "sha256": "9fb346253e1662e3c04d728572d637ad51548aca0d11509c7aa1a3c5a81285a9",
+            "size": 13622
+          },
+          {
+            "path": "layers/mouth_mbp.webp",
+            "sha256": "ce5a0d05cdc1f3584feb9cad75fe87187b4d0439ef803d6b76ae9a708474dd8f",
+            "size": 13130
+          },
+          {
+            "path": "layers/mouth_open.webp",
+            "sha256": "59e3afbd404fadde9fba12844d268b4b56afd543d120d571b46db92176b1765e",
+            "size": 13652
+          },
+          {
+            "path": "layers/mouth_round.webp",
+            "sha256": "54557e07afd83b9902f3a6eccb783a3f6f8edf27b70b456e7d2695452ce86b87",
+            "size": 13526
+          },
+          {
+            "path": "layers/mouth_wide.webp",
+            "sha256": "bbbf8f608ef64f432cb67a72af99f3514f1d1da5c78b7df043e182120ed1c48e",
+            "size": 13766
+          }
+        ],
+        "sha256": "dd5d2f2ad93a3c149fa2c6069aaaff1c06f16b6c66199fcb6912e5fb07197e51"
+      }
+    },
+    {
+      "schema": 1,
+      "id": "dex",
+      "kind": "avatar",
+      "type": "2d-layers",
+      "owner": {
+        "id": "girru",
+        "name": "Girru"
+      },
+      "path": "avatars/girru/dex",
+      "figure": "person",
+      "portrays": "fictional",
+      "name": {
+        "en": "Dex"
+      },
+      "summary": {
+        "en": "Dex: full-body painted character. Talks with a mouth shape for each sound, blinks and shows 9 expressions."
+      },
+      "version": "0.1.0",
+      "updated": "2026-12-07",
+      "maker": "Girru",
+      "license": "own-art",
+      "madeWithAI": true,
+      "gender": "boy",
+      "framing": "full-body",
+      "style": "painted-3d",
+      "canvas": [
+        1024,
+        2048
+      ],
+      "crops": {
+        "head": [
+          314,
+          76,
+          400,
+          400
+        ],
+        "half": [
+          122,
+          0,
+          780,
+          1140
+        ],
+        "full": [
+          0,
+          0,
+          1024,
+          2048
+        ]
+      },
+      "expressions": [
+        {
+          "id": "smile",
+          "label": {
+            "en": "Smile"
+          },
+          "talk": false
+        },
+        {
+          "id": "happy",
+          "label": {
+            "en": "Happy"
+          },
+          "talk": false
+        },
+        {
+          "id": "laugh",
+          "label": {
+            "en": "Laugh"
+          },
+          "talk": false
+        },
+        {
+          "id": "thinking",
+          "label": {
+            "en": "Thinking"
+          },
+          "talk": false
+        },
+        {
+          "id": "surprised",
+          "label": {
+            "en": "Surprised"
+          },
+          "talk": false
+        },
+        {
+          "id": "shy",
+          "label": {
+            "en": "Shy"
+          },
+          "talk": false
+        },
+        {
+          "id": "sad",
+          "label": {
+            "en": "Sad"
+          },
+          "talk": false
+        },
+        {
+          "id": "worried",
+          "label": {
+            "en": "Worried"
+          },
+          "talk": false
+        },
+        {
+          "id": "angry",
+          "label": {
+            "en": "Angry"
+          },
+          "talk": false
+        }
+      ],
+      "package": {
+        "files": [
+          {
+            "path": "LICENSE.md",
+            "sha256": "ecd1a74a543e941c72557c7dcd18e8b6fca966de1a8979e5280bc9d885e380f5",
+            "size": 371
+          },
+          {
+            "path": "README.md",
+            "sha256": "13b09736b3f82afc008efef0724cffd714ee1c15e895eb7ec2caf46f0ac5f508",
+            "size": 361
+          },
+          {
+            "path": "avatar.json",
+            "sha256": "7c25c8e4e0a42b28c10881bc94dd7aa79042e6eae35ddaef428819c4eddf5169",
+            "size": 1733
+          },
+          {
+            "path": "cover.png",
+            "sha256": "18c68a9e5770892ce8b660b1b9491a49fde2f68f1bf63dbd427b6fd3ebce4d37",
+            "size": 71765
+          },
+          {
+            "path": "layers/body.webp",
+            "sha256": "0f3ac723a8a812f26b418b20427bc1512e71aa5eeb66300dbbf7016c2f3c2bdc",
+            "size": 721470
+          },
+          {
+            "path": "layers/expressions/angry.webp",
+            "sha256": "663cb83e1866265fa694f466a56fd346406e9f5f6fa7e7451e9739eef82d41f9",
+            "size": 20490
+          },
+          {
+            "path": "layers/expressions/happy.webp",
+            "sha256": "fce0792997ea6510523e847ef652eef293074b376cfe0ddac3cfce2ae872f6cb",
+            "size": 20926
+          },
+          {
+            "path": "layers/expressions/laugh.webp",
+            "sha256": "0e87ca3556f16eb42b4b70978975ee96cb29051edbccf3a03b7bdba7318bbc30",
+            "size": 20580
+          },
+          {
+            "path": "layers/expressions/sad.webp",
+            "sha256": "f3ead51975e59fa9ae512cd983682de6308837ccad23b783cf82097921475b01",
+            "size": 21072
+          },
+          {
+            "path": "layers/expressions/shy.webp",
+            "sha256": "74a9d6cccc960cc0799778d888923f72b101e97d5aa4278ef0a6ea090a0b4084",
+            "size": 20302
+          },
+          {
+            "path": "layers/expressions/smile.webp",
+            "sha256": "b1aebb7486b5580b1a28d1698b5a02e3fbe7ca8a134e5437a9a23dff1e4f9d3a",
+            "size": 20856
+          },
+          {
+            "path": "layers/expressions/surprised.webp",
+            "sha256": "3f1adaaaeff97a87d63e83925654a881d41bfc1eda4e466df826198fdd5e9b3a",
+            "size": 21776
+          },
+          {
+            "path": "layers/expressions/thinking.webp",
+            "sha256": "6c05d2ace6771bcf4b8ed908e1028a8ad8b8d2ae2ca8efa0a149b78789607d0b",
+            "size": 21650
+          },
+          {
+            "path": "layers/expressions/worried.webp",
+            "sha256": "8e6ac4a8f6dcbf0404348248521b6ea17a3d48700336bf8bb29c2d0b8e3437f1",
+            "size": 21572
+          },
+          {
+            "path": "layers/eyes_closed.webp",
+            "sha256": "3afd9aeab4297b6e80063d11bb2219868cdb1cfa5bda1969b9e5ccba27315608",
+            "size": 9814
+          },
+          {
+            "path": "layers/eyes_open.webp",
+            "sha256": "ba118ec509b4bce6e6cca05139c4aeea54c45c4e38c345287cbe4f7ae8c69476",
+            "size": 128
+          },
+          {
+            "path": "layers/face.webp",
+            "sha256": "8d19ca8b45a29046557bb328e5c4cdce9a9077ecb1ba5eee90f43e7a79f1bfb9",
+            "size": 104756
+          },
+          {
+            "path": "layers/glasses.webp",
+            "sha256": "ca85d0026f2dd812bfde8471412194136921caabc55af0ed7e237a8df5c1060d",
+            "size": 5272
+          },
+          {
+            "path": "layers/mouth_closed.webp",
+            "sha256": "556f2340a76b8e2ab5359ab415278158a240361ed319b67f0899beb0e0fb5bf3",
+            "size": 9008
+          },
+          {
+            "path": "layers/mouth_fv.webp",
+            "sha256": "4e95aa1d03a60699ec7986ca18ea30ab965dee40718e83f73d8ff6cc7f6854dd",
+            "size": 9248
+          },
+          {
+            "path": "layers/mouth_half.webp",
+            "sha256": "d38e1994aaff1e0ff2e5a5c80075cae77d4fd47dd752e60d68f4935082b2dd30",
+            "size": 9504
+          },
+          {
+            "path": "layers/mouth_l.webp",
+            "sha256": "b274ed7d927a23ef4e386a35b3dfbb05370d84ef566f9ffd2090fd194ded0287",
+            "size": 9464
+          },
+          {
+            "path": "layers/mouth_mbp.webp",
+            "sha256": "d3ee07413b134fd0121c85d776f170db8f111cdc0277b234f09ad71701cc9fad",
+            "size": 9318
+          },
+          {
+            "path": "layers/mouth_open.webp",
+            "sha256": "4718c849ab7345ce97b8ffb538971420ed228c8b8e9e1a6cc52be81ea2ecbdc8",
+            "size": 9392
+          },
+          {
+            "path": "layers/mouth_round.webp",
+            "sha256": "9a0940eda2db9c13ae0f98f0df317c4f5afcf132a7bc07617c8e7ffd5f836034",
+            "size": 9220
+          },
+          {
+            "path": "layers/mouth_wide.webp",
+            "sha256": "5b8a7d816dfbd4224b1d3d6856ec0dff2fb3b6f6873fb91923ecd97a670d8b5c",
+            "size": 9738
+          }
+        ],
+        "sha256": "233bc1508acfd3ee7134a8f1641c5e1c28dafb5cf07cafeb2217f9b775b88146"
+      }
+    },
+    {
+      "schema": 1,
+      "id": "fay",
+      "kind": "avatar",
+      "type": "2d-layers",
+      "owner": {
+        "id": "girru",
+        "name": "Girru"
+      },
+      "path": "avatars/girru/fay",
+      "figure": "person",
+      "portrays": "fictional",
+      "name": {
+        "en": "Fay"
+      },
+      "summary": {
+        "en": "Fay: full-body painted character. Talks with a mouth shape for each sound, blinks and shows 9 expressions."
+      },
+      "version": "0.1.0",
+      "updated": "2026-12-07",
+      "maker": "Girru",
+      "license": "own-art",
+      "madeWithAI": true,
+      "gender": "girl",
+      "framing": "full-body",
+      "style": "painted-3d",
+      "canvas": [
+        1024,
+        2048
+      ],
+      "crops": {
+        "head": [
+          297,
+          70,
+          440,
+          440
+        ],
+        "half": [
+          122,
+          0,
+          780,
+          1140
+        ],
+        "full": [
+          0,
+          0,
+          1024,
+          2048
+        ]
+      },
+      "expressions": [
+        {
+          "id": "smile",
+          "label": {
+            "en": "Smile"
+          },
+          "talk": false
+        },
+        {
+          "id": "happy",
+          "label": {
+            "en": "Happy"
+          },
+          "talk": false
+        },
+        {
+          "id": "laugh",
+          "label": {
+            "en": "Laugh"
+          },
+          "talk": false
+        },
+        {
+          "id": "thinking",
+          "label": {
+            "en": "Thinking"
+          },
+          "talk": false
+        },
+        {
+          "id": "surprised",
+          "label": {
+            "en": "Surprised"
+          },
+          "talk": false
+        },
+        {
+          "id": "shy",
+          "label": {
+            "en": "Shy"
+          },
+          "talk": false
+        },
+        {
+          "id": "sad",
+          "label": {
+            "en": "Sad"
+          },
+          "talk": false
+        },
+        {
+          "id": "worried",
+          "label": {
+            "en": "Worried"
+          },
+          "talk": false
+        },
+        {
+          "id": "angry",
+          "label": {
+            "en": "Angry"
+          },
+          "talk": false
+        }
+      ],
+      "package": {
+        "files": [
+          {
+            "path": "LICENSE.md",
+            "sha256": "c14be62e61fdc8a2a296484fb1a351f7c3d06778001c791392d621ed11fd8bd5",
+            "size": 371
+          },
+          {
+            "path": "README.md",
+            "sha256": "5e1add84150730f24e2ebf24a3526ec924f04000c0c08e7f7ccca69aef88b15c",
+            "size": 361
+          },
+          {
+            "path": "avatar.json",
+            "sha256": "d5372917cc0cfc52ddebd9bd87286ad70f987df247c72e7de141572829c08eac",
+            "size": 1734
+          },
+          {
+            "path": "cover.png",
+            "sha256": "694fd9d67a3a21dd3868b104490495474b16fb7eaef56838d9edfe646f976979",
+            "size": 87094
+          },
+          {
+            "path": "layers/body.webp",
+            "sha256": "629b0b219dcc9299ef574bcadb819ee2e67ee0a6cdecda7fc8e3f36913e8445f",
+            "size": 732788
+          },
+          {
+            "path": "layers/expressions/angry.webp",
+            "sha256": "dfdc2639c65d033798b2dccac4141bb52d5e6c6ab419ad95e6179f6a5ed67356",
+            "size": 18336
+          },
+          {
+            "path": "layers/expressions/happy.webp",
+            "sha256": "182bba9c788fd36a87f5247158025e491c49d27bb07b2e078f696be97d8af6e1",
+            "size": 18344
+          },
+          {
+            "path": "layers/expressions/laugh.webp",
+            "sha256": "7a415459f49e746c9e942fca0e6a825f0fbac65729abde07152e31786fd5a242",
+            "size": 17958
+          },
+          {
+            "path": "layers/expressions/sad.webp",
+            "sha256": "ab814a5163d49f5811c617d915a69968e14733ee253958748151df6a22b8e0de",
+            "size": 18802
+          },
+          {
+            "path": "layers/expressions/shy.webp",
+            "sha256": "638d9c6950bab3254ab2b1cfa8113222338f8a06a91ba26f2a9f21917e75c1dc",
+            "size": 17126
+          },
+          {
+            "path": "layers/expressions/smile.webp",
+            "sha256": "22c14da513f2b487bf49a7b89cc047418267db256cff4f93e9ee73e6da32c308",
+            "size": 18542
+          },
+          {
+            "path": "layers/expressions/surprised.webp",
+            "sha256": "f2af1bbb161ef2e9284cb82621e4db7de6bce12fea8cbfd6ddff517b93d4232f",
+            "size": 18880
+          },
+          {
+            "path": "layers/expressions/thinking.webp",
+            "sha256": "136c38aab15f98816721f9a72558d51a0cfb910bec35af2270409fba022c22a1",
+            "size": 19102
+          },
+          {
+            "path": "layers/expressions/worried.webp",
+            "sha256": "c6696b2460db161953ab9b290cc425370541ac1826e5c5f1c95ac8c0512f6bf9",
+            "size": 18938
+          },
+          {
+            "path": "layers/eyes_closed.webp",
+            "sha256": "749375637486c6c2a2372d84cc9bd7dad87da2c4d1f785ed75d9eff6381a0a61",
+            "size": 9068
+          },
+          {
+            "path": "layers/eyes_open.webp",
+            "sha256": "ba118ec509b4bce6e6cca05139c4aeea54c45c4e38c345287cbe4f7ae8c69476",
+            "size": 128
+          },
+          {
+            "path": "layers/face.webp",
+            "sha256": "f8cc11801dfb944e76db4c8975f3ae218fbd95f4ed1abcd4dc3e0c721347569f",
+            "size": 179368
+          },
+          {
+            "path": "layers/mouth_closed.webp",
+            "sha256": "f31c5047c0fe2b772c8938e1fc111999b24f7d82f22154432c30ac506b0f1fb5",
+            "size": 8006
+          },
+          {
+            "path": "layers/mouth_fv.webp",
+            "sha256": "d504c10d4e06d8f102f800cfabc42c1f3ff0292a61b9b712d365b9830e337403",
+            "size": 8286
+          },
+          {
+            "path": "layers/mouth_half.webp",
+            "sha256": "8b0666c3883012c9b9e577a59b9d4ff9cde87f4d4f59c27e85109021e249854d",
+            "size": 8494
+          },
+          {
+            "path": "layers/mouth_l.webp",
+            "sha256": "d217b3f07a44c290eef014e85761bcc696f86fec9b8e6c89e7065863ff58e5e1",
+            "size": 8470
+          },
+          {
+            "path": "layers/mouth_mbp.webp",
+            "sha256": "99caf054599c6e508cf2696147a8a8d776a25126e4dd750fcc25df551c51b840",
+            "size": 8090
+          },
+          {
+            "path": "layers/mouth_open.webp",
+            "sha256": "81dd0838814f75488de6c5708f235d13135bd974266a1c209784dbd3b97abe3e",
+            "size": 8330
+          },
+          {
+            "path": "layers/mouth_round.webp",
+            "sha256": "0022b2d88575eabdfbe2190c6cf69584a067bfb91ece131cb75f6f3ebc26700f",
+            "size": 8518
+          },
+          {
+            "path": "layers/mouth_wide.webp",
+            "sha256": "22c5732cc59e1a1f874f06dffd810eb7097a6950600e44af67cbb52ebfc80b93",
+            "size": 8524
+          }
+        ],
+        "sha256": "7bf5e7161e79bf59215a0f40dad1a45edc00605a1e600590ceea5851ff14ce80"
+      }
+    },
+    {
+      "schema": 1,
+      "id": "mira",
+      "kind": "avatar",
+      "type": "2d-layers",
+      "owner": {
+        "id": "girru",
+        "name": "Girru"
+      },
+      "path": "avatars/girru/mira",
+      "figure": "person",
+      "portrays": "fictional",
+      "name": {
+        "en": "Mira"
+      },
+      "summary": {
+        "en": "Mira: full-body painted character. Talks with a mouth shape for each sound, blinks and shows 9 expressions."
+      },
+      "version": "0.1.0",
+      "updated": "2026-12-07",
+      "maker": "Girru",
+      "license": "own-art",
+      "madeWithAI": true,
+      "gender": "girl",
+      "framing": "full-body",
+      "style": "painted-3d",
+      "canvas": [
+        1024,
+        2048
+      ],
+      "crops": {
+        "head": [
+          286,
+          50,
+          455,
+          455
+        ],
+        "half": [
+          122,
+          0,
+          780,
+          1140
+        ],
+        "full": [
+          0,
+          0,
+          1024,
+          2048
+        ]
+      },
+      "expressions": [
+        {
+          "id": "smile",
+          "label": {
+            "en": "Smile"
+          },
+          "talk": false
+        },
+        {
+          "id": "happy",
+          "label": {
+            "en": "Happy"
+          },
+          "talk": false
+        },
+        {
+          "id": "laugh",
+          "label": {
+            "en": "Laugh"
+          },
+          "talk": false
+        },
+        {
+          "id": "thinking",
+          "label": {
+            "en": "Thinking"
+          },
+          "talk": false
+        },
+        {
+          "id": "surprised",
+          "label": {
+            "en": "Surprised"
+          },
+          "talk": false
+        },
+        {
+          "id": "shy",
+          "label": {
+            "en": "Shy"
+          },
+          "talk": false
+        },
+        {
+          "id": "sad",
+          "label": {
+            "en": "Sad"
+          },
+          "talk": false
+        },
+        {
+          "id": "worried",
+          "label": {
+            "en": "Worried"
+          },
+          "talk": false
+        },
+        {
+          "id": "angry",
+          "label": {
+            "en": "Angry"
+          },
+          "talk": false
+        }
+      ],
+      "package": {
+        "files": [
+          {
+            "path": "LICENSE.md",
+            "sha256": "8904990cbb97bfb3dbcdbaff606bbd3651b78d346a049d16cd015f6c51f22608",
+            "size": 373
+          },
+          {
+            "path": "README.md",
+            "sha256": "02edc1bee2d921dea6e4188a46dedd3aa3fd2068f95b7b86300ddf87ad97db99",
+            "size": 362
+          },
+          {
+            "path": "avatar.json",
+            "sha256": "a6ead083ce9ea7b60c51e3b15d0b4af0f31ef1bd1227bc1df1f0b7e657578608",
+            "size": 1737
+          },
+          {
+            "path": "cover.png",
+            "sha256": "e853901bc4fd20e90cd7cc141b1e22ce5cce6fcfcdd4a383e707bd1012fe2f64",
+            "size": 81637
+          },
+          {
+            "path": "layers/arm_left.webp",
+            "sha256": "8a3713272ccdbaf7c2b2441ad5d2139f583d6e073592425aba2b32b344fb4c5f",
+            "size": 55076
+          },
+          {
+            "path": "layers/arm_right.webp",
+            "sha256": "606d12fd05421f595e52b5f99456208e4d27c902bd46818af6aa9319444dbd42",
+            "size": 56872
+          },
+          {
+            "path": "layers/body.webp",
+            "sha256": "550192a5cc5632c1e67df8149a02e214c85e780c8817335e73bd04b655017312",
+            "size": 125828
+          },
+          {
+            "path": "layers/expressions/angry.webp",
+            "sha256": "917efb51ff6d182e2e2f4e2fea76a995563f44b3bc24a3b394e1de1d8890fc9c",
+            "size": 18308
+          },
+          {
+            "path": "layers/expressions/happy.webp",
+            "sha256": "8a2edf8f6541496597c7fd5b0fb29b1bf8c7556fc99d1c139d0275fa3a3a3124",
+            "size": 18216
+          },
+          {
+            "path": "layers/expressions/laugh.webp",
+            "sha256": "777257e2222fa5bd4c96db9c4b67a4f96b5a1771f15b3eafd320da084b6e0e02",
+            "size": 17060
+          },
+          {
+            "path": "layers/expressions/sad.webp",
+            "sha256": "e929056a7511fd2e0007c5658ed918123bd7b05250ebf2cd642e074ba5c583b6",
+            "size": 18622
+          },
+          {
+            "path": "layers/expressions/shy.webp",
+            "sha256": "200731d026c1f99c2e776411a755bff265cda6994b48e9d3beef7dcb7b357514",
+            "size": 17110
+          },
+          {
+            "path": "layers/expressions/smile.webp",
+            "sha256": "840c8b1f453279807aa9221c5d55f4fef7ee606182765584fd9451f43308ba1d",
+            "size": 18198
+          },
+          {
+            "path": "layers/expressions/surprised.webp",
+            "sha256": "7b30f7a4bac87255c27d7f11b198168c2155859d2650a303444b01f23a336535",
+            "size": 18760
+          },
+          {
+            "path": "layers/expressions/thinking.webp",
+            "sha256": "d5236fa2cdc421c7158e3788880fed831e2badf8d901960b868bf2194ca85959",
+            "size": 18510
+          },
+          {
+            "path": "layers/expressions/worried.webp",
+            "sha256": "a42804b7b53fb0631681a5fbea8c88f1ed54d57c25c4311642936f1af8244463",
+            "size": 18762
+          },
+          {
+            "path": "layers/eyes_closed.webp",
+            "sha256": "a30530392db92b8aa73a6ad755f859e1c190fe5ba87ff3afc9f15d19cb65ba99",
+            "size": 16696
+          },
+          {
+            "path": "layers/eyes_open.webp",
+            "sha256": "ba118ec509b4bce6e6cca05139c4aeea54c45c4e38c345287cbe4f7ae8c69476",
+            "size": 128
+          },
+          {
+            "path": "layers/face.webp",
+            "sha256": "9dde9b05d90cdbc88a028d1ed09d7d03b0fffeac257a61446907ac9a71110ade",
+            "size": 159358
+          },
+          {
+            "path": "layers/glasses.webp",
+            "sha256": "0cfa01b331c91fc7d4e69a72d26c05e18a72da487946a80ad79607529d424d40",
+            "size": 2696
+          },
+          {
+            "path": "layers/legs.webp",
+            "sha256": "f6fc7ce95c086aacd0485cf3b7ed73158337b8bfc511004079a30321774abc80",
+            "size": 238198
+          },
+          {
+            "path": "layers/mouth_closed.webp",
+            "sha256": "809ad6b9be5ec9126eafb25f4ea03579bc9991fd34932314db1d493f24d70e7f",
+            "size": 7788
+          },
+          {
+            "path": "layers/mouth_fv.webp",
+            "sha256": "58ac10661953e45f8d252d31b6bfcda171d37f7de05975958a464e639cfc67b1",
+            "size": 8584
+          },
+          {
+            "path": "layers/mouth_half.webp",
+            "sha256": "32bcfa817c8f96b3fea3971243b839f82c188decb521bf9f53e3abb18976d9af",
+            "size": 9292
+          },
+          {
+            "path": "layers/mouth_l.webp",
+            "sha256": "26ee399831b422030b0e60c9bfc2742fdf0866458d891ac2a611275f84c15988",
+            "size": 9420
+          },
+          {
+            "path": "layers/mouth_mbp.webp",
+            "sha256": "058b2dd86f4fb9ef182f5060c07f22bf502d2d2f1967040b4083fc71422c89a3",
+            "size": 8446
+          },
+          {
+            "path": "layers/mouth_open.webp",
+            "sha256": "278cd91759c030783a16f2a392047761efeaddf11330988a6a99194cc86b7428",
+            "size": 9272
+          },
+          {
+            "path": "layers/mouth_round.webp",
+            "sha256": "e996397a12340c50a0571a72d6008e1fc916647c9ae10e91f873fab306864272",
+            "size": 8922
+          },
+          {
+            "path": "layers/mouth_wide.webp",
+            "sha256": "16df8a76884750318031c702f4212d0acd6250d2766ede6f72b3990b891d5b62",
+            "size": 9122
+          }
+        ],
+        "sha256": "32ec057917f92b44d643751a69da8ae060ae06b59e1b4f1dbba71f5c1b2853f8"
+      }
+    },
+    {
+      "schema": 1,
       "id": "mohamed",
       "kind": "avatar",
       "type": "2d-layers",
@@ -708,6 +2214,1241 @@
           }
         ],
         "sha256": "c0740b7b4a2786887e85b5b3352aa62d0669d2b1af898c279d44d77e7cad735c"
+      }
+    },
+    {
+      "schema": 1,
+      "id": "noor",
+      "kind": "avatar",
+      "type": "2d-layers",
+      "owner": {
+        "id": "girru",
+        "name": "Girru"
+      },
+      "path": "avatars/girru/noor",
+      "figure": "person",
+      "portrays": "fictional",
+      "name": {
+        "en": "Noor"
+      },
+      "summary": {
+        "en": "Noor: full-body painted character. Talks with a mouth shape for each sound, blinks and shows 9 expressions."
+      },
+      "version": "0.1.0",
+      "updated": "2026-12-07",
+      "maker": "Girru",
+      "license": "own-art",
+      "madeWithAI": true,
+      "gender": "girl",
+      "framing": "full-body",
+      "style": "painted-3d",
+      "canvas": [
+        1024,
+        2048
+      ],
+      "crops": {
+        "head": [
+          298,
+          58,
+          445,
+          445
+        ],
+        "half": [
+          122,
+          0,
+          780,
+          1140
+        ],
+        "full": [
+          0,
+          0,
+          1024,
+          2048
+        ]
+      },
+      "expressions": [
+        {
+          "id": "smile",
+          "label": {
+            "en": "Smile"
+          },
+          "talk": false
+        },
+        {
+          "id": "happy",
+          "label": {
+            "en": "Happy"
+          },
+          "talk": false
+        },
+        {
+          "id": "laugh",
+          "label": {
+            "en": "Laugh"
+          },
+          "talk": false
+        },
+        {
+          "id": "thinking",
+          "label": {
+            "en": "Thinking"
+          },
+          "talk": false
+        },
+        {
+          "id": "surprised",
+          "label": {
+            "en": "Surprised"
+          },
+          "talk": false
+        },
+        {
+          "id": "shy",
+          "label": {
+            "en": "Shy"
+          },
+          "talk": false
+        },
+        {
+          "id": "sad",
+          "label": {
+            "en": "Sad"
+          },
+          "talk": false
+        },
+        {
+          "id": "worried",
+          "label": {
+            "en": "Worried"
+          },
+          "talk": false
+        },
+        {
+          "id": "angry",
+          "label": {
+            "en": "Angry"
+          },
+          "talk": false
+        }
+      ],
+      "package": {
+        "files": [
+          {
+            "path": "LICENSE.md",
+            "sha256": "adda8dc6661ba6e6c32c7032e1400806d8b3b622e2ab6f42cf39124dbb4d87f7",
+            "size": 373
+          },
+          {
+            "path": "README.md",
+            "sha256": "d31695b4c2a0f65992323fa6fcaeb3a70f7e81ba3b6527ffef63dc9fea3885e4",
+            "size": 362
+          },
+          {
+            "path": "avatar.json",
+            "sha256": "7370d1cde4e58787dda226eca0c70c9187740d63a888aa5e863e17bafdc4c82c",
+            "size": 1737
+          },
+          {
+            "path": "cover.png",
+            "sha256": "0558d7e9e499613e956b3f8c947c7b1ce9335f254bcfa704cc1b4f630e9fc3d1",
+            "size": 75327
+          },
+          {
+            "path": "layers/body.webp",
+            "sha256": "8730df6dc0b57b55ae42d98590507a33e8501cc58218169ab045e58d40ea6f1e",
+            "size": 784338
+          },
+          {
+            "path": "layers/expressions/angry.webp",
+            "sha256": "68816d5a5d42ee7b01aadd5a624b5bbf5f05d0188c767f864ebb8dfa4e182c2e",
+            "size": 18766
+          },
+          {
+            "path": "layers/expressions/happy.webp",
+            "sha256": "2657c447be6a37ff2e2b73535e798195c600baf7980c4dd3a719326b3bbab000",
+            "size": 18976
+          },
+          {
+            "path": "layers/expressions/laugh.webp",
+            "sha256": "87fdb80a71b45df063f805604bddeea468f08677918c7a3aa123b6beb1b1ebec",
+            "size": 17210
+          },
+          {
+            "path": "layers/expressions/sad.webp",
+            "sha256": "985496f0fe95cc241ba014ec8970de2db566b2d6a800d8fc181f72ce91bed418",
+            "size": 19248
+          },
+          {
+            "path": "layers/expressions/shy.webp",
+            "sha256": "cfde2e2fbe23149ca4ab466c8eeb6217e7c0e9ae1f6f3e5e8a6466e66d043c99",
+            "size": 17478
+          },
+          {
+            "path": "layers/expressions/smile.webp",
+            "sha256": "ce5fe68deb83dfb0607151dd0dd2b10c0cac13156b7f001af814ee5045fefb7e",
+            "size": 18862
+          },
+          {
+            "path": "layers/expressions/surprised.webp",
+            "sha256": "9c24b1bc849f3b401bd57c8f00275f2ea218eba9d72c44f6c332b107fa9159c0",
+            "size": 19340
+          },
+          {
+            "path": "layers/expressions/thinking.webp",
+            "sha256": "7ff3149776879d8eca46dd7ecc7f10f6281e0224cd8d910a6c2b65ceb5b7daf4",
+            "size": 19520
+          },
+          {
+            "path": "layers/expressions/worried.webp",
+            "sha256": "a1de9a7d06d5e6ed4a483e27b3ddaadaad563d8d0619be0c03eef972d542f51b",
+            "size": 19358
+          },
+          {
+            "path": "layers/eyes_closed.webp",
+            "sha256": "c4105e6a8d0a0c18397c3d1844f940ce327e5d092db84ffb00a3291acad0c9b8",
+            "size": 8332
+          },
+          {
+            "path": "layers/eyes_open.webp",
+            "sha256": "ba118ec509b4bce6e6cca05139c4aeea54c45c4e38c345287cbe4f7ae8c69476",
+            "size": 128
+          },
+          {
+            "path": "layers/face.webp",
+            "sha256": "ed8910c2129ae36d84579de5607214ba1b6585f611ecf61e9c56fa2b1a58b5cf",
+            "size": 128986
+          },
+          {
+            "path": "layers/mouth_closed.webp",
+            "sha256": "9caadea1e47aa1a7f4c76d6d56ed819319ab6252fa5bb4f5e4636adf98a75374",
+            "size": 9690
+          },
+          {
+            "path": "layers/mouth_fv.webp",
+            "sha256": "5ae81c397087c9c9e7363dc1121b14e76b490d64f07d722a4724f4cbeb146d00",
+            "size": 9428
+          },
+          {
+            "path": "layers/mouth_half.webp",
+            "sha256": "8920c7d651988ebc243af88b07d1e2a120a2e4ef7ce5ba6bee3fee87c496a2bc",
+            "size": 9800
+          },
+          {
+            "path": "layers/mouth_l.webp",
+            "sha256": "784a60243a4d2010fb74bb769da88c8955fab0aa962adc55c010b30b11c30d49",
+            "size": 9998
+          },
+          {
+            "path": "layers/mouth_mbp.webp",
+            "sha256": "719156f2c39fd8d4aa8143dcfceffed2941bd9d3c2cc354d20c6f226acaa7f94",
+            "size": 9488
+          },
+          {
+            "path": "layers/mouth_open.webp",
+            "sha256": "a1646807c63376ea6f087fc15c305d3a23099dffa4b196e603c20ac72127d728",
+            "size": 9750
+          },
+          {
+            "path": "layers/mouth_round.webp",
+            "sha256": "71640235c4b511787ea09259155089cfeb833c80a81e486faa1b555c9e5a6738",
+            "size": 9730
+          },
+          {
+            "path": "layers/mouth_wide.webp",
+            "sha256": "7df27e8d0607fa6d50500a0bff09123e7a67ed24cdafdcc0f93f7edfab05dd99",
+            "size": 9966
+          }
+        ],
+        "sha256": "2600c814da16b4381b92c13d6d0857407884cff81137624e1bf65cd438909743"
+      }
+    },
+    {
+      "schema": 1,
+      "id": "rami",
+      "kind": "avatar",
+      "type": "2d-layers",
+      "owner": {
+        "id": "girru",
+        "name": "Girru"
+      },
+      "path": "avatars/girru/rami",
+      "figure": "person",
+      "portrays": "fictional",
+      "name": {
+        "en": "Rami"
+      },
+      "summary": {
+        "en": "Rami: full-body painted character. Talks with a mouth shape for each sound, blinks and shows 9 expressions."
+      },
+      "version": "0.1.0",
+      "updated": "2026-12-07",
+      "maker": "Girru",
+      "license": "own-art",
+      "madeWithAI": true,
+      "gender": "boy",
+      "framing": "full-body",
+      "style": "painted-3d",
+      "canvas": [
+        1024,
+        2048
+      ],
+      "crops": {
+        "head": [
+          308,
+          73,
+          420,
+          420
+        ],
+        "half": [
+          122,
+          0,
+          780,
+          1140
+        ],
+        "full": [
+          0,
+          0,
+          1024,
+          2048
+        ]
+      },
+      "expressions": [
+        {
+          "id": "smile",
+          "label": {
+            "en": "Smile"
+          },
+          "talk": false
+        },
+        {
+          "id": "happy",
+          "label": {
+            "en": "Happy"
+          },
+          "talk": false
+        },
+        {
+          "id": "laugh",
+          "label": {
+            "en": "Laugh"
+          },
+          "talk": false
+        },
+        {
+          "id": "thinking",
+          "label": {
+            "en": "Thinking"
+          },
+          "talk": false
+        },
+        {
+          "id": "surprised",
+          "label": {
+            "en": "Surprised"
+          },
+          "talk": false
+        },
+        {
+          "id": "shy",
+          "label": {
+            "en": "Shy"
+          },
+          "talk": false
+        },
+        {
+          "id": "sad",
+          "label": {
+            "en": "Sad"
+          },
+          "talk": false
+        },
+        {
+          "id": "worried",
+          "label": {
+            "en": "Worried"
+          },
+          "talk": false
+        },
+        {
+          "id": "angry",
+          "label": {
+            "en": "Angry"
+          },
+          "talk": false
+        }
+      ],
+      "package": {
+        "files": [
+          {
+            "path": "LICENSE.md",
+            "sha256": "2cac5a0ed942448c16dc9efecab5a5186e65298d823e8c57e85c3cf26c29e62d",
+            "size": 373
+          },
+          {
+            "path": "README.md",
+            "sha256": "a27f9e18fd276492948a4804e07876115c1118b17b6401a801e9a2df429c4eb4",
+            "size": 362
+          },
+          {
+            "path": "avatar.json",
+            "sha256": "dc3154404588f4f2b02f28683128f351114348330efd2d99b2d59a04b49a7633",
+            "size": 1736
+          },
+          {
+            "path": "cover.png",
+            "sha256": "ed79c8c37aca1d5dea77c974d907f973736dce93d117d52e6152ccdf489d7b85",
+            "size": 75246
+          },
+          {
+            "path": "layers/body.webp",
+            "sha256": "56a2b93e8887852f842d35c0f80f3118eeb335057c0c43bf7ef4b9c31ba0abba",
+            "size": 672988
+          },
+          {
+            "path": "layers/expressions/angry.webp",
+            "sha256": "25791ac918ebf8c0620d61663c7fad5bcf5bf37af0a015d1055f28df0aece34f",
+            "size": 18090
+          },
+          {
+            "path": "layers/expressions/happy.webp",
+            "sha256": "c8f81adf1e81e64cac6d0c2dbdb1e9491d7c7d54a7325255a8d7eb02ef47ccd6",
+            "size": 17922
+          },
+          {
+            "path": "layers/expressions/laugh.webp",
+            "sha256": "b5f2442f25063a7e8929e2bf9f64b38d181b5622310918cfdb54fc440edce03a",
+            "size": 17862
+          },
+          {
+            "path": "layers/expressions/sad.webp",
+            "sha256": "6d2aaedf58440de9f3ae835210b84e8640502a3639a3670b1d5fe5ccfaa50551",
+            "size": 18438
+          },
+          {
+            "path": "layers/expressions/shy.webp",
+            "sha256": "e8c7f4ae43430e8f65bf42796b1de2e28bd5d80ee1b2e33b84fb884ffe6e5cd7",
+            "size": 18230
+          },
+          {
+            "path": "layers/expressions/smile.webp",
+            "sha256": "af4eec3bd82334bfa2435c018c226f56d2401cc237147d461dedecff4b51f9c2",
+            "size": 18330
+          },
+          {
+            "path": "layers/expressions/surprised.webp",
+            "sha256": "5a99708f6bdf5caa8b205f2af05ffe335d6fa38044783615f2541fd486fcaca6",
+            "size": 18690
+          },
+          {
+            "path": "layers/expressions/thinking.webp",
+            "sha256": "e9528a9e8e1511893c76c9be108e9bedca50c940264b2b85436e8acca194f089",
+            "size": 18538
+          },
+          {
+            "path": "layers/expressions/worried.webp",
+            "sha256": "4d2b753e2a2d383b93aea1a0a84e565c22389a924fb5cb5d691af71be285ff97",
+            "size": 18712
+          },
+          {
+            "path": "layers/eyes_closed.webp",
+            "sha256": "cd057e32632717fc123136222ac813d8c18c72f852c4ed36c2818781c42054a6",
+            "size": 9342
+          },
+          {
+            "path": "layers/eyes_open.webp",
+            "sha256": "ba118ec509b4bce6e6cca05139c4aeea54c45c4e38c345287cbe4f7ae8c69476",
+            "size": 128
+          },
+          {
+            "path": "layers/face.webp",
+            "sha256": "0c5d12a34f89aabba766ab43964c724d5bc6af6e0a9ac12a3cd14badef33120c",
+            "size": 148244
+          },
+          {
+            "path": "layers/mouth_closed.webp",
+            "sha256": "98dd5b3d7aeee702a2e45e5434e773c1f9015c91feee5f3a9848c662c3ce2626",
+            "size": 10374
+          },
+          {
+            "path": "layers/mouth_fv.webp",
+            "sha256": "4e38e681004824c285442536f88bba94df036ef8689b9dced239bd1736d8c20d",
+            "size": 11280
+          },
+          {
+            "path": "layers/mouth_half.webp",
+            "sha256": "114dbfcd40346ac0fac440eaaf1db517c6fb484a19ac270ca5a5f9ff431e4399",
+            "size": 11328
+          },
+          {
+            "path": "layers/mouth_l.webp",
+            "sha256": "4ff7fac71eb0c640ea57a5430bfd88ec84a35bea4d8b234c5058fb138ac11398",
+            "size": 11234
+          },
+          {
+            "path": "layers/mouth_mbp.webp",
+            "sha256": "6777eca551cfa9908f37bc512221957ee9dbd6f9ac9473bcd3ee82137d675be4",
+            "size": 11286
+          },
+          {
+            "path": "layers/mouth_open.webp",
+            "sha256": "45b2ac8e26994ea07df59b722dfc40e37dc0310db8b5d245a5ad16ab4b66bc49",
+            "size": 11248
+          },
+          {
+            "path": "layers/mouth_round.webp",
+            "sha256": "c5c996362c86d43338f8f87fa2d3a7368552d3090f010939e02fc9d6ec96a650",
+            "size": 11452
+          },
+          {
+            "path": "layers/mouth_wide.webp",
+            "sha256": "c2728617e86c9db0db04c014be212a866e91badab24cc5ecabb0c0a01df16862",
+            "size": 11338
+          }
+        ],
+        "sha256": "8b3ca3322ea208c57ee5d63f8e18b1506bf3d9b449e7587f6b6e33513f89bb1c"
+      }
+    },
+    {
+      "schema": 1,
+      "id": "ravi",
+      "kind": "avatar",
+      "type": "2d-layers",
+      "owner": {
+        "id": "girru",
+        "name": "Girru"
+      },
+      "path": "avatars/girru/ravi",
+      "figure": "person",
+      "portrays": "fictional",
+      "name": {
+        "en": "Ravi"
+      },
+      "summary": {
+        "en": "Ravi: full-body painted character. Talks with a mouth shape for each sound, blinks and shows 9 expressions."
+      },
+      "version": "0.1.0",
+      "updated": "2026-12-07",
+      "maker": "Girru",
+      "license": "own-art",
+      "madeWithAI": true,
+      "gender": "boy",
+      "framing": "full-body",
+      "style": "painted-3d",
+      "canvas": [
+        1024,
+        2048
+      ],
+      "crops": {
+        "head": [
+          298,
+          105,
+          430,
+          430
+        ],
+        "half": [
+          122,
+          19,
+          780,
+          1140
+        ],
+        "full": [
+          0,
+          0,
+          1024,
+          2048
+        ]
+      },
+      "expressions": [
+        {
+          "id": "smile",
+          "label": {
+            "en": "Smile"
+          },
+          "talk": false
+        },
+        {
+          "id": "happy",
+          "label": {
+            "en": "Happy"
+          },
+          "talk": false
+        },
+        {
+          "id": "laugh",
+          "label": {
+            "en": "Laugh"
+          },
+          "talk": false
+        },
+        {
+          "id": "thinking",
+          "label": {
+            "en": "Thinking"
+          },
+          "talk": false
+        },
+        {
+          "id": "surprised",
+          "label": {
+            "en": "Surprised"
+          },
+          "talk": false
+        },
+        {
+          "id": "shy",
+          "label": {
+            "en": "Shy"
+          },
+          "talk": false
+        },
+        {
+          "id": "sad",
+          "label": {
+            "en": "Sad"
+          },
+          "talk": false
+        },
+        {
+          "id": "worried",
+          "label": {
+            "en": "Worried"
+          },
+          "talk": false
+        },
+        {
+          "id": "angry",
+          "label": {
+            "en": "Angry"
+          },
+          "talk": false
+        }
+      ],
+      "package": {
+        "files": [
+          {
+            "path": "LICENSE.md",
+            "sha256": "b46e7a43f362f8280a966efa2f53b21a9d6f378df5d9a2fa5a8a515114ca9a94",
+            "size": 373
+          },
+          {
+            "path": "README.md",
+            "sha256": "101bb71acf4acca6e9a3c6a696043de9aa7361173b92401ae783ccf49a86d701",
+            "size": 362
+          },
+          {
+            "path": "avatar.json",
+            "sha256": "e6c73c7f9b57f17995311614b179f19fa33f3fe2d7b35e49397d4347964fcec2",
+            "size": 1738
+          },
+          {
+            "path": "cover.png",
+            "sha256": "797aa08c7dde6b3aa80d061aa690d797ba00b6d4338e5f01e46e180096297f01",
+            "size": 82461
+          },
+          {
+            "path": "layers/body.webp",
+            "sha256": "868ca142111a606e514421844d2bc47ce8b51af6ef100f6015b6b2d5909c9cb2",
+            "size": 772414
+          },
+          {
+            "path": "layers/expressions/angry.webp",
+            "sha256": "9d3d36c77b6c042981163b9d3608a8295fd269803b8bf86c32179bf8ddf80ff2",
+            "size": 19910
+          },
+          {
+            "path": "layers/expressions/happy.webp",
+            "sha256": "dcd1b72ea94cc656e91d0373513a284d011d539bcf9687e67dcd8314086d9c47",
+            "size": 20884
+          },
+          {
+            "path": "layers/expressions/laugh.webp",
+            "sha256": "fb3f2f3a236946523fc1ca6d84af50ea84630ee3ee34f90374f8b1d260598e33",
+            "size": 19010
+          },
+          {
+            "path": "layers/expressions/sad.webp",
+            "sha256": "66866335b2c106e7e421e339ba2a2fba1dd2179112ffdb3b2793b562ac3b5c6b",
+            "size": 20858
+          },
+          {
+            "path": "layers/expressions/shy.webp",
+            "sha256": "90a0b159052eb37bcd2fa04ed952277a24a9c4298fbd9e1566729d18443231f7",
+            "size": 19142
+          },
+          {
+            "path": "layers/expressions/smile.webp",
+            "sha256": "f9d3fbb00348c72a56d9ea2ffebf235be5718cc9896464d487c0cac79f65814c",
+            "size": 20510
+          },
+          {
+            "path": "layers/expressions/surprised.webp",
+            "sha256": "273231994b1b1ab987075245b84be64d1270879a2448f0a74aa523bfb1e1778a",
+            "size": 21170
+          },
+          {
+            "path": "layers/expressions/thinking.webp",
+            "sha256": "53a4a8c3fb9a6548903fd4158e23a7e20fcc847b64538c7f3131317c2aaba156",
+            "size": 21316
+          },
+          {
+            "path": "layers/expressions/worried.webp",
+            "sha256": "34b299d5030a9ba4f148a6d07ba785338f3b9f562e9ae446dbfc4cb56f411d05",
+            "size": 20892
+          },
+          {
+            "path": "layers/eyes_closed.webp",
+            "sha256": "39b1d9d552332d53a452684cf64817993def9c33a548086011514f4e56e25a48",
+            "size": 9310
+          },
+          {
+            "path": "layers/eyes_open.webp",
+            "sha256": "ba118ec509b4bce6e6cca05139c4aeea54c45c4e38c345287cbe4f7ae8c69476",
+            "size": 128
+          },
+          {
+            "path": "layers/face.webp",
+            "sha256": "d8a458293e75634041927b16987a3ff4637767f2fe59f1bd08c233e39ba2a043",
+            "size": 165846
+          },
+          {
+            "path": "layers/mouth_closed.webp",
+            "sha256": "02dcea921dc52bd7d2c39e5d2c1ed3f943317df71e440536b281d0c32425028a",
+            "size": 8652
+          },
+          {
+            "path": "layers/mouth_fv.webp",
+            "sha256": "fbf524ef47b0a9e3011b764198ca5db14efe66c67c8eb37cad316af37ed19511",
+            "size": 8984
+          },
+          {
+            "path": "layers/mouth_half.webp",
+            "sha256": "af65529cfe51caae208113995f222cd4ff965016d55ed8a4b421d264ece8bf50",
+            "size": 8882
+          },
+          {
+            "path": "layers/mouth_l.webp",
+            "sha256": "6c8c8258e0812bf8e91cfd9361ff7c975f4b833dc1282a07674ca11532c8c6ae",
+            "size": 8866
+          },
+          {
+            "path": "layers/mouth_mbp.webp",
+            "sha256": "f5109bfd4e68fa55b7f059a66773aa4e6be5986b5df80468c5d2554ffc86c3c6",
+            "size": 8920
+          },
+          {
+            "path": "layers/mouth_open.webp",
+            "sha256": "1169ae936abe4a35f16585562424110ddb5e688cb85e1a2a9a058f80dda044f6",
+            "size": 8828
+          },
+          {
+            "path": "layers/mouth_round.webp",
+            "sha256": "17a35f65b2b6b1eab521eb435ecbc072e1139bb0505ae62b644e702ad686087b",
+            "size": 8920
+          },
+          {
+            "path": "layers/mouth_wide.webp",
+            "sha256": "05dff0094078fce692fd7d4b81956269a7543d4fc8c92fe4d87606b1ffbb25e3",
+            "size": 8974
+          }
+        ],
+        "sha256": "c62d2f5196b4e17287db97ed47520e93ac4f37f748e5533ede6f01d18d676772"
+      }
+    },
+    {
+      "schema": 1,
+      "id": "sana",
+      "kind": "avatar",
+      "type": "2d-layers",
+      "owner": {
+        "id": "girru",
+        "name": "Girru"
+      },
+      "path": "avatars/girru/sana",
+      "figure": "person",
+      "portrays": "fictional",
+      "name": {
+        "en": "Sana"
+      },
+      "summary": {
+        "en": "Sana: full-body painted character. Talks with a mouth shape for each sound, blinks and shows 9 expressions."
+      },
+      "version": "0.1.0",
+      "updated": "2026-12-07",
+      "maker": "Girru",
+      "license": "own-art",
+      "madeWithAI": true,
+      "gender": "girl",
+      "framing": "full-body",
+      "style": "painted-3d",
+      "canvas": [
+        1024,
+        2048
+      ],
+      "crops": {
+        "head": [
+          304,
+          151,
+          415,
+          415
+        ],
+        "half": [
+          122,
+          58,
+          780,
+          1140
+        ],
+        "full": [
+          0,
+          0,
+          1024,
+          2048
+        ]
+      },
+      "expressions": [
+        {
+          "id": "smile",
+          "label": {
+            "en": "Smile"
+          },
+          "talk": false
+        },
+        {
+          "id": "happy",
+          "label": {
+            "en": "Happy"
+          },
+          "talk": false
+        },
+        {
+          "id": "laugh",
+          "label": {
+            "en": "Laugh"
+          },
+          "talk": false
+        },
+        {
+          "id": "thinking",
+          "label": {
+            "en": "Thinking"
+          },
+          "talk": false
+        },
+        {
+          "id": "surprised",
+          "label": {
+            "en": "Surprised"
+          },
+          "talk": false
+        },
+        {
+          "id": "shy",
+          "label": {
+            "en": "Shy"
+          },
+          "talk": false
+        },
+        {
+          "id": "sad",
+          "label": {
+            "en": "Sad"
+          },
+          "talk": false
+        },
+        {
+          "id": "worried",
+          "label": {
+            "en": "Worried"
+          },
+          "talk": false
+        },
+        {
+          "id": "angry",
+          "label": {
+            "en": "Angry"
+          },
+          "talk": false
+        }
+      ],
+      "package": {
+        "files": [
+          {
+            "path": "LICENSE.md",
+            "sha256": "286163d0920b05c1d852f297af5bfd17280457cb1bee07196a82281e9b6af304",
+            "size": 373
+          },
+          {
+            "path": "README.md",
+            "sha256": "4a142772f3b36c411868884dc886d131347cb1634acae545236c9f5abfdc4fe3",
+            "size": 362
+          },
+          {
+            "path": "avatar.json",
+            "sha256": "19b6be4bd52b66d6d55b4329fd0a21ba14aa3e5d7679948e74ca2997dd8008b5",
+            "size": 1739
+          },
+          {
+            "path": "cover.png",
+            "sha256": "ae596bb5c1ce7888c9eaab8aa320ca14f5517769060ad9eed0b4730ee1df5b7b",
+            "size": 77165
+          },
+          {
+            "path": "layers/body.webp",
+            "sha256": "928ba8cdc783202ac9418b69b9ee8c104a96203a81a4f221f97dba53c918247e",
+            "size": 685718
+          },
+          {
+            "path": "layers/expressions/angry.webp",
+            "sha256": "8d7584085b42baa1779fd223c7d93a54088a073352e5b3aa846fb1d4e8d4953d",
+            "size": 18428
+          },
+          {
+            "path": "layers/expressions/happy.webp",
+            "sha256": "f60698547ac758041059aeced573d0ce9ee26bc8948f04d68be8ceff7ef25c6d",
+            "size": 17786
+          },
+          {
+            "path": "layers/expressions/laugh.webp",
+            "sha256": "c8866e7cb185578af07d0ec3b5d5c8c40020958143afbe043197ea8ea9436989",
+            "size": 17250
+          },
+          {
+            "path": "layers/expressions/sad.webp",
+            "sha256": "2c8e709b87d209d360d2148a610f9847633ee8a748b146d3330b28fe133fe63d",
+            "size": 18222
+          },
+          {
+            "path": "layers/expressions/shy.webp",
+            "sha256": "134544edb208f68199a1a95531300d7f0d91f4dd747e0a696a65b2c584961e03",
+            "size": 17066
+          },
+          {
+            "path": "layers/expressions/smile.webp",
+            "sha256": "4716beee268537377d99b80ef8d05d7f12cc3b47e87dcc0b5ac53e7f0ec547c3",
+            "size": 17704
+          },
+          {
+            "path": "layers/expressions/surprised.webp",
+            "sha256": "2e83baf760c583c74ac4db9f0c0c7d7bbbfabe0769e5f24eab159fe8008b5edf",
+            "size": 18438
+          },
+          {
+            "path": "layers/expressions/thinking.webp",
+            "sha256": "67c6dcbebcbb23d092989a5746bfeca87059c3cd78ddbc45129570342c9d9072",
+            "size": 18786
+          },
+          {
+            "path": "layers/expressions/worried.webp",
+            "sha256": "8862d800cbc87e567fc10b779422a783b669e3e6677856f47964b7d055b3c00f",
+            "size": 18478
+          },
+          {
+            "path": "layers/eyes_closed.webp",
+            "sha256": "3be1695b819f9b032ec33c07a198089149eb16288e19e6d8f51034463923f1e9",
+            "size": 9070
+          },
+          {
+            "path": "layers/eyes_open.webp",
+            "sha256": "ba118ec509b4bce6e6cca05139c4aeea54c45c4e38c345287cbe4f7ae8c69476",
+            "size": 128
+          },
+          {
+            "path": "layers/face.webp",
+            "sha256": "e141fbb7d8ada04657d8ee82564ef3f80e045c3977bbcfe65138772d31ba9240",
+            "size": 136884
+          },
+          {
+            "path": "layers/mouth_closed.webp",
+            "sha256": "f82e06f3ec9ceeeed3a74d8945e980ed1e9c0e08cbc9d72bdb8ad4122b457aad",
+            "size": 7884
+          },
+          {
+            "path": "layers/mouth_fv.webp",
+            "sha256": "741ec34489853cb272087f943fe890c5c43f4d3eb9cebd644d607b7b65e08271",
+            "size": 8444
+          },
+          {
+            "path": "layers/mouth_half.webp",
+            "sha256": "07fd8eac2cdeeeb338baa319c865dba4e751b00f5c3af04c3f871e133c4cca06",
+            "size": 8436
+          },
+          {
+            "path": "layers/mouth_l.webp",
+            "sha256": "2bdcde3cf06666eb94a09a1a147b57a01924d18c647b359c3ce7dc5b93972023",
+            "size": 8330
+          },
+          {
+            "path": "layers/mouth_mbp.webp",
+            "sha256": "d5776ebd6c8a88c5c7c361f4505173ce0958cd4add07de678d9b86d78309b5f4",
+            "size": 7914
+          },
+          {
+            "path": "layers/mouth_open.webp",
+            "sha256": "a269e975c2d9d89cf91846ced7342d29abe34c95b87b65c5e045cacee4bc09cf",
+            "size": 8306
+          },
+          {
+            "path": "layers/mouth_round.webp",
+            "sha256": "ed3ae6db59a54ddf331d6558bc0f7ecdb5f58844d508d036d81169645eed90e6",
+            "size": 8126
+          },
+          {
+            "path": "layers/mouth_wide.webp",
+            "sha256": "72de9c3c0f986f3bcf4504eae8a56bf982c156b54b819f6216ca4e6873c20393",
+            "size": 8434
+          }
+        ],
+        "sha256": "df756013cfaec6019a202a7a2dd429ff67452e16663f121b8f6500e2c3a0e70b"
+      }
+    },
+    {
+      "schema": 1,
+      "id": "tara",
+      "kind": "avatar",
+      "type": "2d-layers",
+      "owner": {
+        "id": "girru",
+        "name": "Girru"
+      },
+      "path": "avatars/girru/tara",
+      "figure": "person",
+      "portrays": "fictional",
+      "name": {
+        "en": "Tara"
+      },
+      "summary": {
+        "en": "Tara: full-body painted character. Talks with a mouth shape for each sound, blinks and shows 9 expressions."
+      },
+      "version": "0.1.0",
+      "updated": "2026-12-07",
+      "maker": "Girru",
+      "license": "own-art",
+      "madeWithAI": true,
+      "gender": "girl",
+      "framing": "full-body",
+      "style": "painted-3d",
+      "canvas": [
+        1024,
+        2048
+      ],
+      "crops": {
+        "head": [
+          306,
+          135,
+          435,
+          435
+        ],
+        "half": [
+          122,
+          52,
+          780,
+          1140
+        ],
+        "full": [
+          0,
+          0,
+          1024,
+          2048
+        ]
+      },
+      "expressions": [
+        {
+          "id": "smile",
+          "label": {
+            "en": "Smile"
+          },
+          "talk": false
+        },
+        {
+          "id": "happy",
+          "label": {
+            "en": "Happy"
+          },
+          "talk": false
+        },
+        {
+          "id": "laugh",
+          "label": {
+            "en": "Laugh"
+          },
+          "talk": false
+        },
+        {
+          "id": "thinking",
+          "label": {
+            "en": "Thinking"
+          },
+          "talk": false
+        },
+        {
+          "id": "surprised",
+          "label": {
+            "en": "Surprised"
+          },
+          "talk": false
+        },
+        {
+          "id": "shy",
+          "label": {
+            "en": "Shy"
+          },
+          "talk": false
+        },
+        {
+          "id": "sad",
+          "label": {
+            "en": "Sad"
+          },
+          "talk": false
+        },
+        {
+          "id": "worried",
+          "label": {
+            "en": "Worried"
+          },
+          "talk": false
+        },
+        {
+          "id": "angry",
+          "label": {
+            "en": "Angry"
+          },
+          "talk": false
+        }
+      ],
+      "package": {
+        "files": [
+          {
+            "path": "LICENSE.md",
+            "sha256": "48c23351ed4dd25d4e6f89244284731287c8a06c1102199b3feb4dca8b6ee7e7",
+            "size": 373
+          },
+          {
+            "path": "README.md",
+            "sha256": "395ababeb04e4e15b528b79b7b82ac62e67c759c98c502f5ad4e1e76d41a176f",
+            "size": 362
+          },
+          {
+            "path": "avatar.json",
+            "sha256": "66b19b6c37d0841003b442069077edb3ce153d4f0d21b88b1d612092ae70c7e8",
+            "size": 1739
+          },
+          {
+            "path": "cover.png",
+            "sha256": "52ba034675898165001fa1267ce172f3206672c37035b80ca09eb5efe5e4abfc",
+            "size": 80842
+          },
+          {
+            "path": "layers/body.webp",
+            "sha256": "419de075f3f50846b85f805173bf4ca9a0d49d7214e0b36402e31cea21fe503b",
+            "size": 631034
+          },
+          {
+            "path": "layers/expressions/angry.webp",
+            "sha256": "4e2249353188709879113a777a59ee481c94468eee2e0a3e9defc5965601e0da",
+            "size": 17808
+          },
+          {
+            "path": "layers/expressions/happy.webp",
+            "sha256": "2231127a0975543cb76e2337acbfbccf8ef452a0cbbc9d84dcc46408912e809d",
+            "size": 17608
+          },
+          {
+            "path": "layers/expressions/laugh.webp",
+            "sha256": "1b015e5f492114da0072b955048f1a60450c18616c86010373110b2050e37474",
+            "size": 17192
+          },
+          {
+            "path": "layers/expressions/sad.webp",
+            "sha256": "afa3f56513eaf2e0329c7d250420a0ef6bd3c24caca64bd6fe2a05a4d7b2cc4d",
+            "size": 17930
+          },
+          {
+            "path": "layers/expressions/shy.webp",
+            "sha256": "516b06832a9a7d722660ba0d62379bb0158ed2171e040c75bebaf18b64ec9f2e",
+            "size": 16924
+          },
+          {
+            "path": "layers/expressions/smile.webp",
+            "sha256": "ea2ae9c2b84993f89cc969e7679d37c0cf6d705ed0754ae69dbea2f859302a86",
+            "size": 17592
+          },
+          {
+            "path": "layers/expressions/surprised.webp",
+            "sha256": "6947989186f4f0a734bb1bbe80a1eea69212bd8fec813c7e25ca0e55789496a3",
+            "size": 18440
+          },
+          {
+            "path": "layers/expressions/thinking.webp",
+            "sha256": "460708b87d7e055d0d55ee49c8856b09466201e1f92eb9866c2bce623de7dcea",
+            "size": 17988
+          },
+          {
+            "path": "layers/expressions/worried.webp",
+            "sha256": "0d646464d35aa7cbce2cfddcae5c19d2e9da9da34bdcb627ff27ffabf557f8e4",
+            "size": 18000
+          },
+          {
+            "path": "layers/eyes_closed.webp",
+            "sha256": "ded56609c870af66ffb3b9e4d9d92d92a3ccee38443a9116ea11d42e78f4a750",
+            "size": 8826
+          },
+          {
+            "path": "layers/eyes_open.webp",
+            "sha256": "ba118ec509b4bce6e6cca05139c4aeea54c45c4e38c345287cbe4f7ae8c69476",
+            "size": 128
+          },
+          {
+            "path": "layers/face.webp",
+            "sha256": "de9426e00350a9848a1bd5af2a5488172f95a0b7a390311ff2d89fa080528644",
+            "size": 148764
+          },
+          {
+            "path": "layers/front_hair.webp",
+            "sha256": "ae17e2bf6f2a87f140d6ceb9e5ccec7987095638b8585e07430b3a3642dbdac2",
+            "size": 6458
+          },
+          {
+            "path": "layers/mouth_closed.webp",
+            "sha256": "ce7adc143b9239b2e1a1ba583aa29bfd8241833a68421c1a89a219e497bca65f",
+            "size": 7330
+          },
+          {
+            "path": "layers/mouth_fv.webp",
+            "sha256": "ad3f4db0c0ec72b8d6f4b0ec89e6241a86f8b9cc81c5720993b693fc5e891b72",
+            "size": 7250
+          },
+          {
+            "path": "layers/mouth_half.webp",
+            "sha256": "2fcd65673468639b6f5e3ffc50e37307b111a998541c62b0176df634c5d645f7",
+            "size": 7634
+          },
+          {
+            "path": "layers/mouth_l.webp",
+            "sha256": "d06bc20941f27e31127fa6839ec3967a569ad9cbebe10f8dc9d00ef036856ad3",
+            "size": 7534
+          },
+          {
+            "path": "layers/mouth_mbp.webp",
+            "sha256": "beca2d305a18e00e41d43bf8566ac058c75b571677261c2ab37c440196373843",
+            "size": 7184
+          },
+          {
+            "path": "layers/mouth_open.webp",
+            "sha256": "acc32234175ef7acf4bcd84abaad5de68e617f6cef21c1dfb11fd521d9f521fd",
+            "size": 7614
+          },
+          {
+            "path": "layers/mouth_round.webp",
+            "sha256": "ec984d7a7b93ef21b2e6aeabd72a1e53b25766d16a59d23f985386fde6bb97fb",
+            "size": 7338
+          },
+          {
+            "path": "layers/mouth_wide.webp",
+            "sha256": "8adfbfdffbc2c10c61bcf4b955a2aa20bea74dea7f52902481d8f22d0da0d06a",
+            "size": 7824
+          }
+        ],
+        "sha256": "5733ca45e9d39d4185d1d55e0fb1e0e4cf340b0fd6bbb0ee6e407e14b68942d1"
       }
     }
   ]

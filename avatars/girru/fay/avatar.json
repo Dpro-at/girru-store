@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "id": "fay",
+  "kind": "avatar",
+  "type": "2d-layers",
+  "owner": {
+    "id": "girru",
+    "name": "Girru"
+  },
+  "figure": "person",
+  "portrays": "fictional",
+  "name": {
+    "en": "Fay"
+  },
+  "summary": {
+    "en": "Fay: full-body painted character. Talks with a mouth shape for each sound, blinks and shows 9 expressions."
+  },
+  "version": "0.1.0",
+  "updated": "2026-12-07",
+  "maker": "Girru",
+  "license": "own-art",
+  "madeWithAI": true,
+  "gender": "girl",
+  "framing": "full-body",
+  "style": "painted-3d",
+  "canvas": [
+    1024,
+    2048
+  ],
+  "crops": {
+    "head": [
+      297,
+      70,
+      440,
+      440
+    ],
+    "half": [
+      122,
+      0,
+      780,
+      1140
+    ],
+    "full": [
+      0,
+      0,
+      1024,
+      2048
+    ]
+  },
+  "expressions": [
+    {
+      "id": "smile",
+      "label": {
+        "en": "Smile"
+      },
+      "talk": false
+    },
+    {
+      "id": "happy",
+      "label": {
+        "en": "Happy"
+      },
+      "talk": false
+    },
+    {
+      "id": "laugh",
+      "label": {
+        "en": "Laugh"
+      },
+      "talk": false
+    },
+    {
+      "id": "thinking",
+      "label": {
+        "en": "Thinking"
+      },
+      "talk": false
+    },
+    {
+      "id": "surprised",
+      "label": {
+        "en": "Surprised"
+      },
+      "talk": false
+    },
+    {
+      "id": "shy",
+      "label": {
+        "en": "Shy"
+      },
+      "talk": false
+    },
+    {
+      "id": "sad",
+      "label": {
+        "en": "Sad"
+      },
+      "talk": false
+    },
+    {
+      "id": "worried",
+      "label": {
+        "en": "Worried"
+      },
+      "talk": false
+    },
+    {
+      "id": "angry",
+      "label": {
+        "en": "Angry"
+      },
+      "talk": false
+    }
+  ]
+}
