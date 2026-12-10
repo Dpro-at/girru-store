@@ -1,4 +1,5 @@
-// Avatars (AVATAR-STORE-01): our own character kits for Girru's agents, one folder each under avatars/.
+// Avatars (AVATAR-STORE-01): character kits for Girru's agents, one folder per owner, then one per avatar:
+//   avatars/<owner>/<id>/            <owner> is the owner's GitHub account in lower case ("girru" = the project's own)
 //   avatars/<id>/avatar.json         the manifest
 //   avatars/<id>/cover.webp|png      the card picture
 //   avatars/<id>/layers/             the layer kit (transparent PNG/WebP, one canvas)
@@ -21,12 +22,14 @@ export const AVATAR_TYPES = ['2d-layers', '3d'];
 /** GenVR bodies a 3D avatar may name: our own bodies only (no third-party characters). */
 export const GENVR_BODIES = ['robot', 'classic', 'simple', 'starter', 'human', 'anime-boy', 'warrior'];
 const GENDERS = ['girl', 'boy', 'none'];
+export const FIGURES = ['person', 'animal', 'robot', 'creature', 'other'];
+export const PORTRAYS = ['fictional', 'real'];
 const FRAMINGS = ['full-body', 'half-body', 'head'];
 const STYLES = ['painted-3d', 'anime', 'flat-2d', 'realistic', 'pixel'];
 const LICENSES = ['own-art', 'CC0-1.0', 'CC-BY-4.0'];
 export const EXPRESSIONS = ['smile', 'happy', 'laugh', 'thinking', 'surprised', 'shy', 'sad', 'worried', 'angry', 'wink'];
 const VIEWS = ['head', 'half', 'full'];
-const FIELDS = ['schema', 'id', 'kind', 'type', 'name', 'summary', 'version', 'updated', 'maker', 'license', 'madeWithAI', 'gender', 'framing', 'style', 'canvas', 'crops', 'layers', 'expressions', 'body', 'hidden'];
+const FIELDS = ['schema', 'id', 'kind', 'type', 'name', 'summary', 'version', 'updated', 'maker', 'license', 'madeWithAI', 'gender', 'framing', 'style', 'canvas', 'crops', 'layers', 'expressions', 'body', 'owner', 'figure', 'portrays', 'consent', 'hidden'];
 // Girru's limits (agent-avatar.ts): 128 layers, 2.5 MB a layer, 24 MB a set; the cover at most 1 MB.
 export const MAX_LAYERS = 128, MAX_LAYER_BYTES = Math.floor(2.5 * 1024 * 1024), MAX_SET_BYTES = 24 * 1024 * 1024, MAX_COVER_BYTES = 1024 * 1024;
 const LAYER_FILE = /^layers\/(?:expressions\/)?[a-z0-9][a-z0-9_]{0,63}\.(?:png|webp)$/;
@@ -70,8 +73,9 @@ function readFiles(where, dir, layered = true) {
 }
 
 /** One avatar folder, checked; its Store item with the file list, or null when hidden. */
-export function readAvatar(root, id) {
-  const dir = path.join(root, 'avatars', id), where = `avatars/${id}`;
+export function readAvatar(root, owner, id) {
+  const dir = path.join(root, 'avatars', owner, id), where = `avatars/${owner}/${id}`;
+  if (!ID.test(owner)) fail(`avatars/${owner}`, 'the owner folder is the GitHub account in lower case (a-z, 0-9 and -)');
   if (!ID.test(id)) fail(where, 'the folder name is a-z, 0-9 and -');
   let m;
   try { m = JSON.parse(fs.readFileSync(path.join(dir, 'avatar.json'), 'utf8')); } catch { fail(where, 'avatar.json is missing or not JSON'); }
@@ -94,7 +98,14 @@ export function readAvatar(root, id) {
   if (typeof m.updated !== 'string' || !DATE.test(m.updated)) fail(where, 'updated must be YYYY-MM-DD');
   if (!LICENSES.includes(m.license)) fail(where, `license must be ${LICENSES.join(', ')}`);
   if (typeof m.madeWithAI !== 'boolean') fail(where, 'madeWithAI must be true or false');
-  if (!GENDERS.includes(m.gender)) fail(where, `gender must be ${GENDERS.join(', ')}`);
+  if (!m.owner || typeof m.owner !== 'object' || Array.isArray(m.owner) || Object.keys(m.owner).some((k) => k !== 'id' && k !== 'name')) fail(where, 'owner must be { "id": …, "name": … }');
+  if (m.owner.id !== owner) fail(where, `owner.id must equal the owner folder "${owner}"`);
+  const ownerName = text(m.owner.name, 80, where, 'owner.name');
+  if (!FIGURES.includes(m.figure)) fail(where, `figure must be ${FIGURES.join(', ')}`);
+  if (!PORTRAYS.includes(m.portrays)) fail(where, `portrays must be ${PORTRAYS.join(', ')}`);
+  if (m.portrays === 'real' && m.consent !== true) fail(where, 'a real person or animal needs "consent": true and the consent written in LICENSE.md');
+  if (m.portrays !== 'real' && m.consent !== undefined) fail(where, 'consent is only for a real person or animal');
+  if (m.gender !== undefined && !GENDERS.includes(m.gender)) fail(where, `gender must be ${GENDERS.join(', ')}`);
   if (!FRAMINGS.includes(m.framing)) fail(where, `framing must be ${FRAMINGS.join(', ')}`);
   if (!STYLES.includes(m.style)) fail(where, `style must be ${STYLES.join(', ')}`);
   let canvas, crops;
@@ -132,25 +143,40 @@ export function readAvatar(root, id) {
   }
   if (m.hidden === true) return null;
   return {
-    schema: 1, id, kind: 'avatar', type: m.type,
+    schema: 1, id, kind: 'avatar', type: m.type, owner: { id: owner, name: ownerName }, path: `avatars/${owner}/${id}`,
+    figure: m.figure, portrays: m.portrays, ...(m.portrays === 'real' ? { consent: true } : {}),
     name: label(m.name, 80, where, 'name'), summary: label(m.summary, 200, where, 'summary'),
     version: m.version, updated: m.updated, maker: text(m.maker, 80, where, 'maker'), license: m.license, madeWithAI: m.madeWithAI,
-    gender: m.gender, framing: m.framing, style: m.style, ...(canvas ? { canvas, crops } : {}), ...(body ? { body } : {}), expressions,
+    ...(m.gender ? { gender: m.gender } : {}), framing: m.framing, style: m.style, ...(canvas ? { canvas, crops } : {}), ...(body ? { body } : {}), expressions,
     package: { files, sha256: sha(JSON.stringify(files)) },
   };
 }
 
 /** avatars.json: every avatar that is not hidden, newest first. */
+/**
+ * Who may change what: a pull request may touch only avatars/<its author>/…; the project's own people
+ * (owner, member, collaborator) may touch any folder. Returns the paths that break this rule.
+ */
+export function ownerProblems(author, association, files) {
+  if (['OWNER', 'MEMBER', 'COLLABORATOR'].includes(String(association))) return [];
+  const login = String(author ?? '').toLowerCase();
+  return files.filter((f) => f.startsWith('avatars/') && f.split('/')[1] !== login);
+}
+
 export function buildAvatars(root) {
   const base = path.join(root, 'avatars');
   const items = [];
-  if (fs.existsSync(base)) for (const dir of fs.readdirSync(base).sort()) {
-    if (dir.startsWith('.')) continue;
-    if (!fs.statSync(path.join(base, dir)).isDirectory()) fail(`avatars/${dir}`, 'only avatar folders belong here');
-    const a = readAvatar(root, dir);
-    if (a) items.push(a);
+  if (fs.existsSync(base)) for (const owner of fs.readdirSync(base).sort()) {
+    if (owner.startsWith('.')) continue;
+    if (!fs.statSync(path.join(base, owner)).isDirectory()) fail(`avatars/${owner}`, 'only owner folders belong here (avatars/<owner>/<id>/)');
+    for (const dir of fs.readdirSync(path.join(base, owner)).sort()) {
+      if (dir.startsWith('.')) continue;
+      if (!fs.statSync(path.join(base, owner, dir)).isDirectory()) fail(`avatars/${owner}/${dir}`, 'only avatar folders belong in an owner folder');
+      const a = readAvatar(root, owner, dir);
+      if (a) items.push(a);
+    }
   }
-  if (items.length > 500) fail('avatars', 'at most 500 avatars');
-  items.sort((a, b) => b.updated.localeCompare(a.updated) || a.id.localeCompare(b.id));
+  if (items.length > 5000) fail('avatars', 'at most 5000 avatars');
+  items.sort((a, b) => b.updated.localeCompare(a.updated) || a.path.localeCompare(b.path));
   return { schema: 1, items };
 }

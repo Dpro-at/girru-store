@@ -1,25 +1,30 @@
 {
   "schema": 1,
-  "id": "human",
+  "id": "starter",
   "kind": "avatar",
   "type": "3d",
+  "owner": {
+    "id": "girru",
+    "name": "Girru"
+  },
+  "figure": "person",
+  "portrays": "fictional",
   "name": {
-    "en": "Human"
+    "en": "Starter"
   },
   "summary": {
-    "en": "A smooth human figure."
+    "en": "The starter block figure that GenVR wearables are made for."
   },
   "version": "1.0.0",
   "updated": "2026-12-10",
   "maker": "GenVR",
   "license": "own-art",
   "madeWithAI": false,
-  "gender": "none",
   "framing": "full-body",
-  "style": "realistic",
+  "style": "pixel",
   "body": {
     "engine": "genvr",
-    "id": "human"
+    "id": "starter"
   },
   "expressions": [
     {

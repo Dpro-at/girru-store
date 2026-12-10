@@ -5,15 +5,15 @@ import os from 'node:os';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { buildAvatars } from '../avatars.mjs';
+import { buildAvatars, ownerProblems } from '../avatars.mjs';
 
 const source = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0]);
-const manifest = (x = {}) => ({ schema: 1, id: 'test-kit', kind: 'avatar', type: '2d-layers', name: { en: 'Test' }, summary: { en: 'A test kit' }, version: '1.0.0', updated: '2026-12-07', maker: 'Girru', license: 'own-art', madeWithAI: true, gender: 'none', framing: 'head', style: 'flat-2d', canvas: [100, 100], crops: { head: [0, 0, 100, 100] }, expressions: [{ id: 'smile', label: { en: 'Smile' }, talk: true }], ...x });
+const manifest = (x = {}) => ({ schema: 1, id: 'test-kit', kind: 'avatar', type: '2d-layers', owner: { id: 'sara', name: 'Sara' }, figure: 'animal', portrays: 'fictional', name: { en: 'Test' }, summary: { en: 'A test kit' }, version: '1.0.0', updated: '2026-12-07', maker: 'Girru', license: 'own-art', madeWithAI: true, gender: 'none', framing: 'head', style: 'flat-2d', canvas: [100, 100], crops: { head: [0, 0, 100, 100] }, expressions: [{ id: 'smile', label: { en: 'Smile' }, talk: true }], ...x });
 async function kit(t, change = (m) => m, extra = async () => {}) {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'girru-avatars-'));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
-  const dir = path.join(root, 'avatars', 'test-kit');
+  const dir = path.join(root, 'avatars', 'sara', 'test-kit');
   await fs.mkdir(path.join(dir, 'layers', 'expressions'), { recursive: true });
   await fs.writeFile(path.join(dir, 'avatar.json'), JSON.stringify(change(manifest())));
   for (const f of ['cover.png', 'layers/face.png', 'layers/mouth_closed.png', 'layers/expressions/smile.png', 'layers/expressions/smile_talk.png']) await fs.writeFile(path.join(dir, f), PNG);
@@ -55,6 +55,27 @@ test('the manifest follows Girru\'s rules', async (t) => {
   assert.equal((await kit(t, (m) => ({ ...m, hidden: true })))().items.length, 0);
 });
 
+test('every avatar says who owns it, what it is and whether it is real', async (t) => {
+  const { items: [a] } = (await kit(t))();
+  assert.deepEqual(a.owner, { id: 'sara', name: 'Sara' });
+  assert.equal(a.path, 'avatars/sara/test-kit');
+  assert.equal(a.figure, 'animal');
+  assert.throws(await kit(t, (m) => ({ ...m, owner: { id: 'other', name: 'X' } })), /owner\.id must equal/);
+  assert.throws(await kit(t, (m) => ({ ...m, owner: undefined })), /owner must be/);
+  assert.throws(await kit(t, (m) => ({ ...m, figure: 'car' })), /figure must be/);
+  assert.throws(await kit(t, (m) => ({ ...m, portrays: 'real' })), /needs "consent": true/);
+  assert.throws(await kit(t, (m) => ({ ...m, consent: true })), /only for a real person or animal/);
+  assert.equal((await kit(t, (m) => ({ ...m, portrays: 'real', consent: true })))().items[0].consent, true);
+  const noGender = { ...manifest() }; delete noGender.gender;
+  assert.equal((await kit(t, () => noGender))().items[0].gender, undefined);
+});
+
+test('a pull request changes only its author\'s own avatars', () => {
+  assert.deepEqual(ownerProblems('Sara', 'CONTRIBUTOR', ['avatars/sara/cat/avatar.json', 'README.md']), []);
+  assert.deepEqual(ownerProblems('sara', 'NONE', ['avatars/girru/mohamed/avatar.json']), ['avatars/girru/mohamed/avatar.json']);
+  assert.deepEqual(ownerProblems('mo', 'MEMBER', ['avatars/girru/mohamed/avatar.json']), []);
+});
+
 test('avatars.json is in step with the folders and index.json never lists an avatar', async () => {
   const index = JSON.parse(await fs.readFile(path.join(source, 'index.json'), 'utf8'));
   const avatars = JSON.parse(await fs.readFile(path.join(source, 'avatars.json'), 'utf8'));
@@ -65,7 +86,7 @@ test('avatars.json is in step with the folders and index.json never lists an ava
 async function body3d(t, change = (m) => m, extra = async () => {}) {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'girru-avatars-3d-'));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
-  const dir = path.join(root, 'avatars', 'test-kit');
+  const dir = path.join(root, 'avatars', 'sara', 'test-kit');
   await fs.mkdir(dir, { recursive: true });
   const m = { ...manifest(), type: '3d', body: { engine: 'genvr', id: 'robot' }, expressions: [{ id: 'smile' }] };
   delete m.canvas; delete m.crops;
