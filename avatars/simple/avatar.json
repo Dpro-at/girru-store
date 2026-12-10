@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "id": "simple",
+  "kind": "avatar",
+  "type": "3d",
+  "name": {
+    "en": "Simple"
+  },
+  "summary": {
+    "en": "A plain, light block figure."
+  },
+  "version": "1.0.0",
+  "updated": "2026-12-10",
+  "maker": "GenVR",
+  "license": "own-art",
+  "madeWithAI": false,
+  "gender": "none",
+  "framing": "full-body",
+  "style": "pixel",
+  "body": {
+    "engine": "genvr",
+    "id": "simple"
+  },
+  "expressions": [
+    {
+      "id": "smile"
+    },
+    {
+      "id": "sad"
+    },
+    {
+      "id": "surprised"
+    },
+    {
+      "id": "thinking"
+    }
+  ],
+  "hidden": true
+}

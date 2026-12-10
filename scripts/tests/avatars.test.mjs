@@ -44,7 +44,9 @@ test('an avatar holds pictures and text only, in the known places', async (t) =>
 
 test('the manifest follows Girru\'s rules', async (t) => {
   assert.throws(await kit(t, (m) => ({ ...m, id: 'other' })), /equal the folder name/);
-  assert.throws(await kit(t, (m) => ({ ...m, type: '3d' })), /type must be/);
+  assert.throws(await kit(t, (m) => ({ ...m, type: 'vr' })), /type must be/);
+  assert.throws(await kit(t, (m) => ({ ...m, type: '3d' })), /body must be/);
+  assert.throws(await kit(t, (m) => ({ ...m, body: { engine: 'genvr', id: 'robot' } })), /only a 3D avatar names a body/);
   assert.throws(await kit(t, (m) => ({ ...m, license: 'unknown' })), /license must be/);
   assert.throws(await kit(t, (m) => ({ ...m, script: 'x' })), /unknown field "script"/);
   assert.throws(await kit(t, (m) => ({ ...m, expressions: [{ id: 'dance' }] })), /expressions\[0\]\.id/);
@@ -58,4 +60,32 @@ test('avatars.json is in step with the folders and index.json never lists an ava
   const avatars = JSON.parse(await fs.readFile(path.join(source, 'avatars.json'), 'utf8'));
   assert.ok(index.items.every((x) => x.kind !== 'avatar'));
   assert.deepEqual(avatars, buildAvatars(source));
+});
+
+async function body3d(t, change = (m) => m, extra = async () => {}) {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'girru-avatars-3d-'));
+  t.after(() => fs.rm(root, { recursive: true, force: true }));
+  const dir = path.join(root, 'avatars', 'test-kit');
+  await fs.mkdir(dir, { recursive: true });
+  const m = { ...manifest(), type: '3d', body: { engine: 'genvr', id: 'robot' }, expressions: [{ id: 'smile' }] };
+  delete m.canvas; delete m.crops;
+  await fs.writeFile(path.join(dir, 'avatar.json'), JSON.stringify(change(m)));
+  await fs.writeFile(path.join(dir, 'cover.png'), PNG);
+  await fs.writeFile(path.join(dir, 'LICENSE.md'), 'Own art.\n');
+  await fs.writeFile(path.join(dir, 'README.md'), 'A GenVR body.\n');
+  await extra(dir);
+  return () => buildAvatars(root);
+}
+
+test('a 3D avatar names one of our GenVR bodies and holds no layers', async (t) => {
+  const { items } = (await body3d(t))();
+  assert.equal(items.length, 1);
+  assert.deepEqual(items[0].body, { engine: 'genvr', id: 'robot' });
+  assert.deepEqual(items[0].package.files.map((f) => f.path), ['LICENSE.md', 'README.md', 'avatar.json', 'cover.png']);
+  assert.throws(await body3d(t, (m) => ({ ...m, body: { engine: 'genvr', id: 'rpm-male' } })), /body\.id must be/);
+  assert.throws(await body3d(t, (m) => ({ ...m, body: { engine: 'other', id: 'robot' } })), /body\.engine/);
+  assert.throws(await body3d(t, (m) => ({ ...m, body: { engine: 'genvr', id: 'robot', url: 'x' } })), /body must be/);
+  assert.throws(await body3d(t, (m) => ({ ...m, canvas: [10, 10], crops: { head: [0, 0, 5, 5] } })), /no canvas or crops/);
+  assert.throws(await body3d(t, (m) => m, (d) => fs.mkdir(path.join(d, 'layers'))), /3D avatar has no folders/);
+  assert.equal((await body3d(t, (m) => ({ ...m, hidden: true })))().items.length, 0);
 });

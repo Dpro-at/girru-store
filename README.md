@@ -13,7 +13,7 @@ setups/<id>/manifest.json       a setup (a ready company: agents, skills, apps a
 index.json                      built from the folders except setups/: never edit it by hand
 index.sig.json                  the maintainer's signature over index.json and setups.json (signing/)
 setups.json                     built from setups/: never edit it by hand
-avatars/<id>/avatar.json        an avatar (a 2D layer character for agents), with cover, layers/, LICENSE.md, README.md
+avatars/<id>/avatar.json        an avatar (a 2D layer character, or a 3D GenVR body), with cover, LICENSE.md, README.md
 avatars.json                    built from avatars/: never edit it by hand
 ```
 
@@ -168,3 +168,16 @@ avatars/<id>/
 Limits: 128 layers, 2.5 MB a layer, 24 MB in all; lower-case file names only. `avatars.json` lists every
 file with its size and SHA-256, and Girru checks each one before it writes anything. Only your own art, or
 art under a licence that allows it; never characters, textures or motion files of other products.
+
+### A 3D avatar
+
+A 3D avatar has `"type": "3d"` and no `layers/`: it names one of GenVR's own bodies, which the GenVR engine draws
+and moves (walk, gestures, the standard expressions). The folder holds only `avatar.json`, the cover, `LICENSE.md`
+and `README.md`; no canvas or crops.
+
+```
+"type": "3d",
+"body": { "engine": "genvr", "id": "robot" }   // robot, classic, simple, starter, human, anime-boy or warrior
+```
+
+The 3D avatars are `"hidden": true` until a Girru release can show them; they are not listed in `avatars.json` yet.

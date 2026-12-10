@@ -5,6 +5,7 @@
 //   avatars/<id>/layers/expressions/ the expressions and their talking versions
 //   avatars/<id>/LICENSE.md          who made it, made with AI or not
 //   avatars/<id>/README.md           a short description for reviewers
+// A 3D avatar (type "3d") has no layers: it names a body that the GenVR engine draws ("body": { "engine": "genvr", "id": … }).
 // They are listed in avatars.json (never index.json: Girru versions before avatars refuse an unknown kind).
 // Every file is listed with its size and SHA-256; Girru checks both before it writes anything.
 // The same rules as Girru's avatar library: a kit that passes here can be used there. Node 20+, no packages.
@@ -16,14 +17,16 @@ const ID = /^(?=[a-z0-9-]{1,64}$)[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const SEMVER = /^\d{1,6}\.\d{1,6}\.\d{1,6}$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const CONTROL = /[\u0000-\u001f\u007f‪-‮⁦-⁩]/;
-export const AVATAR_TYPES = ['2d-layers'];
+export const AVATAR_TYPES = ['2d-layers', '3d'];
+/** GenVR bodies a 3D avatar may name: our own bodies only (no third-party characters). */
+export const GENVR_BODIES = ['robot', 'classic', 'simple', 'starter', 'human', 'anime-boy', 'warrior'];
 const GENDERS = ['girl', 'boy', 'none'];
 const FRAMINGS = ['full-body', 'half-body', 'head'];
 const STYLES = ['painted-3d', 'anime', 'flat-2d', 'realistic', 'pixel'];
 const LICENSES = ['own-art', 'CC0-1.0', 'CC-BY-4.0'];
 export const EXPRESSIONS = ['smile', 'happy', 'laugh', 'thinking', 'surprised', 'shy', 'sad', 'worried', 'angry', 'wink'];
 const VIEWS = ['head', 'half', 'full'];
-const FIELDS = ['schema', 'id', 'kind', 'type', 'name', 'summary', 'version', 'updated', 'maker', 'license', 'madeWithAI', 'gender', 'framing', 'style', 'canvas', 'crops', 'layers', 'expressions', 'hidden'];
+const FIELDS = ['schema', 'id', 'kind', 'type', 'name', 'summary', 'version', 'updated', 'maker', 'license', 'madeWithAI', 'gender', 'framing', 'style', 'canvas', 'crops', 'layers', 'expressions', 'body', 'hidden'];
 // Girru's limits (agent-avatar.ts): 128 layers, 2.5 MB a layer, 24 MB a set; the cover at most 1 MB.
 export const MAX_LAYERS = 128, MAX_LAYER_BYTES = Math.floor(2.5 * 1024 * 1024), MAX_SET_BYTES = 24 * 1024 * 1024, MAX_COVER_BYTES = 1024 * 1024;
 const LAYER_FILE = /^layers\/(?:expressions\/)?[a-z0-9][a-z0-9_]{0,63}\.(?:png|webp)$/;
@@ -44,14 +47,14 @@ const label = (v, max, where, name) => {
   return out;
 };
 
-function readFiles(where, dir) {
+function readFiles(where, dir, layered = true) {
   const files = [];
   const walk = (rel) => {
     for (const name of fs.readdirSync(path.join(dir, rel)).sort()) {
       const r = rel ? `${rel}/${name}` : name;
       const st = fs.lstatSync(path.join(dir, r));
       if (st.isSymbolicLink()) fail(where, `${r} is a link`);
-      if (st.isDirectory()) { if (r !== 'layers' && r !== 'layers/expressions') fail(where, `${r}/: only layers/ and layers/expressions/ are folders`); walk(r); continue; }
+      if (st.isDirectory()) { if (!layered) fail(where, `${r}/: a 3D avatar has no folders`); if (r !== 'layers' && r !== 'layers/expressions') fail(where, `${r}/: only layers/ and layers/expressions/ are folders`); walk(r); continue; }
       if (!OTHER_FILES.includes(r) && !LAYER_FILE.test(r)) fail(where, `${r}: an avatar holds avatar.json, cover.webp|png, LICENSE.md, README.md and layers/*.png|webp (lower-case names)`);
       const bytes = fs.readFileSync(path.join(dir, r));
       if (r.startsWith('layers/')) {
@@ -76,7 +79,16 @@ export function readAvatar(root, id) {
   if (m.schema !== 1) fail(where, 'schema must be 1');
   if (m.id !== id) fail(where, 'id must equal the folder name');
   if (m.kind !== 'avatar') fail(where, 'kind must be "avatar"');
-  if (!AVATAR_TYPES.includes(m.type)) fail(where, `type must be ${AVATAR_TYPES.join(', ')} (3D comes later)`);
+  if (!AVATAR_TYPES.includes(m.type)) fail(where, `type must be ${AVATAR_TYPES.join(', ')}`);
+  const is3d = m.type === '3d';
+  let body;
+  if (is3d) {
+    if (!m.body || typeof m.body !== 'object' || Array.isArray(m.body) || Object.keys(m.body).some((k) => k !== 'engine' && k !== 'id')) fail(where, 'body must be { "engine": "genvr", "id": … }');
+    if (m.body.engine !== 'genvr') fail(where, 'body.engine must be "genvr"');
+    if (!GENVR_BODIES.includes(m.body.id)) fail(where, `body.id must be ${GENVR_BODIES.join(', ')}`);
+    if (m.canvas !== undefined || m.crops !== undefined) fail(where, 'a 3D avatar has no canvas or crops');
+    body = { engine: 'genvr', id: m.body.id };
+  } else if (m.body !== undefined) fail(where, 'only a 3D avatar names a body');
   if (m.hidden !== undefined && typeof m.hidden !== 'boolean') fail(where, 'hidden must be true or false');
   if (typeof m.version !== 'string' || !SEMVER.test(m.version)) fail(where, 'version must be like 1.0.0');
   if (typeof m.updated !== 'string' || !DATE.test(m.updated)) fail(where, 'updated must be YYYY-MM-DD');
@@ -106,15 +118,15 @@ export function readAvatar(root, id) {
     if (e.talk !== undefined && typeof e.talk !== 'boolean') fail(where, `expressions[${i}].talk must be true or false`);
     return { id: e.id, label: label(e.label ?? e.id, 40, where, `expressions[${i}].label`), talk: e.talk === true };
   });
-  const files = readFiles(where, dir);
+  const files = readFiles(where, dir, !is3d);
   const has = (p) => files.some((f) => f.path === p);
   for (const need of ['LICENSE.md', 'README.md']) if (!has(need)) fail(where, `${need} is missing`);
   if (!has('cover.webp') && !has('cover.png')) fail(where, 'cover.webp or cover.png is missing');
   const layers = files.filter((f) => f.path.startsWith('layers/'));
-  if (!layers.length) fail(where, 'layers/ is empty');
+  if (!is3d && !layers.length) fail(where, 'layers/ is empty');
   if (layers.length > MAX_LAYERS) fail(where, `at most ${MAX_LAYERS} layers`);
   if (layers.reduce((n, f) => n + f.size, 0) > MAX_SET_BYTES) fail(where, 'the layers are over 24 MB together');
-  for (const e of expressions) {
+  for (const e of is3d ? [] : expressions) {
     if (!has(`layers/expressions/${e.id}.png`) && !has(`layers/expressions/${e.id}.webp`)) fail(where, `expression "${e.id}" has no layers/expressions/${e.id}.png|webp`);
     if (e.talk && !has(`layers/expressions/${e.id}_talk.png`) && !has(`layers/expressions/${e.id}_talk.webp`)) fail(where, `expression "${e.id}" says talk but has no ${e.id}_talk picture`);
   }
@@ -123,7 +135,7 @@ export function readAvatar(root, id) {
     schema: 1, id, kind: 'avatar', type: m.type,
     name: label(m.name, 80, where, 'name'), summary: label(m.summary, 200, where, 'summary'),
     version: m.version, updated: m.updated, maker: text(m.maker, 80, where, 'maker'), license: m.license, madeWithAI: m.madeWithAI,
-    gender: m.gender, framing: m.framing, style: m.style, ...(canvas ? { canvas, crops } : {}), expressions,
+    gender: m.gender, framing: m.framing, style: m.style, ...(canvas ? { canvas, crops } : {}), ...(body ? { body } : {}), expressions,
     package: { files, sha256: sha(JSON.stringify(files)) },
   };
 }
