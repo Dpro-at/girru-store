@@ -3,6 +3,13 @@
   "id": "mohamed",
   "kind": "avatar",
   "type": "2d-layers",
+  "owner": {
+    "id": "girru",
+    "name": "Girru"
+  },
+  "figure": "person",
+  "portrays": "real",
+  "consent": true,
   "name": {
     "en": "Mohamed"
   },

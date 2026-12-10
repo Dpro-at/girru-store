@@ -13,7 +13,7 @@ setups/<id>/manifest.json       a setup (a ready company: agents, skills, apps a
 index.json                      built from the folders except setups/: never edit it by hand
 index.sig.json                  the maintainer's signature over index.json and setups.json (signing/)
 setups.json                     built from setups/: never edit it by hand
-avatars/<id>/avatar.json        an avatar (a 2D layer character for agents), with cover, layers/, LICENSE.md, README.md
+avatars/<owner>/<id>/avatar.json  an avatar (a 2D layer character, or a 3D GenVR body), with cover, LICENSE.md, README.md
 avatars.json                    built from avatars/: never edit it by hand
 ```
 
@@ -153,10 +153,17 @@ Besides the usual fields it has a `version` like `1.0.0` and a `setup` block:
 An avatar is a character an agent can wear in Girru: pictures and text only, no code, no permissions.
 Avatars are listed in `avatars.json`, not in `index.json`, for the same reason as setups.
 
+Avatars are kept by owner: `avatars/<owner>/<id>/`, where `<owner>` is your GitHub account in lower case
+(`girru` holds the project's own). Put your numeric GitHub account id in `owner.githubId` (from
+`https://api.github.com/users/<login>`). A pull request may change only its author's folder (matched by that id) and
+`avatars.json`; anything else needs the Store team.
+
 ```
-avatars/<id>/
-  avatar.json          schema 1, kind "avatar", type "2d-layers", name, summary, version, updated, maker,
-                       license (own-art, CC0-1.0 or CC-BY-4.0), madeWithAI, gender, framing, style,
+avatars/<owner>/<id>/
+  avatar.json          schema 1, kind "avatar", type "2d-layers" or "3d", owner { id: <owner>, name, githubId },
+                       figure (person, animal, robot, creature, other), portrays (fictional or real),
+                       consent (true, only and always for a real person or animal), name, summary, version, updated, maker,
+                       license (own-art, CC0-1.0 or CC-BY-4.0), madeWithAI, gender (optional), framing, style,
                        canvas + crops (head/half/full boxes), expressions (standard ids)
   cover.webp|png       the card picture, at most 1 MB
   layers/              transparent PNG/WebP layers on one canvas, named by Girru's layer kit
@@ -168,3 +175,19 @@ avatars/<id>/
 Limits: 128 layers, 2.5 MB a layer, 24 MB in all; lower-case file names only. `avatars.json` lists every
 file with its size and SHA-256, and Girru checks each one before it writes anything. Only your own art, or
 art under a licence that allows it; never characters, textures or motion files of other products.
+
+A **real** person or animal (`"portrays": "real"`) needs `"consent": true` and, in `LICENSE.md`, the consent
+written by that person (or by the animal's owner). The Store team reviews every real one before it is merged.
+
+### A 3D avatar
+
+A 3D avatar has `"type": "3d"` and no `layers/`: it names one of GenVR's own bodies, which the GenVR engine draws
+and moves (walk, gestures, the standard expressions). The folder holds only `avatar.json`, the cover, `LICENSE.md`
+and `README.md`; no canvas or crops.
+
+```
+"type": "3d",
+"body": { "engine": "genvr", "id": "robot" }   // robot, classic, simple, starter, human, anime-boy or warrior
+```
+
+The 3D avatars are `"hidden": true` until a Girru release can show them; they are not listed in `avatars.json` yet.

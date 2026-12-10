@@ -6,6 +6,14 @@
       "id": "mohamed",
       "kind": "avatar",
       "type": "2d-layers",
+      "owner": {
+        "id": "girru",
+        "name": "Girru"
+      },
+      "path": "avatars/girru/mohamed",
+      "figure": "person",
+      "portrays": "real",
+      "consent": true,
       "name": {
         "en": "Mohamed"
       },
@@ -130,8 +138,8 @@
           },
           {
             "path": "avatar.json",
-            "sha256": "63630dd9622fdf23f1f5cb792171e3459e5b5cd8d5105bf734749f6caf12dae3",
-            "size": 1756
+            "sha256": "1154815c5a33f8c922629aea32027da5e2c4ba202d5553f359311697d2721ba5",
+            "size": 1876
           },
           {
             "path": "cover.png",
@@ -699,7 +707,7 @@
             "size": 22562
           }
         ],
-        "sha256": "2ba47e000875346469e52fababf05ed8d47d63b3b87ae326b9ca5f7e3aac12a4"
+        "sha256": "c0740b7b4a2786887e85b5b3352aa62d0669d2b1af898c279d44d77e7cad735c"
       }
     }
   ]
