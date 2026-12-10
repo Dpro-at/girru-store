@@ -9,7 +9,7 @@ import { buildAvatars, ownerProblems } from '../avatars.mjs';
 
 const source = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0]);
-const manifest = (x = {}) => ({ schema: 1, id: 'test-kit', kind: 'avatar', type: '2d-layers', owner: { id: 'sara', name: 'Sara' }, figure: 'animal', portrays: 'fictional', name: { en: 'Test' }, summary: { en: 'A test kit' }, version: '1.0.0', updated: '2026-12-07', maker: 'Girru', license: 'own-art', madeWithAI: true, gender: 'none', framing: 'head', style: 'flat-2d', canvas: [100, 100], crops: { head: [0, 0, 100, 100] }, expressions: [{ id: 'smile', label: { en: 'Smile' }, talk: true }], ...x });
+const manifest = (x = {}) => ({ schema: 1, id: 'test-kit', kind: 'avatar', type: '2d-layers', owner: { id: 'sara', name: 'Sara', githubId: 42 }, figure: 'animal', portrays: 'fictional', name: { en: 'Test' }, summary: { en: 'A test kit' }, version: '1.0.0', updated: '2026-12-07', maker: 'Girru', license: 'own-art', madeWithAI: true, gender: 'none', framing: 'head', style: 'flat-2d', canvas: [100, 100], crops: { head: [0, 0, 100, 100] }, expressions: [{ id: 'smile', label: { en: 'Smile' }, talk: true }], ...x });
 async function kit(t, change = (m) => m, extra = async () => {}) {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'girru-avatars-'));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
@@ -57,7 +57,9 @@ test('the manifest follows Girru\'s rules', async (t) => {
 
 test('every avatar says who owns it, what it is and whether it is real', async (t) => {
   const { items: [a] } = (await kit(t))();
-  assert.deepEqual(a.owner, { id: 'sara', name: 'Sara' });
+  assert.deepEqual(a.owner, { id: 'sara', name: 'Sara', githubId: 42 });
+  assert.throws(await kit(t, (m) => ({ ...m, owner: { id: 'sara', name: 'Girru team', githubId: 42 } })), /may not use the name Girru/);
+  assert.throws(await kit(t, (m) => ({ ...m, owner: { id: 'sara', name: 'Sara' } })), /githubId/);
   assert.equal(a.path, 'avatars/sara/test-kit');
   assert.equal(a.figure, 'animal');
   assert.throws(await kit(t, (m) => ({ ...m, owner: { id: 'other', name: 'X' } })), /owner\.id must equal/);
@@ -71,9 +73,14 @@ test('every avatar says who owns it, what it is and whether it is real', async (
 });
 
 test('a pull request changes only its author\'s own avatars', () => {
-  assert.deepEqual(ownerProblems('Sara', 'CONTRIBUTOR', ['avatars/sara/cat/avatar.json', 'README.md']), []);
-  assert.deepEqual(ownerProblems('sara', 'NONE', ['avatars/girru/mohamed/avatar.json']), ['avatars/girru/mohamed/avatar.json']);
-  assert.deepEqual(ownerProblems('mo', 'MEMBER', ['avatars/girru/mohamed/avatar.json']), []);
+  const ids = { sara: [42] };
+  assert.deepEqual(ownerProblems('Sara', 'CONTRIBUTOR', ['avatars/sara/cat/avatar.json', 'avatars.json'], 42, ids), []);
+  assert.deepEqual(ownerProblems('sara', 'NONE', ['avatars/girru/mohamed/avatar.json'], 42, ids), ['avatars/girru/mohamed/avatar.json']);
+  assert.deepEqual(ownerProblems('sara', 'NONE', ['scripts/avatars.mjs', '.github/workflows/index.yml', 'README.md'], 42, ids).length, 3);
+  assert.deepEqual(ownerProblems('sara', 'NONE', ['avatars/sara/cat/avatar.json'], 7, ids), ['avatars/sara/cat/avatar.json']);
+  assert.deepEqual(ownerProblems('sara', 'NONE', ['avatars/sara/cat/avatar.json'], 42, { sara: [42, 7] }), ['avatars/sara/cat/avatar.json']);
+  assert.deepEqual(ownerProblems('girru', 'NONE', ['avatars/girru/x/avatar.json'], 1, {}), ['avatars/girru/x/avatar.json']);
+  assert.deepEqual(ownerProblems('mo', 'MEMBER', ['avatars/girru/mohamed/avatar.json', 'scripts/avatars.mjs']), []);
 });
 
 test('avatars.json is in step with the folders and index.json never lists an avatar', async () => {

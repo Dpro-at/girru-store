@@ -98,9 +98,13 @@ export function readAvatar(root, owner, id) {
   if (typeof m.updated !== 'string' || !DATE.test(m.updated)) fail(where, 'updated must be YYYY-MM-DD');
   if (!LICENSES.includes(m.license)) fail(where, `license must be ${LICENSES.join(', ')}`);
   if (typeof m.madeWithAI !== 'boolean') fail(where, 'madeWithAI must be true or false');
-  if (!m.owner || typeof m.owner !== 'object' || Array.isArray(m.owner) || Object.keys(m.owner).some((k) => k !== 'id' && k !== 'name')) fail(where, 'owner must be { "id": …, "name": … }');
+  if (!m.owner || typeof m.owner !== 'object' || Array.isArray(m.owner) || Object.keys(m.owner).some((k) => !['id', 'name', 'githubId'].includes(k))) fail(where, 'owner must be { "id": …, "name": …, "githubId": … }');
   if (m.owner.id !== owner) fail(where, `owner.id must equal the owner folder "${owner}"`);
   const ownerName = text(m.owner.name, 80, where, 'owner.name');
+  // Only the project's own folder may carry the project's name.
+  if (owner !== 'girru' && /girru/i.test(ownerName)) fail(where, 'owner.name may not use the name Girru');
+  // Logins can change hands; the numeric GitHub account id cannot. The project's folder is kept by its team.
+  if (owner !== 'girru' && !(Number.isSafeInteger(m.owner.githubId) && m.owner.githubId > 0)) fail(where, 'owner.githubId must be your numeric GitHub account id');
   if (!FIGURES.includes(m.figure)) fail(where, `figure must be ${FIGURES.join(', ')}`);
   if (!PORTRAYS.includes(m.portrays)) fail(where, `portrays must be ${PORTRAYS.join(', ')}`);
   if (m.portrays === 'real' && m.consent !== true) fail(where, 'a real person or animal needs "consent": true and the consent written in LICENSE.md');
@@ -143,7 +147,7 @@ export function readAvatar(root, owner, id) {
   }
   if (m.hidden === true) return null;
   return {
-    schema: 1, id, kind: 'avatar', type: m.type, owner: { id: owner, name: ownerName }, path: `avatars/${owner}/${id}`,
+    schema: 1, id, kind: 'avatar', type: m.type, owner: { id: owner, name: ownerName, ...(m.owner.githubId ? { githubId: m.owner.githubId } : {}) }, path: `avatars/${owner}/${id}`,
     figure: m.figure, portrays: m.portrays, ...(m.portrays === 'real' ? { consent: true } : {}),
     name: label(m.name, 80, where, 'name'), summary: label(m.summary, 200, where, 'summary'),
     version: m.version, updated: m.updated, maker: text(m.maker, 80, where, 'maker'), license: m.license, madeWithAI: m.madeWithAI,
@@ -154,13 +158,22 @@ export function readAvatar(root, owner, id) {
 
 /** avatars.json: every avatar that is not hidden, newest first. */
 /**
- * Who may change what: a pull request may touch only avatars/<its author>/…; the project's own people
- * (owner, member, collaborator) may touch any folder. Returns the paths that break this rule.
+ * Who may change what. The project's own people (owner, member, collaborator) may change anything.
+ * Anyone else may change only avatars/<their login>/… and the generated avatars.json, and only when the
+ * folder belongs to their numeric account id (ownerIds: folder → the id its manifests carry, before and
+ * after the change). Every path, old and new, of every changed file is passed in `files`.
+ * Returns the paths that break the rule.
  */
-export function ownerProblems(author, association, files) {
+export function ownerProblems(author, association, files, authorId, ownerIds = {}) {
   if (['OWNER', 'MEMBER', 'COLLABORATOR'].includes(String(association))) return [];
   const login = String(author ?? '').toLowerCase();
-  return files.filter((f) => f.startsWith('avatars/') && f.split('/')[1] !== login);
+  return files.filter((f) => {
+    if (f === 'avatars.json') return false;
+    const [top, owner] = f.split('/');
+    if (top !== 'avatars' || owner !== login || owner === 'girru') return true;
+    const ids = ownerIds[owner] ?? [];
+    return ids.length === 0 || ids.some((id) => id !== Number(authorId));
+  });
 }
 
 export function buildAvatars(root) {

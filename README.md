@@ -154,11 +154,13 @@ An avatar is a character an agent can wear in Girru: pictures and text only, no 
 Avatars are listed in `avatars.json`, not in `index.json`, for the same reason as setups.
 
 Avatars are kept by owner: `avatars/<owner>/<id>/`, where `<owner>` is your GitHub account in lower case
-(`girru` holds the project's own). A pull request may change only its author's folder; the check fails otherwise.
+(`girru` holds the project's own). Put your numeric GitHub account id in `owner.githubId` (from
+`https://api.github.com/users/<login>`). A pull request may change only its author's folder (matched by that id) and
+`avatars.json`; anything else needs the Store team.
 
 ```
 avatars/<owner>/<id>/
-  avatar.json          schema 1, kind "avatar", type "2d-layers" or "3d", owner { id: <owner>, name },
+  avatar.json          schema 1, kind "avatar", type "2d-layers" or "3d", owner { id: <owner>, name, githubId },
                        figure (person, animal, robot, creature, other), portrays (fictional or real),
                        consent (true, only and always for a real person or animal), name, summary, version, updated, maker,
                        license (own-art, CC0-1.0 or CC-BY-4.0), madeWithAI, gender (optional), framing, style,
