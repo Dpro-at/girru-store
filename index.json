@@ -19,6 +19,7 @@
       "id": "new",
       "title": "New in the store",
       "items": [
+        "aimlapi",
         "genvr",
         "seo-agent",
         "agent-connect",
@@ -29,8 +30,7 @@
         "3d-artist",
         "account-manager",
         "accountant",
-        "activity-and-habits-coach",
-        "activity-coaching"
+        "activity-and-habits-coach"
       ]
     }
   ],
@@ -803,6 +803,36 @@
           "alt": "Security interface screenshot: the original published application UI connected to a separate real Girru backend, showing Add server in an empty demo workspace. No targets were added and no scans were run."
         }
       ]
+    },
+    {
+      "id": "aimlapi",
+      "kind": "mcp",
+      "source": "girru",
+      "name": "AI/ML API",
+      "summary": "One connection to AI/ML API tools and models: web search and extraction, documents, social data, SEO and media.",
+      "description": "Gives your agents the tools of your AI/ML API account through one remote MCP server: web search, site crawling, page extraction to Markdown or JSON, sitemaps and screenshots; document parsing with OCR for scans; X, Reddit, Instagram, TikTok, YouTube, LinkedIn jobs and the Meta Ad Library; SEO data; chat and reasoning models, image, video, music and speech models, speech-to-text and embeddings. Add it in MCP connections as a remote server: address https://mcp.aimlapi.com/mcp (streamable HTTP), with the header Authorization: Bearer <your AI/ML API key> (create a key at https://aimlapi.com/app/keys). The connection starts switched off, and you choose which agents may use which tools. Listing it in the Store is free. Model lookups and account checks are free; chat, media and tool runs are billed pay-as-you-go to your own AI/ML API account and paid directly to AI/ML API. Girru takes no part in billing. Docs: https://docs.aimlapi.com/quickstart/mcp",
+      "icon": null,
+      "maker": "AI/ML API",
+      "verified": true,
+      "version": "1.0.0",
+      "updated": "2026-12-10",
+      "category": "developer",
+      "permissions": [
+        "Connects only to AI/ML API at mcp.aimlapi.com, with your own AI/ML API key",
+        "Sends the text, links, files and prompts an agent passes to a tool, so the tool can run",
+        "Tool and model runs are billed to your own AI/ML API account",
+        "Reads your AI/ML API account balance and usage",
+        "Gives no tools to an agent until you grant them in Girru"
+      ],
+      "worksWith": [
+        "AI/ML API"
+      ],
+      "languages": [
+        "English"
+      ],
+      "pricing": {
+        "model": "free"
+      }
     },
     {
       "id": "seo-agent",
