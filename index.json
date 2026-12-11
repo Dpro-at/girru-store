@@ -253,8 +253,8 @@
       "icon": "globe",
       "maker": "Girru",
       "verified": true,
-      "version": "0.3.0-preview.23",
-      "updated": "2026-12-10",
+      "version": "0.3.0-preview.24",
+      "updated": "2026-12-11",
       "category": "worlds",
       "permissions": [
         "Adds the GenVR app to this computer",
@@ -269,28 +269,28 @@
         "model": "free"
       },
       "runtime": {
-        "version": "0.3.0-preview.23",
+        "version": "0.3.0-preview.24",
         "protocolVersion": 1,
         "archives": {
           "darwin-arm64": {
-            "url": "https://github.com/Dpro-at/genvr-world-sdk/releases/download/v0.3.0-preview.23/3d-world-sdk-0.3.0-preview.23.tgz",
-            "sha256": "12ed6aae153ba5a7eede585362e9186fbe343ca7a2113f4ea92140afa411e59d",
-            "size": 181650923
+            "url": "https://github.com/Dpro-at/genvr-world-sdk/releases/download/v0.3.0-preview.24/3d-world-sdk-0.3.0-preview.24.tgz",
+            "sha256": "b7e1be42f8bbdd381a0deb71cfdc167861dbf5e592da997f30edb635e98594f1",
+            "size": 181683621
           },
           "darwin-x64": {
-            "url": "https://github.com/Dpro-at/genvr-world-sdk/releases/download/v0.3.0-preview.23/3d-world-sdk-0.3.0-preview.23.tgz",
-            "sha256": "12ed6aae153ba5a7eede585362e9186fbe343ca7a2113f4ea92140afa411e59d",
-            "size": 181650923
+            "url": "https://github.com/Dpro-at/genvr-world-sdk/releases/download/v0.3.0-preview.24/3d-world-sdk-0.3.0-preview.24.tgz",
+            "sha256": "b7e1be42f8bbdd381a0deb71cfdc167861dbf5e592da997f30edb635e98594f1",
+            "size": 181683621
           },
           "win32-x64": {
-            "url": "https://github.com/Dpro-at/genvr-world-sdk/releases/download/v0.3.0-preview.23/3d-world-sdk-0.3.0-preview.23.tgz",
-            "sha256": "12ed6aae153ba5a7eede585362e9186fbe343ca7a2113f4ea92140afa411e59d",
-            "size": 181650923
+            "url": "https://github.com/Dpro-at/genvr-world-sdk/releases/download/v0.3.0-preview.24/3d-world-sdk-0.3.0-preview.24.tgz",
+            "sha256": "b7e1be42f8bbdd381a0deb71cfdc167861dbf5e592da997f30edb635e98594f1",
+            "size": 181683621
           },
           "linux-x64": {
-            "url": "https://github.com/Dpro-at/genvr-world-sdk/releases/download/v0.3.0-preview.23/3d-world-sdk-0.3.0-preview.23.tgz",
-            "sha256": "12ed6aae153ba5a7eede585362e9186fbe343ca7a2113f4ea92140afa411e59d",
-            "size": 181650923
+            "url": "https://github.com/Dpro-at/genvr-world-sdk/releases/download/v0.3.0-preview.24/3d-world-sdk-0.3.0-preview.24.tgz",
+            "sha256": "b7e1be42f8bbdd381a0deb71cfdc167861dbf5e592da997f30edb635e98594f1",
+            "size": 181683621
           }
         }
       },
