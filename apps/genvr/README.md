@@ -4,7 +4,7 @@ Girru adds the reviewed GenVR SDK archive through the Store. The JavaScript and 
 
 Removing GenVR removes its program files. Existing worlds, account connection, voice data and project records stay in their existing locations. Adding it again makes those projects available again.
 
-The SDK is licensed under AGPL-3.0-only; its archive includes LICENSE. Corresponding source for this version is available as the [preview.23 source archive](https://github.com/Dpro-at/genvr-world-sdk/releases/download/v0.3.0-preview.23/3d-world-sdk-0.3.0-preview.23-source.tgz), SHA-256 `3bec210279f904673ce73ccd7a2007a7d31af4b0d7284c8d0e3970c66600f57e`.
+The SDK is licensed under AGPL-3.0-only; its archive includes LICENSE. Corresponding source for this version is available as the [preview.24 source archive](https://github.com/Dpro-at/genvr-world-sdk/releases/download/v0.3.0-preview.24/3d-world-sdk-0.3.0-preview.24-source.tgz), SHA-256 `9fb0252550caed508051fbfe3e98f465b1e1e086035db3d814e2df6d243a81ec`.
 
 This runtime needs a compatible Girru version with GenVR Store support. Earlier Girru versions that include GenVR continue to use their included copy.
 
