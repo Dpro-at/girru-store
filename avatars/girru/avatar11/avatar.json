@@ -1,20 +1,26 @@
 {
   "schema": 1,
-  "id": "mohamed",
+  "id": "avatar11",
   "kind": "avatar",
   "type": "2d-layers",
+  "owner": {
+    "id": "girru",
+    "name": "Girru"
+  },
+  "figure": "person",
+  "portrays": "fictional",
   "name": {
-    "en": "Mohamed"
+    "en": "Avatar 11"
   },
   "summary": {
-    "en": "Full-body painted character: talks with a mouth shape for each sound, blinks, and moves his hands (think, point, wave, explain)."
+    "en": "Avatar 11: full-body painted character. Talks with a mouth shape for each sound, blinks and shows 9 expressions."
   },
-  "version": "1.0.1",
-  "updated": "2026-12-07",
+  "version": "0.1.0",
+  "updated": "2026-12-11",
   "maker": "Girru",
   "license": "own-art",
   "madeWithAI": true,
-  "gender": "boy",
+  "gender": "girl",
   "framing": "full-body",
   "style": "painted-3d",
   "canvas": [
@@ -23,13 +29,13 @@
   ],
   "crops": {
     "head": [
-      305,
-      7,
+      306,
+      71,
       420,
-      448
+      420
     ],
     "half": [
-      130,
+      122,
       0,
       780,
       1140
@@ -102,13 +108,6 @@
       "id": "angry",
       "label": {
         "en": "Angry"
-      },
-      "talk": false
-    },
-    {
-      "id": "wink",
-      "label": {
-        "en": "Wink"
       },
       "talk": false
     }

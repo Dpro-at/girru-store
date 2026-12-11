@@ -6,8 +6,8 @@
   "description": "Build 3D spaces, walk through them with your team and publish them when you choose. It includes a local MCP server, so your agents can build worlds and act in them from chat, with the tools you grant them. GenVR is added to this computer from its reviewed app archive. Your worlds and account connection stay when the app is removed.",
   "icon": "globe",
   "maker": "Girru",
-  "version": "0.3.0-preview.22",
-  "updated": "2026-11-05",
+  "version": "0.3.0-preview.23",
+  "updated": "2026-12-10",
   "category": "worlds",
   "permissions": [
     "Adds the GenVR app to this computer",
@@ -22,28 +22,28 @@
     "model": "free"
   },
   "runtime": {
-    "version": "0.3.0-preview.22",
+    "version": "0.3.0-preview.23",
     "protocolVersion": 1,
     "archives": {
       "darwin-arm64": {
-        "url": "https://github.com/Dpro-at/genvr-world-sdk/releases/download/v0.3.0-preview.22/3d-world-sdk-0.3.0-preview.22.tgz",
-        "sha256": "c8307a9d15cb89e26ab79fc129d177825ab768a987c0db0ef9543f00d18c0324",
-        "size": 181646087
+        "url": "https://github.com/Dpro-at/genvr-world-sdk/releases/download/v0.3.0-preview.23/3d-world-sdk-0.3.0-preview.23.tgz",
+        "sha256": "12ed6aae153ba5a7eede585362e9186fbe343ca7a2113f4ea92140afa411e59d",
+        "size": 181650923
       },
       "darwin-x64": {
-        "url": "https://github.com/Dpro-at/genvr-world-sdk/releases/download/v0.3.0-preview.22/3d-world-sdk-0.3.0-preview.22.tgz",
-        "sha256": "c8307a9d15cb89e26ab79fc129d177825ab768a987c0db0ef9543f00d18c0324",
-        "size": 181646087
+        "url": "https://github.com/Dpro-at/genvr-world-sdk/releases/download/v0.3.0-preview.23/3d-world-sdk-0.3.0-preview.23.tgz",
+        "sha256": "12ed6aae153ba5a7eede585362e9186fbe343ca7a2113f4ea92140afa411e59d",
+        "size": 181650923
       },
       "win32-x64": {
-        "url": "https://github.com/Dpro-at/genvr-world-sdk/releases/download/v0.3.0-preview.22/3d-world-sdk-0.3.0-preview.22.tgz",
-        "sha256": "c8307a9d15cb89e26ab79fc129d177825ab768a987c0db0ef9543f00d18c0324",
-        "size": 181646087
+        "url": "https://github.com/Dpro-at/genvr-world-sdk/releases/download/v0.3.0-preview.23/3d-world-sdk-0.3.0-preview.23.tgz",
+        "sha256": "12ed6aae153ba5a7eede585362e9186fbe343ca7a2113f4ea92140afa411e59d",
+        "size": 181650923
       },
       "linux-x64": {
-        "url": "https://github.com/Dpro-at/genvr-world-sdk/releases/download/v0.3.0-preview.22/3d-world-sdk-0.3.0-preview.22.tgz",
-        "sha256": "c8307a9d15cb89e26ab79fc129d177825ab768a987c0db0ef9543f00d18c0324",
-        "size": 181646087
+        "url": "https://github.com/Dpro-at/genvr-world-sdk/releases/download/v0.3.0-preview.23/3d-world-sdk-0.3.0-preview.23.tgz",
+        "sha256": "12ed6aae153ba5a7eede585362e9186fbe343ca7a2113f4ea92140afa411e59d",
+        "size": 181650923
       }
     }
   },
