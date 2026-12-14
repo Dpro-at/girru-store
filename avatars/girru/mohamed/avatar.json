@@ -119,5 +119,6 @@
       },
       "talk": false
     }
-  ]
+  ],
+  "hidden": true
 }
