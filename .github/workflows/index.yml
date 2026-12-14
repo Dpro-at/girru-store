@@ -20,12 +20,12 @@ jobs:
         with:
           node-version: '24'
       - name: Check media paths, formats and limits
-        run: node --test scripts/tests/catalog-media.test.mjs scripts/tests/browser-package.test.mjs scripts/tests/avatars.test.mjs scripts/tests/signature.test.mjs
+        run: node --test scripts/tests/catalog-media.test.mjs scripts/tests/browser-package.test.mjs scripts/tests/avatars.test.mjs scripts/tests/signature.test.mjs scripts/tests/owners.test.mjs
       - name: Every manifest is valid and index.json is up to date
         run: node scripts/build-index.mjs --check
       - name: index.sig.json is valid (a warning when it must be signed again)
         run: node scripts/verify-signature.mjs
-      - name: People change only their own avatars (the check comes from the base commit)
+      - name: People add one new item or change only their own avatars; maintainers anything (the check comes from the base commit)
         if: github.event_name == 'pull_request'
         env:
           PR_AUTHOR: ${{ github.event.pull_request.user.login }}

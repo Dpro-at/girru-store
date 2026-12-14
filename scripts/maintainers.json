@@ -1,0 +1,4 @@
+{
+  "about": "Store maintainers by numeric GitHub account id. They may change anything; the check reads this file from the base commit, so a pull request cannot add itself.",
+  "githubIds": [45152485]
+}

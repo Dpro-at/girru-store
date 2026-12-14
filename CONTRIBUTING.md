@@ -5,6 +5,8 @@
 3. Do not edit `index.sig.json`: a maintainer signs the index after merging (see `signing/README.md`).
 4. Open a pull request that says what the item does and why it asks for each permission.
 
+An automatic check lets a pull request from outside the team add **one new item folder** (or change only your own avatars) and the generated `index.json`, `setups.json` and `avatars.json`. To change an item that is already in the Store, open an issue: a maintainer updates it.
+
 ## Review
 
 - Every pull request is first checked by an automated security review: what the item can reach, what it sends, and whether it asks for more than it needs.

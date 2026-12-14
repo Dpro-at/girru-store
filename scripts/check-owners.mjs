@@ -1,12 +1,15 @@
-// A pull request from outside the project may change only its author's own avatars (avatars/<login>/…,
-// owned by the author's numeric account id) and the generated avatars.json. The workflow runs this file
-// from the base commit, so a pull request cannot change the check that judges it.
+// The pull request check for who may change what (see owners.mjs). The workflow runs this file from the
+// base commit, together with maintainers.json, so a pull request cannot change the check that judges it.
 import { execFileSync } from 'node:child_process';
-import { ownerProblems } from './avatars.mjs';
+import fs from 'node:fs';
+import { ownerCheck } from './owners.mjs';
 
 const { PR_AUTHOR: author, PR_AUTHOR_ID: authorId, PR_ASSOCIATION: association, PR_BASE: base } = process.env;
 if (!author || !/^\d+$/.test(authorId ?? '') || !base || !/^[0-9a-f]{40}$/.test(base)) { console.error('PR_AUTHOR, PR_AUTHOR_ID and PR_BASE are needed'); process.exit(2); }
 const git = (...a) => execFileSync('git', a, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+const inBase = (dir) => { try { return git('ls-tree', '-r', '--name-only', base, '--', `${dir}/`).trim() !== ''; } catch { return false; } };
+let maintainers = [];
+try { maintainers = JSON.parse(fs.readFileSync(new URL('./maintainers.json', import.meta.url), 'utf8')).githubIds.filter(Number.isSafeInteger); } catch { /* none: only the rules for everyone apply */ }
 // Old and new paths of every change (no rename folding), NUL-separated so no name is quoted or hidden.
 const files = [...new Set(git('diff', '--no-renames', '--name-only', '-z', `${base}...HEAD`).split('\0').filter(Boolean))];
 const owners = [...new Set(files.filter((f) => f.startsWith('avatars/')).map((f) => f.split('/')[1]))];
@@ -22,9 +25,6 @@ for (const owner of owners) {
   }
   ownerIds[owner] = [...ids];
 }
-const bad = ownerProblems(author, association, files, Number(authorId), ownerIds);
-if (bad.length) {
-  console.error(`${author} may change only avatars/${author.toLowerCase()}/ (owned by account ${authorId}) and avatars.json. Not allowed:\n${bad.map((f) => `  ${JSON.stringify(f)}`).join('\n')}`);
-  process.exit(1);
-}
-console.log('Avatar owners: OK');
+const r = ownerCheck({ author, authorId: Number(authorId), association, files }, { maintainers, existsInBase: inBase, ownerIds });
+if (!r.ok) { console.error(`Not allowed: ${r.why}.\n${r.bad.map((f) => `  ${JSON.stringify(f)}`).join('\n')}`); process.exit(1); }
+console.log(`Owners: OK (${r.why})`);
