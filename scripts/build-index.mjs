@@ -12,7 +12,9 @@ import { buildAvatars } from './avatars.mjs';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const KINDS = { apps: 'app', mcp: 'mcp', skills: 'skill', specialties: 'specialty', setups: 'setup' };
 const CATEGORIES = ['marketing', 'sales', 'developer', 'worlds', 'trading', 'productivity', 'more'];
-const PRICING = ['free']; // later: 'one-time', 'subscription' (paid apps, not open yet)
+// What it costs and who takes the money. Billing through Girru ("billedBy": "girru") opens later.
+const PRICING = ['free', 'free_plan', 'usage', 'paid']; // free plan, pay as you go, or paid: billed by the item's maker
+const BILLED_BY = ['provider'];
 const FIELDS = ['id', 'kind', 'name', 'summary', 'description', 'icon', 'maker', 'version', 'updated', 'category', 'permissions', 'worksWith', 'languages', 'pricing', 'runtime', 'hidden', 'iconImage', 'images', 'setup'];
 const ID = /^(?=[a-z0-9-]{1,64}$)[a-z0-9]+(?:-[a-z0-9]+)*$/; // no "--": app table prefixes never overlap
 const ICON = /^[a-z][a-z-]{0,39}$/;
@@ -166,7 +168,9 @@ function readItem(folder, dir) {
   if (m.icon !== null && (typeof m.icon !== 'string' || !ICON.test(m.icon))) fail(where, 'icon must be a Girru icon name or null');
   if (m.version !== null && (typeof m.version !== 'string' || m.version.length > 80)) fail(where, 'version must be text or null');
   if (m.updated !== null && (typeof m.updated !== 'string' || !DATE.test(m.updated))) fail(where, 'updated must be YYYY-MM-DD or null');
-  if (!m.pricing || typeof m.pricing !== 'object' || !PRICING.includes(m.pricing.model) || Object.keys(m.pricing).length !== 1) fail(where, 'pricing must be { "model": "free" } (paid apps are not open yet)');
+  const pr = m.pricing;
+  if (!pr || typeof pr !== 'object' || Array.isArray(pr) || !PRICING.includes(pr.model) || Object.keys(pr).some((k) => k !== 'model' && k !== 'billedBy')) fail(where, `pricing must be { "model": ${PRICING.map((x) => `"${x}"`).join(' | ')} } with "billedBy" when it costs money`);
+  if (pr.model === 'free' ? pr.billedBy !== undefined : !BILLED_BY.includes(pr.billedBy)) fail(where, pr.billedBy === 'girru' ? 'billing through Girru is not open yet' : pr.model === 'free' ? 'a free item has no billedBy' : 'an item that costs money needs "billedBy": "provider" (its maker bills the owner\'s own account)');
   const pkg = folder === 'apps' ? readPackage(where, path.join(ROOT, folder, dir, 'package')) : null;
   if (pkg && (typeof m.version !== 'string' || !/^\d+\.\d+\.\d+$/.test(m.version))) fail(where, 'an app with a package needs a version like 1.0.0');
   if (pkg) {
@@ -185,7 +189,7 @@ function readItem(folder, dir) {
     name: str(m.name, 150, where, 'name'), summary: str(m.summary, 200, where, 'summary'), description: str(m.description, 3000, where, 'description'),
     icon: m.icon, maker: str(m.maker, 150, where, 'maker'), verified: true, version: m.version, updated: m.updated, category: m.category,
     permissions: strs(m.permissions, 60, 200, where, 'permissions'), worksWith: strs(m.worksWith, 20, 120, where, 'worksWith'), languages: strs(m.languages, 20, 60, where, 'languages'),
-    pricing: { model: m.pricing.model },
+    pricing: { model: m.pricing.model, ...(m.pricing.billedBy ? { billedBy: m.pricing.billedBy } : {}) },
     ...(pkg ? { package: pkg } : {}),
     ...(runtime ? { runtime } : {}),
     ...readCatalogMedia(ROOT,folder,dir,m),

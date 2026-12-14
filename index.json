@@ -831,7 +831,8 @@
         "English"
       ],
       "pricing": {
-        "model": "free"
+        "model": "usage",
+        "billedBy": "provider"
       }
     },
     {

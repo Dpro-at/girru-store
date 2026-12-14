@@ -18,7 +18,7 @@ An automatic check lets a pull request from outside the team add **one new item 
 - English only, in the manifest and in the item's files.
 - One item per pull request.
 - No secrets, keys or personal data in any file.
-- `pricing` stays `{ "model": "free" }`; paid items are not open yet.
+- `pricing` says what it costs and who takes the money (see the README): `{ "model": "free" }`, or `free_plan`, `usage` (pay as you go) or `paid` with `"billedBy": "provider"` when the item's maker bills the owner's own account. Billing through Girru is not open yet.
 
 ## Icons and gallery images
 
