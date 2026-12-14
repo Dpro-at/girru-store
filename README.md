@@ -44,7 +44,16 @@ One folder per item; the folder name is the item's id.
 - `category`: `marketing`, `sales`, `developer`, `worlds`, `trading`, `productivity` or `more`.
 - `icon`: a Girru icon name, or `null` for the item's first letter.
 - `permissions`: every thing the item can do, said plainly. Adding an item never gives its tools to an agent by itself.
-- `pricing`: only `{ "model": "free" }` today. Paid items come later; the field is there so they fit without changing the format.
+- `pricing`: what it costs and who takes the money. Girru shows the word on the item's card.
+
+  | `pricing` | Girru shows | For |
+  |---|---|---|
+  | `{ "model": "free" }` | Free | Nothing to pay anywhere. |
+  | `{ "model": "free_plan", "billedBy": "provider" }` | Free plan | Free to use, with a paid plan from the maker. |
+  | `{ "model": "usage", "billedBy": "provider" }` | Pay as you go, "Billed by <maker> to your own account" | A service paid per use with your own account and key, for example a bring-your-own-key MCP server. |
+  | `{ "model": "paid", "billedBy": "provider" }` | Paid, "Billed by <maker> to your own account" | A subscription or licence bought from the maker. |
+
+  `billedBy` is required for everything except `free`. Billing through Girru (`"billedBy": "girru"`, with an amount) comes later; until then the index refuses it. Older Girru versions show every item as Free.
 
 ## An app's package
 
