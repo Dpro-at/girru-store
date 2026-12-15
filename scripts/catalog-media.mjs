@@ -9,9 +9,16 @@ export function readCatalogMedia(root,folder,id,manifest){
   const file=(source,max)=>{
     if(typeof source!=='string'||!FILE.test(source))throw Error('Media must be a PNG, JPEG, WebP or GIF under the item media/ folder');
     for(const part of [folder,`${folder}/${id}`,`${folder}/${id}/media`,`${folder}/${id}/${source}`])if(fs.lstatSync(path.join(root,part)).isSymbolicLink())throw Error('Media links are not allowed');
-    const absolute=path.join(root,folder,id,source),stat=fs.statSync(absolute);
-    if(!stat.isFile()||stat.size<1||stat.size>max||(total+=stat.size)>20*1024*1024)throw Error('Media exceeds the file or 20 MB item limit');
-    const bytes=fs.readFileSync(absolute),ext=source.split('.').pop(),type=TYPES[ext];
+    // Open once without following a link, then check and read that same open file, so the file cannot change between the check and the read.
+    const fd=fs.openSync(path.join(root,folder,id,source),fs.constants.O_RDONLY|(fs.constants.O_NOFOLLOW??0));
+    let bytes;
+    try{
+      const stat=fs.fstatSync(fd);
+      if(!stat.isFile()||stat.size<1||stat.size>max||(total+=stat.size)>20*1024*1024)throw Error('Media exceeds the file or 20 MB item limit');
+      bytes=fs.readFileSync(fd);
+    }finally{fs.closeSync(fd);}
+    if(bytes.length>max)throw Error('Media exceeds the file or 20 MB item limit');
+    const ext=source.split('.').pop(),type=TYPES[ext];
     const valid=type==='image/png'?bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])):type==='image/jpeg'?bytes[0]===255&&bytes[1]===216&&bytes[2]===255:type==='image/gif'?/^GIF8[79]a$/.test(bytes.subarray(0,6).toString()):bytes.subarray(0,4).toString()==='RIFF'&&bytes.subarray(8,12).toString()==='WEBP';
     if(!valid)throw Error('Media contents do not match their extension');
     return {path:`${folder}/${id}/${source}`,sha256:createHash('sha256').update(bytes).digest('hex'),size:bytes.length,type};
