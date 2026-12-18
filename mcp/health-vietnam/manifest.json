@@ -1,0 +1,28 @@
+{
+  "id": "health-vietnam",
+  "kind": "mcp",
+  "name": "Health Vietnam",
+  "summary": "Read-only WHO Asia-Pacific clinical calculators, medical guides, and healthcare directory via remote MCP.",
+  "description": "Connects your agents to the public read-only Health Vietnam Remote MCP endpoint at https://healthvietnam.com/mcp (streamable HTTP, no account or API key required). Agents can search evidence-based medical guides, inspect clinical and quiz methodologies, list topics, recommend clinical tools, run deterministic health metric calculations (such as BMI, BMR, and cardiometabolic formulas tailored for Asia-Pacific references), and search healthcare career listings. All endpoints are educational and non-diagnostic; do not send identifiable personal health information in tool queries.",
+  "icon": null,
+  "maker": "Health Vietnam",
+  "version": "1.0.0",
+  "updated": "2026-12-18",
+  "category": "more",
+  "permissions": [
+    "Connects only to Health Vietnam's public read-only MCP endpoint at https://healthvietnam.com/mcp",
+    "Requires no API key or user credentials; all tools are read-only reference lookups and deterministic calculations",
+    "Sends only the user's or agent's explicit search query or numeric calculator parameters (do not send identifiable personal health data)",
+    "Gives no tools to an agent until you enable and allow them in Girru"
+  ],
+  "worksWith": [
+    "Health Vietnam"
+  ],
+  "languages": [
+    "English",
+    "Vietnamese"
+  ],
+  "pricing": {
+    "model": "free"
+  }
+}
