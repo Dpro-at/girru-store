@@ -196,7 +196,7 @@ and `README.md`; no canvas or crops.
 
 ```
 "type": "3d",
-"body": { "engine": "genvr", "id": "robot" }   // robot, classic, simple, starter, human, anime-boy or warrior
+"body": { "engine": "genvr", "id": "robot" }   // robot, classic, simple, starter or warrior
 ```
 
 The 3D avatars are `"hidden": true` until a Girru release can show them; they are not listed in `avatars.json` yet.

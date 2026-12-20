@@ -110,7 +110,9 @@ test('a 3D avatar names one of our GenVR bodies and holds no layers', async (t) 
   assert.equal(items.length, 1);
   assert.deepEqual(items[0].body, { engine: 'genvr', id: 'robot' });
   assert.deepEqual(items[0].package.files.map((f) => f.path), ['LICENSE.md', 'README.md', 'avatar.json', 'cover.png']);
-  assert.throws(await body3d(t, (m) => ({ ...m, body: { engine: 'genvr', id: 'rpm-male' } })), /body\.id must be/);
+  for (const id of ['rpm-male', 'human', 'anime-boy']) {
+    assert.throws(await body3d(t, (m) => ({ ...m, body: { engine: 'genvr', id } })), /body\.id must be/);
+  }
   assert.throws(await body3d(t, (m) => ({ ...m, body: { engine: 'other', id: 'robot' } })), /body\.engine/);
   assert.throws(await body3d(t, (m) => ({ ...m, body: { engine: 'genvr', id: 'robot', url: 'x' } })), /body must be/);
   assert.throws(await body3d(t, (m) => ({ ...m, canvas: [10, 10], crops: { head: [0, 0, 5, 5] } })), /no canvas or crops/);
