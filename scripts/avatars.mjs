@@ -20,7 +20,7 @@ const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const CONTROL = /[\u0000-\u001f\u007f‪-‮⁦-⁩]/;
 export const AVATAR_TYPES = ['2d-layers', '3d'];
 /** GenVR bodies a 3D avatar may name: our own bodies only (no third-party characters). */
-export const GENVR_BODIES = ['robot', 'classic', 'simple', 'starter', 'human', 'anime-boy', 'warrior'];
+export const GENVR_BODIES = ['robot', 'classic', 'simple', 'starter', 'warrior'];
 const GENDERS = ['girl', 'boy', 'none'];
 export const FIGURES = ['person', 'animal', 'robot', 'creature', 'other'];
 export const PORTRAYS = ['fictional', 'real'];
