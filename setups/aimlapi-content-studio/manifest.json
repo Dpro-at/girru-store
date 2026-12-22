@@ -1,0 +1,108 @@
+{
+  "id": "aimlapi-content-studio",
+  "kind": "setup",
+  "name": "AI/ML API Content Studio",
+  "summary": "Turn one campaign brief into sourced copy, artwork, a short video and a voiceover with five specialists.",
+  "description": "Start a chat with Iris about a launch. Try “Help me launch our new coffee blend on Instagram with two posts and a 15-second reel.” Iris checks the audience and evidence. Theo writes the posts, shot list and narration. Once you approve the script, Pia makes the artwork, Vic generates a clip and Ava records the voiceover. Ask Iris to collect the drafts, asset links and any unfinished jobs for review. Video and narration are separate files. For guided handoffs, make Iris the manager of the other four agents and enable team delegation. Otherwise pass the approved brief and drafts between chats yourself. Three optional weekly tasks prepare drafts only. Connect AI/ML API separately for web research and media generation. The provider bills your own account for paid calls.",
+  "icon": "clapperboard",
+  "maker": "AI/ML API",
+  "version": "1.0.0",
+  "updated": "2026-12-22",
+  "category": "marketing",
+  "permissions": [
+    "Adds five agents with their specialties and skills",
+    "Adds a shared note with your company, offer and campaign workflow",
+    "Adds three weekly tasks for a research brief, copy and a production plan",
+    "Requires separate approval to connect AI/ML API and grant tools. Selected prompts, files and links go to the provider when you run a tool.",
+    "Paid searches and media generation use your AI/ML API balance. Enable approval for each paid call."
+  ],
+  "worksWith": ["AI/ML API"],
+  "languages": ["English"],
+  "pricing": { "model": "usage", "billedBy": "provider" },
+  "images": [
+    { "src": "media/cover-v1.jpg", "alt": "A blue movie camera between a landscape print and an orange studio microphone." },
+    { "src": "media/banner-v1.jpg", "alt": "An orange cable connects a magnifier, pencil, picture, camera and microphone." }
+  ],
+  "setup": {
+    "team": [
+      {
+        "id": "iris",
+        "name": "Iris",
+        "role": "Campaign lead",
+        "specialty": "research-analyst",
+        "skills": ["evidence-research", "web-search", "social-planning"],
+        "job": "Check claims against sources, write the brief and coordinate approved work. Collect copy, asset links and pending job IDs in one campaign pack.",
+        "portrait": "media/agent-iris-v1.png"
+      },
+      {
+        "id": "theo",
+        "name": "Theo",
+        "role": "Copywriter",
+        "specialty": "copywriter",
+        "skills": ["content-studio", "social-planning"],
+        "job": "Turn the approved brief into channel-specific posts, a timed shot list, visual prompts and an exact voiceover script. Flag unsupported claims.",
+        "portrait": "media/agent-theo-v1.png"
+      },
+      {
+        "id": "pia",
+        "name": "Pia",
+        "role": "Art director",
+        "specialty": "graphic-designer",
+        "skills": ["visual-communication", "brand-identity"],
+        "job": "Match the brand palette and channel dimensions. Use AI/ML API image_generate for approved artwork. Return the asset link, prompt and alt text.",
+        "portrait": "media/agent-pia-v1.png"
+      },
+      {
+        "id": "vic",
+        "name": "Vic",
+        "role": "Video producer",
+        "specialty": "video-editor",
+        "skills": ["visual-communication", "content-studio"],
+        "job": "Use video_generate for the approved shot list. Save the job ID, check job_status and fetch job_result. Return the clip or pending ID without resubmitting.",
+        "portrait": "media/agent-vic-v1.png"
+      },
+      {
+        "id": "ava",
+        "name": "Ava",
+        "role": "Voice artist",
+        "specialty": "voice-performer",
+        "skills": ["audio-production"],
+        "job": "Confirm the language, voice and timing. Use speech_generate for the approved narration and return the audio link, transcript and any timing issues.",
+        "portrait": "media/agent-ava-v1.png"
+      }
+    ],
+    "apps": [],
+    "work": [
+      {
+        "id": "weekly-brief",
+        "title": "Choose a campaign angle",
+        "by": "iris",
+        "when": { "repeat": "weekly", "day": "mon", "time": "09:00" },
+        "ask": "Prepare a draft brief for {company} using the offer below and sources the owner has shared. Identify one audience, one measurable goal, a channel and a call to action. Compare two angles and recommend one. Cite the source for each factual claim or mark it unverified. If research is missing, propose search queries for owner approval in chat. End with a short brief to pass to Theo after approval. Do not run paid tools, delegate or publish. Offer from the owner — {offer}"
+      },
+      {
+        "id": "weekly-copy",
+        "title": "Write posts and a short script",
+        "by": "theo",
+        "when": { "repeat": "weekly", "day": "tue", "time": "10:00" },
+        "ask": "Use only an owner-approved brief for this week's {company} campaign. If it is missing or unclear, ask the owner to share it and stop. Draft two posts with distinct hooks and one call to action. Write a 15-second script split into timed shots with exact narration. Prepare a still prompt for Pia, motion directions for Vic and pronunciation notes for Ava. Ask the owner to approve the copy and script before production. Do not run paid tools, delegate or publish."
+      },
+      {
+        "id": "weekly-production",
+        "title": "Prepare the media approval list",
+        "by": "pia",
+        "when": { "repeat": "weekly", "day": "wed", "time": "10:00" },
+        "ask": "Find the approved copy and script for this week's {company} campaign. If unavailable, request them from the owner and stop. Prepare three production requests for the owner to take to Iris in chat. Include artwork dimensions and palette for Pia, duration and framing for Vic, and the final words and voice direction for Ava. For each, list the AI/ML API tool, proposed model, inputs and number of runs. Mark prices unknown unless verified. Do not generate media, delegate, run paid tools or publish."
+      }
+    ],
+    "needs": [
+      "Get a key at https://aimlapi.com/app/keys. Add AI/ML API in MCP connections. Use Streamable HTTP at https://mcp.aimlapi.com/mcp with Authorization: Bearer <your key>. Never paste it in chat.",
+      "Enable the MCP host and connection. Refresh tools. AI/ML API bills your account per paid call. Require approval on every paid tool. Review the inputs, model, price and run count first.",
+      "Grant Iris tools_search, tools_inspect, tools_run and tools_run_status for research. Theo uses his Girru model. Grant Pia image_generate, Vic video_generate and Ava speech_generate.",
+      "Give media agents model_get, job_status and job_result. For delegation, Iris also needs the tools used by each delegate. Limit grants to approved work or pass drafts manually.",
+      "For handoffs, put Theo, Pia, Vic and Ava under Iris. Enable AGENT_EXEC_TOOLS and grant Iris team_list, team_delegate and team_results. Approve each handoff in her chat.",
+      "Tell Iris your goal, audience and channel. Approve the brief and script. After each approval ask Iris to collect results and continue. If a job is pending, check its ID before retrying."
+    ],
+    "about": "Iris leads campaigns. No publishing. Ask before every paid call. In chat, pass the approved brief to Theo for copy and a timed script. After script approval, send self-contained tasks one at a time to Pia for art, Vic for video and Ava for speech. Iris checks results and returns links and pending IDs. If blocked, ask the owner to relay drafts. Company: {company}. Offer: {offer}."
+  }
+}
