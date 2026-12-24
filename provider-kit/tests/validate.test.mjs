@@ -76,6 +76,8 @@ test('a sign-in: public, complete, and only the company’s own', () => {
   for (const u of ['https://elsewhere.com/t', 'https://notacme-router.com/t']) fails(s({ tokenUrl: u }), /not on your own domain/);
   fails((m) => { m.api.baseUrl = 'https://api.elsewhere.com/v1'; }, /same domain as the sign-in/);
   fails((m) => { m.website = 'https://mistral.ai'; s({ tokenUrl: 'https://auth.mistral.ai/token' })(m); }, /not your own sign-in/);
+  for (const w of ['https://www.co.uk', 'https://co.uk', 'https://www.com.au', 'https://github.io', 'https://acme.github.io', 'https://acme.vercel.app']) fails((m) => { m.website = w; }, /domain of your own/);
+  fails((m) => { m.website = 'https://www.com'; }, /not on your own domain www\.com/);
   const known = (tokenUrl) => checkManifest(real((m) => { m.id = 'openrouter'; m.api.baseUrl = 'https://openrouter.ai/api/v1'; Object.assign(m.api.auth.signIn, { authorizeUrl: 'https://openrouter.ai/auth', tokenUrl }); delete m.api.auth.signIn.revokeUrl; })).join();
   assert.match(known(`${at}token`), /not on your own domain openrouter\.ai/); assert.equal(known('https://openrouter.ai/token'), '');
   for (const u of [`${at}x&y`, `${at}x?y=1`, 'http://login.acme-router.com/x', at]) fails(s({ authorizeUrl: u }), /wrong format/);

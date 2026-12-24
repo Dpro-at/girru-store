@@ -114,7 +114,7 @@ What to set up on your side:
 4. Send a `refresh_token` and `expires_in`, so users stay signed in. You may give a new `refresh_token` each time; Girru saves it at once. Without one, users sign in again when the access ends.
 5. Add `revokeUrl` (RFC 7009) if you have it. When a user removes you, Girru ends the sign-in there after a short time for Undo.
 
-Girru sends the access as `Authorization: Bearer`, whatever `api.auth.type` says for keys. Answer 401 when it is no longer valid: Girru renews it once and then asks the user to sign in again. All sign-in addresses must be `https`, on the domain of your `website` (such as `login.acme-router.com` for `acme-router.com`), written without `?` or `#`. `baseUrl` must be on that domain too, so the access only goes to the company that gave it. If a sign-in service hosts your page, use its custom domain feature. A page of another company, such as a Google or GitHub account page, is refused as an address; your own page may of course offer those buttons.
+Girru sends the access as `Authorization: Bearer`, whatever `api.auth.type` says for keys. Answer 401 when it is no longer valid: Girru renews it once and then asks the user to sign in again. All sign-in addresses must be `https`, on the domain of your `website` (such as `login.acme-router.com` for `acme-router.com`), written without `?` or `#`. It must be a domain of your own, not a page on shared hosting such as `github.io`. `baseUrl` must be on that domain too, so the access only goes to the company that gave it. If a sign-in service hosts your page, use its custom domain feature. A page of another company, such as a Google or GitHub account page, is refused as an address; your own page may of course offer those buttons.
 
 ## What Girru does with it
 
