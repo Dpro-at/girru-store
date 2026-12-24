@@ -13,6 +13,8 @@ async function build(t, pricing) {
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   await fs.mkdir(path.join(root, 'scripts'));
   for (const f of await fs.readdir(path.join(source, 'scripts'))) if (f.endsWith('.mjs')) await fs.copyFile(path.join(source, 'scripts', f), path.join(root, 'scripts', f));
+  await fs.mkdir(path.join(root, 'provider-kit'));
+  for (const f of ['validate.mjs', 'provider-1.schema.json']) await fs.copyFile(path.join(source, 'provider-kit', f), path.join(root, 'provider-kit', f));
   const m = JSON.parse(await fs.readFile(path.join(source, 'mcp/aimlapi/manifest.json'), 'utf8'));
   if (pricing === undefined) delete m.pricing; else m.pricing = pricing;
   await fs.mkdir(path.join(root, 'mcp/aimlapi'), { recursive: true });

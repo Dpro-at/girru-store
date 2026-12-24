@@ -1,11 +1,11 @@
 // Who may change what in a pull request. A maintainer (scripts/maintainers.json, by numeric account id)
-// may change anything. Anyone else may add one new item folder (apps/, mcp/, skills/, specialties/ or
-// setups/<id>/ that is not in the base yet), change only their own avatars (see avatars.mjs), and the
+// may change anything. Anyone else may add one new item folder (apps/, mcp/, skills/, specialties/,
+// setups/ or providers/<id>/ that is not in the base yet), change only their own avatars (see avatars.mjs), and the
 // generated index files. Everything else (scripts, workflows, signing, other people's items) is refused.
 import { ownerProblems } from './avatars.mjs';
 
-export const ITEM_KINDS = ['apps', 'mcp', 'skills', 'specialties', 'setups'];
-export const GENERATED = ['index.json', 'setups.json', 'avatars.json'];
+export const ITEM_KINDS = ['apps', 'mcp', 'skills', 'specialties', 'setups', 'providers'];
+export const GENERATED = ['index.json', 'setups.json', 'avatars.json', 'providers.json'];
 
 /**
  * @param {object} pr author, authorId (number), association, files (changed paths)

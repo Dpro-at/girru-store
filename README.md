@@ -15,6 +15,10 @@ index.sig.json                  the maintainer's signature over index.json and s
 setups.json                     built from setups/: never edit it by hand
 avatars/<owner>/<id>/avatar.json  an avatar (a 2D layer character, or a 3D GenVR body), with cover, LICENSE.md, README.md
 avatars.json                    built from avatars/: never edit it by hand
+providers/<id>/manifest.json    a model provider (a hosted model API or router), with its logo files
+providers.json                  built from providers/: never edit it by hand
+providers.sig.json              the maintainer's signature over providers.json
+provider-kit/                   the checks, sample and test tools for model providers
 ```
 
 One folder per item; the folder name is the item's id.
@@ -81,6 +85,10 @@ node scripts/build-index.mjs
 ## Adding an item
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Every addition is checked for security and reviewed before it is merged.
+
+## A model provider
+
+A company that runs a hosted model API or a model router can add it with one manifest and no code. Users turn it on with their own key, which stays in the Vault on their computer. Follow [docs/model-providers.md](docs/model-providers.md).
 
 ## Licence
 

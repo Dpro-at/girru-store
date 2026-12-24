@@ -1,0 +1,42 @@
+name: Model provider or router
+description: Ask before adding a model API that needs more than a manifest, or report a problem with a listed one
+title: "Provider: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Does your API use the OpenAI chat completions format and an API key? Then you need no issue: follow the [provider guide](https://github.com/Dpro-at/girru-store/blob/main/docs/model-providers.md) and open a pull request.
+        **Never post a key, a token or customer data here.**
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is this about?
+      options: [My API needs something the manifest does not cover, Change my listed provider, A listed provider has a problem, Remove or hand over a listed provider]
+    validations: { required: true }
+  - type: input
+    id: provider
+    attributes: { label: Provider and website, placeholder: "Acme Router, https://acme-router.com" }
+    validations: { required: true }
+  - type: dropdown
+    id: role
+    attributes:
+      label: Your role
+      options: [I work for this company, I use this provider, Other]
+    validations: { required: true }
+  - type: input
+    id: docs
+    attributes: { label: Public API documentation, placeholder: "https://…" }
+    validations: { required: true }
+  - type: textarea
+    id: need
+    attributes:
+      label: What is missing or wrong?
+      description: Name the endpoint, sign-in or behaviour, and why the manifest is not enough. For a problem, give the error code Girru shows and the time.
+    validations: { required: true }
+  - type: checkboxes
+    id: safe
+    attributes:
+      label: Check
+      options:
+        - label: This issue holds no key, token or personal data.
+          required: true
