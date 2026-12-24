@@ -43,6 +43,16 @@ test('ids and hosts of others cannot be taken', () => {
   fails((m) => { m.id = 'claude-code'; }, /already used by Girru/);
   assert.match(checkManifest(real(), { folder: 'other' }).join(), /folder name/);
 });
+test('a dotted host cannot slip past the host rules', () => {
+  for (const h of ['api.openai.com.', 'openrouter.ai.', 'api.acme-router.com.']) fails((m) => { m.api.baseUrl = `https://${h}/v1`; }, /end the host name with a dot/);
+});
+test('invisible and direction characters are refused in every text', () => {
+  for (const c of ['\u0007', '\u001b[2J', '\n', '\u0085', '\u200b', '\u200f', '\u202e', '\u2066', '\ufeff', '\u2028']) {
+    fails((m) => { m.name = `Acme${c}Router`; }, /name: has invisible characters/);
+    fails((m) => { m.models = { source: 'manifest', list: [{ id: m.test.model, name: `Small${c}` }] }; }, /models\.list\.0\.name: has invisible/);
+  }
+  assert.deepEqual(checkManifest(real((m) => { m.name = 'Café 模型'; })), []);
+});
 test('fields that belong together are checked together', () => {
   fails((m) => { m.api.auth.type = 'header'; }, /auth\.header/);
   fails((m) => { m.api.auth.header = 'x-api-key'; }, /auth\.header/);

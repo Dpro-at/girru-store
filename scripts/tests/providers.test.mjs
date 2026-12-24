@@ -36,6 +36,9 @@ test('a bad manifest, the sample, a loose file and a second entry for one host a
   assert.throws(() => buildProviders(root), /only provider folders/);
   assert.throws(() => buildProviders(store(['acme-router', 'beta-router'], (m) => { m.api.baseUrl = 'https://api.acme-router.com/v1'; })), /already used by providers\/acme-router/);
 });
+test('a dotted host is not a second entry for the same host', () => {
+  assert.throws(() => buildProviders(store(['acme-router', 'beta-router'], (m, id) => { m.api.baseUrl = `https://api.acme-router.com${id === 'beta-router' ? '.' : ''}/v1`; })), /end the host name with a dot/);
+});
 
 const ALG = 'ED25519+MLDSA65', b64 = (b) => Buffer.from(b).toString('base64url');
 const key = { c: generateKeyPairSync('ed25519'), q: generateKeyPairSync('ml-dsa-65') };

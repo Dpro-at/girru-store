@@ -17,6 +17,8 @@ const KNOWN_HOSTS = { openrouter: 'openrouter.ai', groq: 'api.groq.com', mistral
 // Hosts of services Girru talks to itself: no entry may use them.
 const TAKEN_HOSTS = new Set(['api.anthropic.com', 'api.openai.com', 'generativelanguage.googleapis.com']);
 const SAMPLE_ID = 'example-router';
+// Control, direction and other invisible characters: they can make a name or an address read as something else.
+const HIDDEN = /[\p{Cc}\p{Cf}\p{Co}\p{Cs}\u2028\u2029]/u;
 const NOT_PUBLIC = /(^|\.)(localhost|local|internal|intranet|lan|home|corp|test|invalid|example|onion|home\.arpa)$/;
 const SECRET = [
   /-----BEGIN [A-Z ]*PRIVATE KEY-----/,
@@ -86,13 +88,15 @@ export function checkManifest(m, { folder } = {}) {
 
   const urls = [];
   (function walk(v, at) {
-    if (typeof v === 'string' && /^https:/.test(v)) urls.push([at, v]);
+    if (typeof v === 'string' && HIDDEN.test(v)) out.push(`${at}: has invisible characters`);
+    else if (typeof v === 'string' && /^https:/.test(v)) urls.push([at, v]);
     else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) walk(x, at ? `${at}.${k}` : k);
   })(m, '');
   for (const [at, text] of urls) {
     let u;
     try { u = new URL(text); } catch { out.push(`${at}: is not a valid address`); continue; }
     const host = u.hostname.toLowerCase().replace(/\.$/, '');
+    if (u.hostname.endsWith('.')) out.push(`${at}: must not end the host name with a dot`);
     if (u.port || u.username || u.password) out.push(`${at}: must have no port, user or password`);
     if (isIP(host.replace(/^\[|\]$/g, '')) || !host.includes('.')) out.push(`${at}: must be a public host name, not an IP address or a local name`);
     else if (NOT_PUBLIC.test(host) && !(sample && /(^|\.)router\.example$/.test(host))) out.push(`${at}: ${host} is not a public host`);
