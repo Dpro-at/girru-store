@@ -62,6 +62,25 @@ test('fields that belong together are checked together', () => {
   fails((m) => { delete m.pricing.billedBy; }, /billedBy/);
   fails((m) => { m.updated = '2026-02-31'; }, /real date/);
 });
+test('a sign-in: public, complete, and only the company’s own', () => {
+  const s = (o) => (m) => { Object.assign(m.api.auth.signIn, o); for (const k of Object.keys(o)) if (o[k] === undefined) delete m.api.auth.signIn[k]; };
+  const at = 'https://login.acme-router.com/';
+  assert.deepEqual(checkManifest(real((m) => { delete m.api.auth.signIn; })), [], 'only a key');
+  assert.deepEqual(checkManifest(real((m) => { delete m.api.auth.keyPageUrl; })), [], 'only signing in');
+  assert.deepEqual(checkManifest(real(s({ flow: 'code', authorizeUrl: undefined, deviceUrl: `${at}device`, pageUrl: `${at}activate` }))), []);
+  fails((m) => { delete m.api.auth.keyPageUrl; delete m.api.auth.signIn; }, /needs keyPageUrl, signIn or both/);
+  fails((m) => { delete m.api.auth.keyPageUrl; Object.assign(m.api.auth, { type: 'header', header: 'x-api-key' }); }, /needs keyPageUrl/);
+  fails(s({ clientSecret: 'x' }), /clientSecret is not a known field/);
+  fails(s({ authorizeUrl: undefined }), /authorizeUrl: is needed/); fails(s({ flow: 'code' }), /pageUrl: is needed/); fails(s({ pageUrl: `${at}x` }), /pageUrl: is needed with flow "code" and only there/);
+  for (const u of ['https://accounts.google.com/token', 'https://api.openai.com/token', 'https://www.microsoft.com/devicelogin', 'https://openrouter.ai/token', 'https://auth.mistral.ai/token']) fails(s({ tokenUrl: u }), /not your own sign-in/);
+  for (const u of ['https://elsewhere.com/t', 'https://notacme-router.com/t']) fails(s({ tokenUrl: u }), /not on your own domain/);
+  fails((m) => { m.api.baseUrl = 'https://api.elsewhere.com/v1'; }, /same domain as the sign-in/);
+  fails((m) => { m.website = 'https://mistral.ai'; s({ tokenUrl: 'https://auth.mistral.ai/token' })(m); }, /not your own sign-in/);
+  const known = (tokenUrl) => checkManifest(real((m) => { m.id = 'openrouter'; m.api.baseUrl = 'https://openrouter.ai/api/v1'; Object.assign(m.api.auth.signIn, { authorizeUrl: 'https://openrouter.ai/auth', tokenUrl }); delete m.api.auth.signIn.revokeUrl; })).join();
+  assert.match(known(`${at}token`), /not on your own domain openrouter\.ai/); assert.equal(known('https://openrouter.ai/token'), '');
+  for (const u of [`${at}x&y`, `${at}x?y=1`, 'http://login.acme-router.com/x', at]) fails(s({ authorizeUrl: u }), /wrong format/);
+  fails(s({ tokenUrl: `${at}a/../b` }), /plain form/); fails(s({ tokenUrl: 'https://127.0.0.1/t' }), /public host/);
+});
 test('things a user must know become notes for the reviewer', () => {
   assert.equal(warnings(real()).length, 0);
   assert.equal(warnings(real((m) => { m.privacy.trainsOnUserData = 'yes'; m.privacy.retentionDays = null; m.api.auth.keyPageUrl = 'https://elsewhere.com/keys'; })).length, 3);

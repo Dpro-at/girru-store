@@ -17,6 +17,12 @@ Output of `node provider-kit/live-check.mjs providers/<id>`, run with my own key
 
 ```
 
+Only with `api.auth.signIn`: output of `node provider-kit/live-check.mjs providers/<id> --sign-in`:
+
+```text
+
+```
+
 ## I confirm
 
 - [ ] I may add this provider and its logo on behalf of the company.

@@ -5,8 +5,8 @@
   "name": "Example Router",
   "summary": "Sample entry for the provider kit: one key, many chat models, OpenAI format.",
   "maker": "Example Company",
-  "version": "1.0.0",
-  "updated": "2026-12-23",
+  "version": "1.1.0",
+  "updated": "2026-12-24",
   "website": "https://router.example",
   "docsUrl": "https://router.example/docs",
   "supportUrl": "https://router.example/support",
@@ -14,7 +14,18 @@
   "api": {
     "protocol": "openai-chat-completions",
     "baseUrl": "https://api.router.example/v1",
-    "auth": { "type": "bearer", "keyPageUrl": "https://router.example/keys" }
+    "auth": {
+      "type": "bearer",
+      "keyPageUrl": "https://router.example/keys",
+      "signIn": {
+        "flow": "browser",
+        "clientId": "girru",
+        "authorizeUrl": "https://login.router.example/oauth/authorize",
+        "tokenUrl": "https://login.router.example/oauth/token",
+        "revokeUrl": "https://login.router.example/oauth/revoke",
+        "scopes": ["chat", "models:read"]
+      }
+    }
   },
   "models": { "source": "api" },
   "capabilities": { "streaming": true, "tools": true, "imageInput": false, "reasoning": true },

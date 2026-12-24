@@ -16,6 +16,14 @@ const RESERVED_IDS = new Set(['auto', 'local', 'ollama', 'lmstudio', 'openai-loc
 const KNOWN_HOSTS = { openrouter: 'openrouter.ai', groq: 'api.groq.com', mistral: 'api.mistral.ai', deepseek: 'api.deepseek.com', xai: 'api.x.ai' };
 // Hosts of services Girru talks to itself: no entry may use them.
 const TAKEN_HOSTS = new Set(['api.anthropic.com', 'api.openai.com', 'generativelanguage.googleapis.com']);
+// Sign-in pages of accounts people use everywhere. A sign-in there would hand Girru, and then the entry's API, a key to that account.
+const SHARED_SIGN_IN = ['google.com', 'googleapis.com', 'microsoft.com', 'microsoftonline.com', 'live.com', 'windows.net', 'github.com', 'gitlab.com', 'apple.com', 'facebook.com', 'openai.com', 'chatgpt.com', 'claude.ai', 'claude.com', 'anthropic.com', 'amazonaws.com', 'x.com', 'twitter.com', 'linkedin.com', 'discord.com'];
+const onSite = (host, site) => host === site || host.endsWith(`.${site}`);
+/** The only domain a sign-in may use: the website's, or for a well-known company the one of its API. */
+const siteOfHost = (host) => host.split('.').slice(-2).join('.');
+const signInSite = (m) => (Object.hasOwn(KNOWN_HOSTS, m.id) ? siteOfHost(KNOWN_HOSTS[m.id]) : new URL(m.website).hostname.replace(/^www\./, ''));
+/** The addresses of a sign-in, by field name. */
+const signInUrls = (s) => ['authorizeUrl', 'deviceUrl', 'pageUrl', 'tokenUrl', 'revokeUrl'].filter((k) => s?.[k]).map((k) => [k, s[k]]);
 const SAMPLE_ID = 'example-router';
 // Control, direction and other invisible characters: they can make a name or an address read as something else.
 const HIDDEN = /[\p{Cc}\p{Cf}\p{Co}\p{Cs}\u2028\u2029]/u;
@@ -113,6 +121,20 @@ export function checkManifest(m, { folder } = {}) {
 
   const { auth } = m.api;
   if ((auth.type === 'header') !== (auth.header !== undefined)) out.push('api.auth.header: is needed with type "header" and only there');
+  if (!auth.keyPageUrl && !auth.signIn) out.push('api.auth: needs keyPageUrl, signIn or both');
+  if (auth.type === 'header' && !auth.keyPageUrl) out.push('api.auth.type: "header" is only for keys, so it needs keyPageUrl');
+  if (auth.signIn) {
+    const browser = auth.signIn.flow === 'browser';
+    if (!onSite(api.hostname, signInSite(m))) out.push(`api.baseUrl: with signIn it must be on the same domain as the sign-in, ${signInSite(m)}`);
+    if (browser !== (auth.signIn.authorizeUrl !== undefined)) out.push('api.auth.signIn.authorizeUrl: is needed with flow "browser" and only there');
+    for (const k of ['deviceUrl', 'pageUrl']) if (browser === (auth.signIn[k] !== undefined)) out.push(`api.auth.signIn.${k}: is needed with flow "code" and only there`);
+    for (const [k, text] of signInUrls(auth.signIn)) {
+      const u = new URL(text), site = signInSite(m);
+      if (u.href !== text) out.push(`api.auth.signIn.${k}: write it in its plain form, without . or .. parts`);
+      if (SHARED_SIGN_IN.some((d) => onSite(u.hostname, d)) || Object.entries(KNOWN_HOSTS).some(([id, h]) => id !== m.id && onSite(u.hostname, siteOfHost(h)))) out.push(`api.auth.signIn.${k}: ${u.hostname} is not your own sign-in`);
+      else if (!onSite(u.hostname, site)) out.push(`api.auth.signIn.${k}: ${u.hostname} is not on your own domain ${site}`);
+    }
+  }
   if ((m.models.source === 'manifest') !== (m.models.list !== undefined)) out.push('models.list: is needed with source "manifest" and only there');
   if (m.models.list) {
     const ids = m.models.list.map((x) => x.id);
@@ -131,7 +153,7 @@ export function checkManifest(m, { folder } = {}) {
 export function warnings(m) {
   const out = [];
   if (siteOf(new URL(m.api.baseUrl).hostname) !== siteOf(new URL(m.website).hostname)) out.push('api.baseUrl and website are on different domains: explain why in the pull request');
-  if (siteOf(new URL(m.api.auth.keyPageUrl).hostname) !== siteOf(new URL(m.website).hostname)) out.push('keyPageUrl and website are on different domains: explain why in the pull request');
+  if (m.api.auth.keyPageUrl && siteOf(new URL(m.api.auth.keyPageUrl).hostname) !== siteOf(new URL(m.website).hostname)) out.push('keyPageUrl and website are on different domains: explain why in the pull request');
   if (m.privacy.trainsOnUserData !== 'no') out.push(`trainsOnUserData is "${m.privacy.trainsOnUserData}": Girru must show this before the user turns it on`);
   if (m.privacy.retentionDays === null) out.push('retentionDays is null: Girru must show "no fixed limit" before the user turns it on');
   return out;
