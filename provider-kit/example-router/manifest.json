@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "kind": "provider",
+  "id": "example-router",
+  "name": "Example Router",
+  "summary": "Sample entry for the provider kit: one key, many chat models, OpenAI format.",
+  "maker": "Example Company",
+  "version": "1.0.0",
+  "updated": "2026-12-23",
+  "website": "https://router.example",
+  "docsUrl": "https://router.example/docs",
+  "supportUrl": "https://router.example/support",
+  "statusUrl": "https://status.router.example",
+  "api": {
+    "protocol": "openai-chat-completions",
+    "baseUrl": "https://api.router.example/v1",
+    "auth": { "type": "bearer", "keyPageUrl": "https://router.example/keys" }
+  },
+  "models": { "source": "api" },
+  "capabilities": { "streaming": true, "tools": true, "imageInput": false, "reasoning": true },
+  "limits": { "requestsPerMinute": 60, "firstTokenSeconds": 60, "docsUrl": "https://router.example/docs/limits" },
+  "privacy": {
+    "policyUrl": "https://router.example/privacy",
+    "termsUrl": "https://router.example/terms",
+    "regions": ["EU", "US"],
+    "trainsOnUserData": "no",
+    "retentionDays": 30,
+    "forwardsToOthers": true,
+    "subprocessorsUrl": "https://router.example/subprocessors"
+  },
+  "pricing": { "model": "usage", "billedBy": "provider", "url": "https://router.example/pricing" },
+  "test": { "model": "example/small-chat" }
+}

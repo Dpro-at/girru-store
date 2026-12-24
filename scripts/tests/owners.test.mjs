@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ownerCheck } from '../owners.mjs';
 
-const base = new Set(['mcp/aimlapi', 'apps/genvr', 'skills/writing']);
+const base = new Set(['mcp/aimlapi', 'apps/genvr', 'skills/writing', 'providers/listed']);
 const ctx = { maintainers: [45152485], existsInBase: (d) => base.has(d), ownerIds: { sara: [42] } };
 const pr = (files, extra = {}) => ownerCheck({ author: 'sara', authorId: 42, association: 'CONTRIBUTOR', files, ...extra }, ctx);
 
@@ -15,6 +15,11 @@ test('anyone may add one new item folder with the generated index', () => {
   const r = pr(['mcp/revenuescout/manifest.json', 'mcp/revenuescout/icon.png', 'index.json']);
   assert.equal(r.ok, true); assert.match(r.why, /mcp\/revenuescout/);
   assert.equal(pr(['setups/clinic/manifest.json', 'setups.json', 'index.json']).ok, true);
+});
+
+test('a company may add its own model provider, but not touch another one, the kit or a signature', () => {
+  assert.equal(pr(['providers/acme-router/manifest.json', 'providers/acme-router/logo.png', 'providers.json']).ok, true);
+  for (const f of ['providers/listed/manifest.json', 'provider-kit/validate.mjs', 'providers.sig.json', 'docs/model-providers.md']) assert.equal(pr(['providers/acme-router/manifest.json', f]).ok, false, f);
 });
 
 test('own avatars still work, and avatars.json may change with them', () => {
