@@ -19,6 +19,7 @@
       "id": "new",
       "title": "New in the store",
       "items": [
+        "magic-hour",
         "health-vietnam",
         "genvr",
         "aimlapi",
@@ -29,8 +30,7 @@
         "waf-security",
         "code",
         "3d-artist",
-        "account-manager",
-        "accountant"
+        "account-manager"
       ]
     }
   ],
@@ -863,6 +863,38 @@
       ],
       "pricing": {
         "model": "free"
+      }
+    },
+    {
+      "id": "magic-hour",
+      "kind": "mcp",
+      "source": "girru",
+      "name": "Magic Hour",
+      "summary": "Create and edit AI video, images, speech and music from your agents.",
+      "description": "Gives your agents the tools of your Magic Hour account through one remote MCP server: text to video, image to video, video face swap, lip sync, talking photos, video translation, subtitles, image generation and editing, background removal, upscaling, speech and music. Add it in MCP connections as a remote server: address https://mcp.magichour.ai/ (streamable HTTP), with the header Authorization: Bearer <your Magic Hour API key> (create a key at https://magichour.ai/developer?tab=api-keys). For a shorter list of 18 main tools, use https://mcp.magichour.ai/?profile=core instead. The connection starts switched off, and you choose which agents may use which tools. Checking your account and estimating a job are free; each creation spends credits from your own Magic Hour account, and paid plans and credit packs are billed by Magic Hour. A finished or running job can be reopened by its project ID without paying again. Use only faces, voices and recordings you have permission to use. Docs: https://docs.magichour.ai/integration/model-context-protocol",
+      "icon": null,
+      "maker": "Magic Hour",
+      "verified": true,
+      "version": "1.0.0",
+      "updated": "2026-12-25",
+      "category": "marketing",
+      "permissions": [
+        "Connects only to Magic Hour at mcp.magichour.ai, with your own Magic Hour API key",
+        "Sends the prompts, scripts, links and media files an agent passes to a tool, so the tool can run",
+        "Creation tools spend credits from your own Magic Hour account",
+        "Reads your account details, credit balance, saved items and the projects your agents ask for",
+        "Can delete a Magic Hour project when an agent calls a delete tool",
+        "Gives no tools to an agent until you grant them in Girru"
+      ],
+      "worksWith": [
+        "Magic Hour"
+      ],
+      "languages": [
+        "English"
+      ],
+      "pricing": {
+        "model": "free_plan",
+        "billedBy": "provider"
       }
     },
     {
