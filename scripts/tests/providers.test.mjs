@@ -34,7 +34,7 @@ test('a bad manifest, the sample, a loose file and a second entry for one host a
   assert.throws(() => buildProviders(store(['example-router'])), /the sample stays/);
   const root = store(); fs.writeFileSync(path.join(root, 'providers/x.json'), '{}');
   assert.throws(() => buildProviders(root), /only provider folders/);
-  assert.throws(() => buildProviders(store(['acme-router', 'beta-router'], (m) => { m.api.baseUrl = 'https://api.acme-router.com/v1'; })), /already used by providers\/acme-router/);
+  assert.throws(() => buildProviders(store(['acme-router', 'beta-router'], (m) => { delete m.api.auth.signIn; m.api.baseUrl = 'https://api.acme-router.com/v1'; })), /already used by providers\/acme-router/);
 });
 test('a dotted host is not a second entry for the same host', () => {
   assert.throws(() => buildProviders(store(['acme-router', 'beta-router'], (m, id) => { m.api.baseUrl = `https://api.acme-router.com${id === 'beta-router' ? '.' : ''}/v1`; })), /end the host name with a dot/);
