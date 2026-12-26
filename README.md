@@ -1,6 +1,6 @@
 # Girru Store
 
-Everything people can add to [Girru](https://github.com/Dpro-at/Girru): apps, MCP servers, skills, specialties, setups and avatars. The Store inside Girru reads this repository's `index.json` (and, from the Girru versions that have them, `setups.json` and `avatars.json`), so a new item shows up without a new Girru release.
+Everything people can add to [Girru](https://github.com/Dpro-at/Girru): apps, MCP servers, skills, specialties, setups, avatars and model providers. The Store inside Girru reads this repository's `index.json` (and, from the Girru versions that have them, `setups.json` and `avatars.json`), so a new item shows up without a new Girru release.
 
 ## Layout
 
@@ -9,7 +9,7 @@ apps/<id>/manifest.json         an app (a page, tools and data of its own)
 mcp/<id>/manifest.json          an MCP server
 skills/<id>/manifest.json       a skill (written guidance)
 specialties/<id>/manifest.json  a specialty (a job an agent can have)
-setups/<id>/manifest.json       a setup (a ready company: agents, skills, apps and regular work)
+setups/<id>/manifest.json       a setup (a ready company: agents, skills, apps and regular work), made by the Girru team
 index.json                      built from the folders except setups/: never edit it by hand
 index.sig.json                  the maintainer's signature over index.json and setups.json (signing/)
 setups.json                     built from setups/: never edit it by hand
@@ -137,6 +137,8 @@ Browser is the existing Puppeteer API/tool engine. It uses an existing Puppeteer
 A manifest may set `"hidden": true` to omit an item temporarily from the generated catalogue and collections while retaining its package. Remove the flag to list it again.
 
 ## A setup
+
+The Girru team makes the Setups. To suggest one, open an issue; see [CONTRIBUTING.md](CONTRIBUTING.md#setups).
 
 A setup is a ready company that the owner adds with one approval. It holds no code: it only points at
 specialties, skills and apps of this store and describes the agents and their regular work in plain words.

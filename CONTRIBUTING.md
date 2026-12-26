@@ -1,12 +1,21 @@
 # Adding to the Girru Store
 
-1. Fork this repository and add one folder for your item under `apps/`, `mcp/`, `skills/`, `specialties/` or `setups/`, with a `manifest.json`, or under `avatars/<your GitHub account>/` with an `avatar.json` (see the README).
+1. Fork this repository and add one folder for your item under `apps/`, `mcp/`, `skills/` or `specialties/`, with a `manifest.json`, or under `avatars/<your GitHub account>/` with an `avatar.json` (see the README).
    A model provider or router goes under `providers/` and has its own guide: [docs/model-providers.md](docs/model-providers.md).
-2. Run `node scripts/build-index.mjs` and commit the updated `index.json` (and `setups.json`, `avatars.json` or `providers.json` when you changed a setup, an avatar or a provider).
+   Setups (`setups/`) are made by the Girru team; see [Setups](#setups).
+2. Run `node scripts/build-index.mjs` and commit the updated `index.json` (and `avatars.json` or `providers.json` when you changed an avatar or a provider).
 3. Do not edit `index.sig.json` or `providers.sig.json`: a maintainer signs the lists after merging (see `signing/README.md`).
 4. Open a pull request that says what the item does and why it asks for each permission.
 
-An automatic check lets a pull request from outside the team add **one new item folder** (or change only your own avatars) and the generated `index.json`, `setups.json`, `avatars.json` and `providers.json`. To change an item that is already in the Store, open an issue: a maintainer updates it. The check runs from `main` (`.github/workflows/owners.yml`), so a pull request cannot change or skip it.
+An automatic check lets a pull request from outside the team add **one new item folder** outside `setups/` (or change only your own avatars) and the generated index files. To change an item that is already in the Store, open an issue: a maintainer updates it. The check runs from `main` (`.github/workflows/owners.yml`), so a pull request cannot change or skip it.
+
+## Setups
+
+Setups are ready teams for a kind of business, such as a clinic or a marketing agency. The Girru team makes them, so they stay general and work with any provider. Pull requests that add one are not accepted.
+
+- **You have an idea for a Setup?** Open an [issue](https://github.com/Dpro-at/girru-store/issues) and say which business it is for and what work repeats every week.
+- **Your company runs a model API or a router?** Add it as a [model provider](docs/model-providers.md): one manifest file, your logo and no code.
+- **Your company runs tools for agents?** Add your MCP server under `mcp/`.
 
 ## Review
 

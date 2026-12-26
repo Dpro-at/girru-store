@@ -1,10 +1,11 @@
 // Who may change what in a pull request. A maintainer (scripts/maintainers.json, by numeric account id)
 // may change anything. Anyone else may add one new item folder (apps/, mcp/, skills/, specialties/,
-// setups/ or providers/<id>/ that is not in the base yet), change only their own avatars (see avatars.mjs), and the
-// generated index files. Everything else (scripts, workflows, signing, other people's items) is refused.
+// or providers/<id>/ that is not in the base yet), change only their own avatars (see avatars.mjs), and the
+// generated index files. Everything else (setups/, which the Girru team makes,
+// scripts, workflows, signing, other people's items) is refused.
 import { ownerProblems } from './avatars.mjs';
 
-export const ITEM_KINDS = ['apps', 'mcp', 'skills', 'specialties', 'setups', 'providers'];
+export const ITEM_KINDS = ['apps', 'mcp', 'skills', 'specialties', 'providers'];
 export const GENERATED = ['index.json', 'setups.json', 'avatars.json', 'providers.json'];
 
 /**
@@ -23,6 +24,7 @@ export function ownerCheck({ author, authorId, association, files }, { maintaine
     else if (!GENERATED.includes(f)) rest.push(f);
   }
   const bad = ownerProblems(author, association, rest, Number(authorId), ownerIds);
+  if (rest.some((f) => f.startsWith('setups/'))) return { ok: false, why: 'Setups are made by the Girru team; see CONTRIBUTING.md, Setups', bad };
   if (newItems.size > 1) return { ok: false, why: `one item per pull request (this one adds ${[...newItems].join(', ')})`, bad: [...newItems] };
   if (bad.length) return { ok: false, why: `${author} may add one new item folder, change only avatars/${String(author).toLowerCase()}/ and the generated index files`, bad };
   return { ok: true, why: newItems.size ? `a new item: ${[...newItems][0]}` : 'own avatars only', bad: [] };
