@@ -14,7 +14,13 @@ test('a maintainer may change anything, even when GitHub calls them a contributo
 test('anyone may add one new item folder with the generated index', () => {
   const r = pr(['mcp/revenuescout/manifest.json', 'mcp/revenuescout/icon.png', 'index.json']);
   assert.equal(r.ok, true); assert.match(r.why, /mcp\/revenuescout/);
-  assert.equal(pr(['setups/clinic/manifest.json', 'setups.json', 'index.json']).ok, true);
+});
+
+test('setups are made by the Girru team only', () => {
+  const files = ['setups/shop/manifest.json', 'setups.json', 'index.json'];
+  const r = pr(files);
+  assert.equal(r.ok, false); assert.match(r.why, /Setups are made by the Girru team/); assert.deepEqual(r.bad, [files[0]]);
+  assert.equal(pr(files, { association: 'MEMBER' }).ok, true);
 });
 
 test('a company may add its own model provider, but not touch another one, the kit or a signature', () => {
