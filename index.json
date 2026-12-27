@@ -19,6 +19,7 @@
       "id": "new",
       "title": "New in the store",
       "items": [
+        "martllm",
         "magic-hour",
         "health-vietnam",
         "genvr",
@@ -29,8 +30,7 @@
         "seo",
         "waf-security",
         "code",
-        "3d-artist",
-        "account-manager"
+        "3d-artist"
       ]
     }
   ],
@@ -894,6 +894,44 @@
       ],
       "pricing": {
         "model": "free_plan",
+        "billedBy": "provider"
+      }
+    },
+    {
+      "id": "martllm",
+      "kind": "mcp",
+      "source": "girru",
+      "name": "MartLLM",
+      "summary": "One connection for making pictures, videos, music and speech with many models, paid from your own MartLLM balance.",
+      "description": "Gives your agents MartLLM's media tools through one remote MCP server: make and edit pictures; start videos, one at a time, up to 20 in one call, or a picture and then its video in one step; make music, sound effects and speech; and wait for the finished files. Agents can list the models, read each model's options and price a request before anything runs. They can also keep brand kits (a character, product or look) and usual models, save finished files to Google Drive, a storage bucket or a WooCommerce shop you connected in MartLLM, put pictures and videos into a Facebook ad account and build campaigns that stay paused until you switch them on, and make video ads with Ads Studio. Ads Studio can also make new ads by itself on a repeating schedule you set (for example 3 new ads every Monday), each run billed to your MartLLM balance like one ad made by hand; you see, pause and delete these schedules at https://martllm.com/dashboard/studio/scheduled. With the Vault tools (vault_list, vault_ask, vault_call), an agent can use keys you saved in your MartLLM Vault to act in your other accounts, such as Shopify, Slack or Notion: MartLLM fills in the key, so the agent never sees it, and each key works only on the sites you tied it to. You add and remove these keys at https://martllm.com/dashboard/account#vault. Add it in MCP connections as a remote server: address https://api.martllm.com/mcp (streamable HTTP), with the header Authorization: Bearer <your MartLLM API key> (create a key at https://martllm.com/dashboard/keys). The connection starts switched off, and you choose which agents may use which tools. For prices only, https://api.martllm.com/mcp/public needs no key and has three read-only tools (list_models, get_model, quote) that cannot spend money. Listing it in the Store is free. Model lookups, quotes and balance checks are free; pictures, videos, music and speech are billed pay-as-you-go to your own MartLLM balance at the price on each model's page, and a request that fails costs nothing. Send max_cost on a spending tool and it is never billed above it. Girru takes no part in billing. MartLLM runs requests on sellers' provider accounts, and a seller may be able to read what you send. Docs: https://martllm.com/docs/mcp",
+      "icon": null,
+      "maker": "MartLLM",
+      "verified": true,
+      "version": "1.2.0",
+      "updated": "2026-12-26",
+      "category": "marketing",
+      "permissions": [
+        "Connects only to MartLLM at api.martllm.com, with your own MartLLM API key",
+        "Sends the prompts, links, pictures, videos and recordings an agent passes to a tool, so the tool can run",
+        "Pictures, videos, music and speech are billed to your own MartLLM balance",
+        "Reads your MartLLM balance, usage, saved files and brand kits",
+        "When you ask, saves or posts finished files to services you connected in MartLLM (Google Drive, a storage bucket, a WooCommerce shop)",
+        "When you ask, puts pictures and videos into your Facebook ad account and builds campaigns that stay paused until you switch them on",
+        "When you ask, makes new ads by itself on a repeating schedule, each run billed to your MartLLM balance; you see, pause and delete schedules at https://martllm.com/dashboard/studio/scheduled",
+        "Uses keys you saved in your MartLLM Vault to send requests to your other accounts (such as Shopify, Slack or Notion), only to the sites each key is tied to; the agent never sees the key",
+        "Gives no tools to an agent until you grant them in Girru"
+      ],
+      "worksWith": [
+        "MartLLM",
+        "Facebook Ads",
+        "Google Drive",
+        "WooCommerce"
+      ],
+      "languages": [
+        "English"
+      ],
+      "pricing": {
+        "model": "usage",
         "billedBy": "provider"
       }
     },
