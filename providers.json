@@ -1,4 +1,66 @@
 {
   "schema": 1,
-  "providers": []
+  "providers": [
+    {
+      "manifest": {
+        "schemaVersion": 1,
+        "kind": "provider",
+        "id": "opendesign-router",
+        "name": "OpenDesign Router",
+        "summary": "One OpenAI-compatible API key for leading LLMs, coding models, and multimodal workflows.",
+        "maker": "Powerformer Inc.",
+        "version": "1.0.0",
+        "updated": "2026-12-29",
+        "website": "https://router.open-design.ai",
+        "docsUrl": "https://router.open-design.ai/docs/",
+        "supportUrl": "https://github.com/nexu-io/open-design/issues",
+        "api": {
+          "protocol": "openai-chat-completions",
+          "baseUrl": "https://amr-link.open-design.ai/v1",
+          "auth": {
+            "type": "bearer",
+            "keyPageUrl": "https://open-design.ai/cloud/api-keys"
+          }
+        },
+        "models": {
+          "source": "api"
+        },
+        "capabilities": {
+          "streaming": true,
+          "tools": true,
+          "imageInput": true,
+          "reasoning": true
+        },
+        "limits": {
+          "firstTokenSeconds": 60,
+          "docsUrl": "https://router.open-design.ai/docs/"
+        },
+        "privacy": {
+          "policyUrl": "https://open-design.ai/privacy/",
+          "termsUrl": "https://open-design.ai/terms/",
+          "regions": [
+            "global"
+          ],
+          "trainsOnUserData": "no",
+          "retentionDays": null,
+          "forwardsToOthers": true,
+          "subprocessorsUrl": "https://open-design.ai/privacy/"
+        },
+        "pricing": {
+          "model": "usage",
+          "billedBy": "provider",
+          "url": "https://open-design.ai/pricing/"
+        },
+        "test": {
+          "model": "deepseek-v4.1-flash"
+        }
+      },
+      "logos": {
+        "logo.png": "05cfb2c8305c5472c85aebb61db1aec9cd751094716de8910cdad7a5f9f00ce0",
+        "logo-small.png": "941ac3d09e4949f93723e4c633830debad32004c1a1e602fa5d28116018fd06f",
+        "logo-dark.png": "52ed4a0586abe2c92e26860a3b58be88a68213ec90849a6feed2d67c82e832fe",
+        "logo-small-dark.png": "c7e61fe7406a8379b5d6a72ae838b4f88849389a4ecd1916f3c30dd46b2fab6d"
+      }
+    }
+  ]
 }
