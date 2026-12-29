@@ -1,0 +1,10 @@
+{
+  "id": "content-planner",
+  "name": "Content Planner",
+  "description": "A local calendar for social posts: accounts, drafts, films, approval and a hand-off for posting by hand",
+  "version": "0.1.0",
+  "type": "app",
+  "author": "Girru",
+  "main": "index.js",
+  "permissions": ["database", "tools"]
+}

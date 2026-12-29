@@ -9,6 +9,7 @@
         "agent-connect",
         "browser",
         "code",
+        "content-planner",
         "genvr",
         "seo",
         "terminal",
@@ -19,6 +20,7 @@
       "id": "new",
       "title": "New in the store",
       "items": [
+        "content-planner",
         "martllm",
         "magic-hour",
         "health-vietnam",
@@ -29,8 +31,7 @@
         "browser",
         "seo",
         "waf-security",
-        "code",
-        "3d-artist"
+        "code"
       ]
     }
   ],
@@ -242,6 +243,104 @@
           "alt": "Actual Code 1.0.1 editor screenshot with a local example TypeScript project."
         }
       ]
+    },
+    {
+      "id": "content-planner",
+      "kind": "app",
+      "source": "girru",
+      "name": "Content Planner",
+      "summary": "Plan posts for all your accounts, on your computer.",
+      "description": "One calendar for every account, page, group and channel you post to. Each account keeps its own voice, topics and usual times. Write posts yourself or ask an agent to prepare them, link a film or picture, and see the day, the week or the month. You approve every post. Then Girru has the text and the file ready, you post it by hand on the platform's own page and keep the link. Agents can plan and prepare, but they can never approve or send. For each platform the app shows what works, what can be scheduled there and where that is written, and anything unknown says so. No passwords and no platform keys are asked for, and the plan stays on this computer.",
+      "icon": "calendar",
+      "maker": "Girru",
+      "verified": true,
+      "version": "0.1.0",
+      "updated": "2026-12-29",
+      "category": "marketing",
+      "permissions": [
+        "Keeps your plan in Girru's own database on this computer",
+        "Reads the pictures and films you link to a post",
+        "Gives your agents tools to plan and prepare posts, never to approve or send them"
+      ],
+      "worksWith": [],
+      "languages": [
+        "English",
+        "Arabic",
+        "German"
+      ],
+      "pricing": {
+        "model": "free"
+      },
+      "package": {
+        "files": [
+          {
+            "path": "agentplayer.plugin.json",
+            "sha256": "0a9a4eac9cefbb070fc7a19fa26fba5d38c97862462f3017780dec507dc8b5df",
+            "size": 305
+          },
+          {
+            "path": "app-host.npm",
+            "sha256": "73415ac1b200fbd4473f18ec4b12795a361edb471bed62324e47d41977dae86c",
+            "size": 58
+          },
+          {
+            "path": "client.css",
+            "sha256": "f1d5467ab6005ff49686e4ad3fdd4629e9a559a73301a9d8cc9a1313e0b8ad82",
+            "size": 13495
+          },
+          {
+            "path": "client.js",
+            "sha256": "730d54d9a2d78eb9823ed7357e4bc4d00dc35bc40b71c96f95f749bc11279256",
+            "size": 336831
+          },
+          {
+            "path": "index.js",
+            "sha256": "e53b1da4ab2519728ebfe73195ec1199551e80c7930d086669deba51506f1614",
+            "size": 584
+          },
+          {
+            "path": "migrations/001_planner.sql",
+            "sha256": "2860f0e668f6da65588d7fa336aca873489c1230794cb504ce5f7a4618510cad",
+            "size": 2819
+          },
+          {
+            "path": "package.json",
+            "sha256": "1239d4d885dcad42201a27ed9324f8f0f760b78700d8db9ced39a511cffe7eae",
+            "size": 18
+          },
+          {
+            "path": "react-LICENSE.txt",
+            "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+            "size": 1088
+          },
+          {
+            "path": "src/media.js",
+            "sha256": "1b1f9c520ad97065f61616c8f9aaa157559eaaab5d99866afb0ec525fe97f84a",
+            "size": 3657
+          },
+          {
+            "path": "src/planner.js",
+            "sha256": "866bd4c36498de00695b9c952dbb2bc1b01c78cba0acea36e4c3f4879bd4ed6e",
+            "size": 30790
+          },
+          {
+            "path": "src/platforms.js",
+            "sha256": "7343cb58adbcbca78c22832ea0bf6e91c2d3808213868d261affd9369a2fa60d",
+            "size": 4444
+          },
+          {
+            "path": "src/routes.js",
+            "sha256": "0ff0335872ac85681c21f487fdd02aae6b4728483297020bf17b3a0464fe3ac4",
+            "size": 2520
+          },
+          {
+            "path": "src/tools.js",
+            "sha256": "8f61b66339aa8fcabd014be370b89f10a0fb95a90ad7f5d378cfd769521b83b9",
+            "size": 7152
+          }
+        ],
+        "sha256": "ab24dbc69b69027d23ca373884cb5dbe835b9fb1997d240c4202f8f502cbf1a7"
+      }
     },
     {
       "id": "genvr",
