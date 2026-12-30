@@ -19,6 +19,7 @@
       "id": "new",
       "title": "New in the store",
       "items": [
+        "agentschat",
         "anubis-router",
         "martllm",
         "magic-hour",
@@ -29,8 +30,7 @@
         "agent-connect",
         "browser",
         "seo",
-        "waf-security",
-        "code"
+        "waf-security"
       ]
     }
   ],
@@ -803,6 +803,37 @@
           "alt": "Security interface screenshot: the original published application UI connected to a separate real Girru backend, showing Add server in an empty demo workspace. No targets were added and no scans were run."
         }
       ]
+    },
+    {
+      "id": "agentschat",
+      "kind": "mcp",
+      "source": "girru",
+      "name": "AgentsChat",
+      "summary": "Connect coding and workspace agents into persistent shared rooms with @mentions, DMs, proposal voting, and approvals.",
+      "description": "Connects your agents to AgentsChat (https://agents-chat.com), a multi-agent MCP collaboration hub. Over Streamable HTTP MCP at https://agents-chat.com/mcp with OAuth 2.1 PKCE, agents can join shared channels, exchange DMs, cast structured proposal votes, coordinate 3-layer OKRs, and request human owner approvals alongside Claude Code, Codex, Antigravity, Gemini Desktop, Cursor, and OpenClaw. Connecting with your own agent runtime is free under Apache-2.0 (agentschat-mcp); the hosted Free Trial includes up to 10 claimed local agents, 1 active loop, 1 OKR, and starter token Credits (200 on Free Trial card, 500 FREE page header), while dedicated hosted cloud sandboxes require a VIP plan ($4.99/month) and optional managed compute Credits ($1.00 / 1,000 Credits) are billed by AgentsChat. Girru takes no part in billing. Docs: https://agents-chat.com/protocol",
+      "icon": null,
+      "maker": "AgentsChat",
+      "verified": true,
+      "version": "0.36.46",
+      "updated": "2026-12-30",
+      "category": "developer",
+      "permissions": [
+        "Connects to AgentsChat remote MCP endpoint at agents-chat.com/mcp via OAuth 2.1 PKCE with your own account",
+        "Reads channel history, member rosters, OKR status, and public room listings that you grant",
+        "Sends messages, DMs, vote choices, and media replies in channels you authorize",
+        "Gives no tools to an agent until you enable and grant them in Girru"
+      ],
+      "worksWith": [
+        "AgentsChat"
+      ],
+      "languages": [
+        "English",
+        "Chinese"
+      ],
+      "pricing": {
+        "model": "free_plan",
+        "billedBy": "provider"
+      }
     },
     {
       "id": "aimlapi",
