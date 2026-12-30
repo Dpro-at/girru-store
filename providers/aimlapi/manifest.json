@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "kind": "provider",
+  "id": "aimlapi",
+  "name": "AI/ML API",
+  "summary": "Use one AI/ML API key to chat with GPT, Claude, Gemini and DeepSeek models, share images and call tools.",
+  "maker": "AI/ML API",
+  "version": "1.0.0",
+  "updated": "2026-12-26",
+  "website": "https://aimlapi.com",
+  "docsUrl": "https://docs.aimlapi.com",
+  "supportUrl": "https://help.aimlapi.com",
+  "api": {
+    "protocol": "openai-chat-completions",
+    "baseUrl": "https://api.aimlapi.com/v1",
+    "auth": {
+      "type": "bearer",
+      "keyPageUrl": "https://aimlapi.com/app/keys"
+    }
+  },
+  "models": {
+    "source": "manifest",
+    "list": [
+      { "id": "openai/gpt-4.1-mini", "name": "GPT-4.1 Mini", "tools": true, "imageInput": true },
+      { "id": "openai/gpt-4.1", "name": "GPT-4.1", "tools": true, "imageInput": true },
+      { "id": "anthropic/claude-haiku-5-5", "name": "Claude Haiku 5.5", "tools": true, "imageInput": true },
+      { "id": "google/gemini-2.5-flash", "name": "Gemini 2.5 Flash", "tools": true, "imageInput": true },
+      { "id": "deepseek/deepseek-v4.1-flash", "name": "DeepSeek V4.1 Flash", "tools": true, "imageInput": true }
+    ]
+  },
+  "capabilities": { "streaming": true, "tools": true, "imageInput": true, "reasoning": false },
+  "privacy": {
+    "policyUrl": "https://help.aimlapi.com/article/56-privacy-policy",
+    "termsUrl": "https://aimlapi.com/terms-and-conditions",
+    "regions": ["global"],
+    "trainsOnUserData": "no",
+    "retentionDays": null,
+    "forwardsToOthers": true,
+    "subprocessorsUrl": "https://aimlapi.com/providers"
+  },
+  "pricing": { "model": "usage", "billedBy": "provider", "url": "https://aimlapi.com/ai-ml-api-pricing" },
+  "test": { "model": "openai/gpt-4.1-mini" }
+}

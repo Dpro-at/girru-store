@@ -1,4 +1,94 @@
 {
   "schema": 1,
-  "providers": []
+  "providers": [
+    {
+      "manifest": {
+        "schemaVersion": 1,
+        "kind": "provider",
+        "id": "aimlapi",
+        "name": "AI/ML API",
+        "summary": "Use one AI/ML API key to chat with GPT, Claude, Gemini and DeepSeek models, share images and call tools.",
+        "maker": "AI/ML API",
+        "version": "1.0.0",
+        "updated": "2026-12-26",
+        "website": "https://aimlapi.com",
+        "docsUrl": "https://docs.aimlapi.com",
+        "supportUrl": "https://help.aimlapi.com",
+        "api": {
+          "protocol": "openai-chat-completions",
+          "baseUrl": "https://api.aimlapi.com/v1",
+          "auth": {
+            "type": "bearer",
+            "keyPageUrl": "https://aimlapi.com/app/keys"
+          }
+        },
+        "models": {
+          "source": "manifest",
+          "list": [
+            {
+              "id": "openai/gpt-4.1-mini",
+              "name": "GPT-4.1 Mini",
+              "tools": true,
+              "imageInput": true
+            },
+            {
+              "id": "openai/gpt-4.1",
+              "name": "GPT-4.1",
+              "tools": true,
+              "imageInput": true
+            },
+            {
+              "id": "anthropic/claude-haiku-5-5",
+              "name": "Claude Haiku 5.5",
+              "tools": true,
+              "imageInput": true
+            },
+            {
+              "id": "google/gemini-2.5-flash",
+              "name": "Gemini 2.5 Flash",
+              "tools": true,
+              "imageInput": true
+            },
+            {
+              "id": "deepseek/deepseek-v4.1-flash",
+              "name": "DeepSeek V4.1 Flash",
+              "tools": true,
+              "imageInput": true
+            }
+          ]
+        },
+        "capabilities": {
+          "streaming": true,
+          "tools": true,
+          "imageInput": true,
+          "reasoning": false
+        },
+        "privacy": {
+          "policyUrl": "https://help.aimlapi.com/article/56-privacy-policy",
+          "termsUrl": "https://aimlapi.com/terms-and-conditions",
+          "regions": [
+            "global"
+          ],
+          "trainsOnUserData": "no",
+          "retentionDays": null,
+          "forwardsToOthers": true,
+          "subprocessorsUrl": "https://aimlapi.com/providers"
+        },
+        "pricing": {
+          "model": "usage",
+          "billedBy": "provider",
+          "url": "https://aimlapi.com/ai-ml-api-pricing"
+        },
+        "test": {
+          "model": "openai/gpt-4.1-mini"
+        }
+      },
+      "logos": {
+        "logo.png": "0d6f49064696913bb08ac083eff79674f4d50deb988500ab3af6d4125f5e489b",
+        "logo-small.png": "7ce117417aad72e1e40415ef0ec01b60187785dbd1237cc7e5adec6e8c5c6c22",
+        "logo-dark.png": "794ccf6f8a8b86a84ca3e5f93bc91fb34314d0d8aeda18413b3c9c939d96949f",
+        "logo-small-dark.png": "62ecd052516dd5bbbf2f1e97adef38c5de2a2d9da576ce396b2c0a6d8caf4bb5"
+      }
+    }
+  ]
 }
