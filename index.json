@@ -250,16 +250,19 @@
       "source": "girru",
       "name": "Content Planner",
       "summary": "Plan posts for all your accounts, on your computer.",
-      "description": "One calendar for every account, page, group and channel you post to. Each account keeps its own voice, topics and usual times. Write posts yourself or ask an agent to prepare them, link a film or picture, and see the day, the week or the month. You approve every post. Then Girru has the text and the file ready, you post it by hand on the platform's own page and keep the link. Agents can plan and prepare, but they can never approve or send. For each platform the app shows what works, what can be scheduled there and where that is written, and anything unknown says so. No passwords and no platform keys are asked for, and the plan stays on this computer.",
+      "description": "One calendar for every account, page, group and channel you post to. Each account keeps its own voice, topics and usual times. Write posts yourself or ask an agent to prepare them, link a film or picture, and see the day, the week or the month. You approve every post. At its time Girru reminds you with the text and the file ready, you post it by hand on the platform's own page, and the planner checks the link. Agents can plan and prepare, but they can never approve or send. For each platform the app shows what works, what can be scheduled there and where that is written, and anything unknown says so. Tidy up published film copies, and save the whole plan as one file. No passwords and no platform keys are asked for, and the plan stays on this computer.",
       "icon": "calendar",
       "maker": "Girru",
       "verified": true,
       "version": "0.1.0",
-      "updated": "2026-12-29",
+      "updated": "2026-12-30",
       "category": "marketing",
       "permissions": [
         "Keeps your plan in Girru's own database on this computer",
         "Reads the pictures and films you link to a post",
+        "Keeps its own copy of a film you drop in or send from the Film Studio",
+        "Reminds you when an approved post is due",
+        "Opens the link of a post on YouTube, X or TikTok to check account and text",
         "Gives your agents tools to plan and prepare posts, never to approve or send them"
       ],
       "worksWith": [],
@@ -275,8 +278,8 @@
         "files": [
           {
             "path": "agentplayer.plugin.json",
-            "sha256": "0a9a4eac9cefbb070fc7a19fa26fba5d38c97862462f3017780dec507dc8b5df",
-            "size": 305
+            "sha256": "dd16d1e6183206b9790c4156ac68aa73cea2cad1e66cbb20549e9f46880b7653",
+            "size": 341
           },
           {
             "path": "app-host.npm",
@@ -285,23 +288,23 @@
           },
           {
             "path": "client.css",
-            "sha256": "f1d5467ab6005ff49686e4ad3fdd4629e9a559a73301a9d8cc9a1313e0b8ad82",
-            "size": 13495
+            "sha256": "fe8d663cc213e9c0419f726f5b018425cdd8ef10ba278497d77c5fbddc6ac906",
+            "size": 19373
           },
           {
             "path": "client.js",
-            "sha256": "730d54d9a2d78eb9823ed7357e4bc4d00dc35bc40b71c96f95f749bc11279256",
-            "size": 336831
+            "sha256": "e0dc34d0a96dc0671c1c683c2e651fa050c2ef26de0090275705af628d0139d8",
+            "size": 410045
           },
           {
             "path": "index.js",
-            "sha256": "e53b1da4ab2519728ebfe73195ec1199551e80c7930d086669deba51506f1614",
-            "size": 584
+            "sha256": "6bb9d871c41af5bb5c6c670c76dfc992b688811235c064963fbd207d104f2f57",
+            "size": 844
           },
           {
             "path": "migrations/001_planner.sql",
-            "sha256": "2860f0e668f6da65588d7fa336aca873489c1230794cb504ce5f7a4618510cad",
-            "size": 2819
+            "sha256": "cb0495dfee8a90a5a57ccf4e58cf1563b6518a35b6fa29ddd3243df50ac70797",
+            "size": 3075
           },
           {
             "path": "package.json",
@@ -314,14 +317,29 @@
             "size": 1088
           },
           {
+            "path": "src/backup.js",
+            "sha256": "395234bf1c0fe28e2f418003ec29ffd95ed786adb0fe4ac705d484b9094d65b1",
+            "size": 6437
+          },
+          {
+            "path": "src/link-check.js",
+            "sha256": "6c10a0cba9daaa262e4a353ae2a73e5ac8e58d1d31368c03e05b9a3ef43c4c6f",
+            "size": 3130
+          },
+          {
             "path": "src/media.js",
-            "sha256": "1b1f9c520ad97065f61616c8f9aaa157559eaaab5d99866afb0ec525fe97f84a",
-            "size": 3657
+            "sha256": "f09242e3bf30d713b49627c797ff18684beeff8e5befbfe3ff8e152ef04fa11c",
+            "size": 4403
+          },
+          {
+            "path": "src/own-files.js",
+            "sha256": "20cf52143da0e64f39006cf0397239aeb7f38498139ba4693e3b5e8e447f81df",
+            "size": 5241
           },
           {
             "path": "src/planner.js",
-            "sha256": "866bd4c36498de00695b9c952dbb2bc1b01c78cba0acea36e4c3f4879bd4ed6e",
-            "size": 30790
+            "sha256": "a39298b588a4dd05a01f128df736f38c32fcd51368996dfe30818fb96657d28c",
+            "size": 44876
           },
           {
             "path": "src/platforms.js",
@@ -329,17 +347,22 @@
             "size": 4444
           },
           {
+            "path": "src/reminders.js",
+            "sha256": "e08881c87761318ee8715a30aca9fbb0465486cfd837453aec69caf72d519bae",
+            "size": 984
+          },
+          {
             "path": "src/routes.js",
-            "sha256": "0ff0335872ac85681c21f487fdd02aae6b4728483297020bf17b3a0464fe3ac4",
-            "size": 2520
+            "sha256": "d6ca4df674a87f72dea69dde75380769da762659e8448ad04bb1d9a5c27eb604",
+            "size": 4141
           },
           {
             "path": "src/tools.js",
-            "sha256": "8f61b66339aa8fcabd014be370b89f10a0fb95a90ad7f5d378cfd769521b83b9",
-            "size": 7152
+            "sha256": "b5d117f19e3d34500129d446e8a71c683d210d6be4f18e487706454358ef4f2b",
+            "size": 8374
           }
         ],
-        "sha256": "ab24dbc69b69027d23ca373884cb5dbe835b9fb1997d240c4202f8f502cbf1a7"
+        "sha256": "acdc344fe4847236136ab38f2a6754b6234048d3f07f5d26d6ba855ee30dcd84"
       }
     },
     {

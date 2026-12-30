@@ -41,7 +41,7 @@ export function registerPlannerRoutes(scope, db, home) {
   post('/save-settings', (p, b) => ({ settings: p.saveSettings(b) }));
   post('/free-times', (p, b) => p.freeSlots(b));
   post('/posters', (p, b) => ({ posters: p.posters(b.ids) }));
-  post('/save-poster', (p, b) => p.setPoster(b.id, b.data));
+  post('/save-poster', (p, b) => p.setPoster(b.id, b.data, b.seconds));
   post('/media', (p, b) => readChunk(p.mediaItem(b.id, b.index ?? 0), b.part));
   // The planner's own copies arrive in pieces.
   post('/upload-start', (p, b, user) => startUpload(home, user, b));
