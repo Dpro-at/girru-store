@@ -6,5 +6,5 @@
   "type": "app",
   "author": "Girru",
   "main": "index.js",
-  "permissions": ["database", "tools"]
+  "permissions": ["database", "tools", "cron", "notifications", "network"]
 }
