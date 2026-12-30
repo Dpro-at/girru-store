@@ -338,8 +338,8 @@
           },
           {
             "path": "src/news.js",
-            "sha256": "3f6acf4f8d56fc19735fedd3676968d8915b21298f0aba5095cf0396cd539223",
-            "size": 7629
+            "sha256": "febfb1bd187683f70ef184454cfd8dd25b4f0b17c73e465ed112ced478e0713d",
+            "size": 7654
           },
           {
             "path": "src/own-files.js",
@@ -367,7 +367,7 @@
             "size": 10410
           }
         ],
-        "sha256": "cfed424fbfed8ffd39862e4d09a5c29724566188eb8bbad7f8bcff83f03df76d"
+        "sha256": "6c5dce4a71623fa3c0aa7fdcc2de211e012144fee02b7e40fd7343041b9544b7"
       }
     },
     {

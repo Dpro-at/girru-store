@@ -1,5 +1,5 @@
 /**
- * What happened, told once: one side card and one message from the main agent in the planner's own chat.
+ * What happened, told once: one side card and one message from the main agent in the owner's chat with it.
  * Posts that wait, work in progress, posted, needs the owner, and the time of an approved post.
  * It never approves and never posts; a click opens the message, the yes is given on the post itself.
  */
@@ -23,8 +23,8 @@ export async function tellNews(db, home, notes, now = Date.now()) {
     const say = async (code, posts, card, { key, count = posts.length, total, items = [], detail = '' } = {}) => {
       const about = posts.slice(0, 60).map(p => `${p.id} "${(p.title || p.body).replace(/\s+/g, ' ').slice(0, 60)}"`).join('; ').slice(0, 1700);
       let chat = null;
-      if (notes.chatNews) { const told = await notes.chatNews({ userId, code, posts: posts.slice(0, 60).map(p => p.id), count, ...(total ? { total } : {}), ...(key ? { key } : {}), detail: `Content Planner news: ${code}. ${detail}${about ? ` Posts: ${about}.` : ''} Change them with the planner tools when the owner asks; only the owner approves.` });
-        // The owner wrote "stop" there: kept, and told once they write again.
+      if (notes.chatNews && code !== 'working') { const told = await notes.chatNews({ userId, code, posts: posts.slice(0, 60).map(p => p.id), count, ...(total ? { total } : {}), ...(key ? { key } : {}), detail: `Content Planner news: ${code}. ${detail}${about ? ` Posts: ${about}.` : ''} Change them with the planner tools when the owner asks; only the owner approves.` });
+        // The owner wrote "stop" there, or a reply runs: kept, and told later.
         if (told.quiet) return null;
         chat = told.conversationId; }
       const open = chat ? { place: 'chat', id: chat } : { place: 'content-planner', ...(posts[0] ? { id: posts[0].id } : {}) };
