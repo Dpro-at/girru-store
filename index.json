@@ -298,8 +298,8 @@
           },
           {
             "path": "index.js",
-            "sha256": "6bb9d871c41af5bb5c6c670c76dfc992b688811235c064963fbd207d104f2f57",
-            "size": 844
+            "sha256": "cbb16627c81bf2700d3f0cb3596dc44b9dcb8ed45887d7d7040f3b3fbc360968",
+            "size": 858
           },
           {
             "path": "migrations/001_planner.sql",
@@ -358,11 +358,11 @@
           },
           {
             "path": "src/tools.js",
-            "sha256": "561a97136ab1a563cfbd6ce4d5219e85b2e684a5cbb5db34d05765aad47f7389",
-            "size": 8738
+            "sha256": "d75f0cd1f00f4e470829eb4ba554eaeb87139b26e92d167cb0fcfb9ab7557a3e",
+            "size": 8819
           }
         ],
-        "sha256": "73414f9ae482fa1dd92f62dd15b48af669d64c39edf634d8d8a84796f9b5a8e3"
+        "sha256": "3b081b4883de7f85c96bfc3ad5fd8b8ee1b3488ba6d476fb73e6ade20fac0f82"
       }
     },
     {

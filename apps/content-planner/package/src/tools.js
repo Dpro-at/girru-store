@@ -8,9 +8,10 @@ const schema = (properties, required = []) => ({ type: 'object', additionalPrope
 const FORMAT = S('What kind of post it is.', { enum: ['text', 'image', 'short-video', 'long-video', 'carousel', 'story', 'link'] });
 const KNOWN = { type: 'string', enum: ['yes', 'no', 'unknown'] };
 const many = (description, values) => ({ type: 'array', maxItems: 60, items: { type: 'string', ...(values ? { enum: values } : {}) }, description });
-export function plannerTools(home = '') {
+/** `db` is a function: Girru's tool context tells who asks, never where the data is. */
+export function plannerTools(home, db) {
   const tool = (name, description, input_schema, run, idempotent = false) => ({ name, description, input_schema, idempotent, async execute(params, context) {
-    try { const planner = createPlanner(context?.db, context?.accessOwnerId ?? context?.userId, context?.agentId ? `agent:${context.agentId}` : 'agent', home); return { content: [{ type: 'text', text: JSON.stringify(run(planner, params ?? {})) }] }; }
+    try { const planner = createPlanner(db(), context?.accessOwnerId ?? context?.userId, context?.agentId ? `agent:${context.agentId}` : 'agent', home); return { content: [{ type: 'text', text: JSON.stringify(run(planner, params ?? {})) }] }; }
     catch (e) { const known = e instanceof PlannerError; return { content: [{ type: 'text', text: known ? `${e.code}: ${e.message}` : 'The planner could not do this.' }], error: known ? e.code : 'planner_failed', is_error: true }; }
   } });
   return [

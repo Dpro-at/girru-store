@@ -9,7 +9,7 @@ export default {
     await api.runMigrations([fileURLToPath(new URL('./migrations/001_planner.sql', import.meta.url))]);
     const home = plannerHome();
     api.registerRoutes(async scope => registerPlannerRoutes(scope, () => scope.db ?? scope.server?.db, home));
-    for (const tool of plannerTools(home)) api.registerTool(tool);
+    for (const tool of plannerTools(home, () => api.db)) api.registerTool(tool);
     api.registerCronJob('* * * * *', () => remindDue(api.db, home, card => api.notifications.card(card)), 'due-posts');
     api.log('info', 'Content Planner is ready');
   },
