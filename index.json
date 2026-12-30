@@ -293,8 +293,8 @@
           },
           {
             "path": "client.js",
-            "sha256": "e0dc34d0a96dc0671c1c683c2e651fa050c2ef26de0090275705af628d0139d8",
-            "size": 410045
+            "sha256": "b6c2ab9cc0170ec65b49fd233cefeacb86790eeff014ef4dc1a8022fcb56e676",
+            "size": 410150
           },
           {
             "path": "index.js",
@@ -303,8 +303,8 @@
           },
           {
             "path": "migrations/001_planner.sql",
-            "sha256": "cb0495dfee8a90a5a57ccf4e58cf1563b6518a35b6fa29ddd3243df50ac70797",
-            "size": 3075
+            "sha256": "6c6f05d49bbe3fd02d54233eae0c41898a400fe63dfc1b45b811f258b298eab8",
+            "size": 3109
           },
           {
             "path": "package.json",
@@ -338,8 +338,8 @@
           },
           {
             "path": "src/planner.js",
-            "sha256": "a39298b588a4dd05a01f128df736f38c32fcd51368996dfe30818fb96657d28c",
-            "size": 44876
+            "sha256": "16f9d75d323af054543025f6e8134a4d0306d0ed2334bce6725807640562b9ef",
+            "size": 47279
           },
           {
             "path": "src/platforms.js",
@@ -358,11 +358,11 @@
           },
           {
             "path": "src/tools.js",
-            "sha256": "b5d117f19e3d34500129d446e8a71c683d210d6be4f18e487706454358ef4f2b",
-            "size": 8374
+            "sha256": "561a97136ab1a563cfbd6ce4d5219e85b2e684a5cbb5db34d05765aad47f7389",
+            "size": 8738
           }
         ],
-        "sha256": "acdc344fe4847236136ab38f2a6754b6234048d3f07f5d26d6ba855ee30dcd84"
+        "sha256": "73414f9ae482fa1dd92f62dd15b48af669d64c39edf634d8d8a84796f9b5a8e3"
       }
     },
     {

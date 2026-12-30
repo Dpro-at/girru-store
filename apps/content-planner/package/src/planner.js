@@ -111,7 +111,7 @@ export function createPlanner(db, userId, actor = 'owner', home = '') {
       id, userId, p.id, type, name, handle, url, checked, JSON.stringify(input.strategy === undefined ? old?.strategy ?? {} : strategyOf(input.strategy, old?.strategy)), accounts().length, now());
     if (input.paused !== undefined) run(`UPDATE ${T}accounts SET paused_at=? WHERE user_id=? AND id=?`, input.paused === true ? now() : null, userId, id);
     if (checked !== (old?.checkedAt ?? null) || input.signedInAs !== undefined) run(`UPDATE ${T}accounts SET signed_in_as=?${checked ? ',signed_out_at=NULL' : ''} WHERE user_id=? AND id=?`, checked ? text(input.signedInAs ?? old?.signedInAs ?? '', 'name', 200).trim() : '', userId, id);
-    if (moved) for (const post of rows(`AND account_id=? AND status='approved'`, id)) withdraw(post, 'The account changed.');
+    if (moved) for (const post of rows(`AND account_id=? AND status='approved'`, id)) { run(`UPDATE ${T}posts SET revision=revision+1 WHERE user_id=? AND id=?`, userId, post.id); withdraw(raw(post.id), 'The account changed.'); }
     return account(id);
   }
   /** The platform asked who is there: nothing was sent and the posts wait. */
@@ -171,6 +171,7 @@ export function createPlanner(db, userId, actor = 'owner', home = '') {
     if (!n.title.trim() && !n.body.trim() && !media.length) fail('invalid_input', 'Write a text or add a film.');
     // Only what goes out counts: a note or a source never takes the yes back.
     const goes = ['account_id', 'title', 'body', 'format', 'media_key', 'day', 'time', 'zone'], changed = !old || goes.some(k => (old[k] ?? null) !== (n[k] ?? null));
+    if (old && changed && unsure(old)) fail('look_first', LOOK, 409);
     if (old?.status === 'scheduled' && changed) fail('scheduled', 'It is already scheduled on the platform. Change it there first, then set it back here.', 409);
     const id = old?.id ?? randomUUID(), revision = (old?.revision ?? 0) + (changed ? 1 : 0), status = !old ? 'draft' : changed && ['approved', 'problem'].includes(old.status) ? 'needs_review' : old.status;
     const poster = old && old.media_key === n.media_key ? old.poster : null, keep = changed ? null : old.approved_revision;
@@ -184,18 +185,30 @@ export function createPlanner(db, userId, actor = 'owner', home = '') {
     run(`UPDATE ${T}posts SET removed_at=?,updated_at=? WHERE user_id=? AND id=?`, removed ? now() : null, now(), userId, r.id); log(r, removed ? 'removed' : 'restored');
     return { ok: true };
   }
-  function askReview(id) { const r = raw(id); if (!['draft', 'needs_review', 'problem'].includes(r.status)) fail('wrong_state', 'This post does not need a review now.', 409); run(`UPDATE ${T}posts SET status='needs_review',problem='',problem_kind='',updated_at=? WHERE user_id=? AND id=?`, now(), userId, r.id); log(r, 'review_asked'); return post(id); }
+  function askReview(id) { const r = raw(id); if (unsure(r) && actor !== 'owner') fail('owner_only', LOOK, 403); if (!['draft', 'needs_review', 'problem'].includes(r.status)) fail('wrong_state', 'This post does not need a review now.', 409); run(`UPDATE ${T}posts SET status='needs_review',problem='',problem_kind='',updated_at=? WHERE user_id=? AND id=?`, now(), userId, r.id); log(r, 'review_asked'); return post(id); }
   /** The owner's yes for exactly this text, film, account and time. */
   function approve(id, revision) {
     const r = raw(id);
     if (revision !== r.revision) fail('changed', 'The post changed after you looked at it. Look again.', 409);
     if (!['draft', 'needs_review', 'problem'].includes(r.status)) fail('wrong_state', 'This post is already approved.', 409);
+    if (unsure(r)) fail('look_first', LOOK, 409);
     account(r.account_id);
     if (!r.day || !r.time) fail('no_time', 'Choose a day and a time first.', 409);
     for (const m of parse(r.media, [])) if (describeFile(m.path).sha256 !== m.sha256) fail('file_changed', 'The film changed after it was added. Add it again.', 409);
-    run(`UPDATE ${T}posts SET status='approved',approved_revision=?,approved_at=?,problem='',problem_kind='',reminded_at=NULL,updated_at=? WHERE user_id=? AND id=?`, r.revision, now(), now(), userId, r.id); log(r, 'approved'); return post(id);
+    run(`UPDATE ${T}posts SET status='approved',approved_revision=?,approved_at=?,problem='',problem_kind='',sent_to='',reminded_at=NULL,updated_at=? WHERE user_id=? AND id=?`, r.revision, now(), now(), userId, r.id); log(r, 'approved'); return post(id);
   }
-  function takeBack(id) { const r = raw(id); if (!['approved', 'scheduled', 'problem'].includes(r.status)) fail('wrong_state', 'There is no yes to take back.', 409); withdraw(r, r.status === 'scheduled' ? 'It was scheduled on the platform. Check there too.' : ''); return post(id); }
+/** A post that may be out already: somebody looks at the platform before anything goes there again. */
+  const LOOK = 'It may be on the platform already. The owner looks there first.', unsure = r => r.status === 'problem' && r.problem_kind === 'unsure';
+  /** Where it really went, kept when the account gets another address later. */
+  const target = r => { const a = account(r.account_id), was = parse(r.sent_to || 'null', null); return was ? { ...a, ...was } : a; };
+  const sentTo = a => JSON.stringify({ platform: a.platform, type: a.type, name: a.name, handle: a.handle, url: a.url });
+  /** Taking the yes back here removes nothing over there, so a scheduled post has to be looked at first. */
+  function takeBack(id) {
+    const r = raw(id); if (!['approved', 'scheduled', 'problem'].includes(r.status)) fail('wrong_state', 'There is no yes to take back.', 409);
+    if (r.status === 'scheduled' || unsure(r)) { run(`UPDATE ${T}posts SET status='problem',problem=?,problem_kind='unsure',updated_at=? WHERE user_id=? AND id=?`, 'It was scheduled on the platform. Take it out there first.', now(), userId, r.id); log(r, 'approval_withdrawn', 'It was scheduled on the platform. Check there too.'); }
+    else withdraw(r, '');
+    return post(id);
+  }
   /** The owner moved it on the platform's own page; the planner writes the new time down. */
   function reschedule(input) {
     only(input, ['id', 'day', 'time']); const r = raw(input.id), d = day(input.day), h = time(input.time); if (r.status !== 'scheduled') fail('wrong_state', 'This post is not scheduled on the platform.', 409);
@@ -204,15 +217,20 @@ export function createPlanner(db, userId, actor = 'owner', home = '') {
   /** Everything a person needs to post it by hand. Refused before the yes. */
   function handoff(id) {
     const r = raw(id); if (!['approved', 'scheduled', 'problem'].includes(r.status) || r.approved_revision !== r.revision) fail('not_approved', 'Approve this post first.', 409);
+    if (r.status === 'scheduled') fail('already_scheduled', 'It is already scheduled on the platform.', 409); if (unsure(r)) fail('look_first', LOOK, 409);
     const a = account(r.account_id), p = platform(a.platform); if (a.paused) fail('paused', `${a.name} is paused. Switch it on first.`, 409);
+    if (!a.checkedAt) fail('not_checked', `The owner confirms first who is signed in for ${a.name}.`, 409);
     const f = p.formats[r.format] ?? {};
-    return { post: postOut(r), account: a, platform: { id: p.id, name: p.name, allowsProgram: p.allowsProgram, ruleNote: p.ruleNote, steps: p.steps }, openUrl: p.composeUrl, canCheckLink: canCheck(p.id), canScheduleThere: f.schedule ?? 'unknown', limits: f.limits ?? '', files: parse(r.media, []).map(m => { try { return { name: m.name, path: m.path, ready: describeFile(m.path).sha256 === m.sha256 }; } catch { return { name: m.name, path: m.path, ready: false }; } }), byHand: true, checkFirst: `Post only as ${a.name} ${a.handle}`.trim(), twins: twins(r) };
+    return { post: postOut(r), revision: r.revision, account: a, platform: { id: p.id, name: p.name, allowsProgram: p.allowsProgram, ruleNote: p.ruleNote, steps: p.steps }, openUrl: p.composeUrl, canCheckLink: canCheck(p.id), canScheduleThere: a.type === 'group' && f.schedule === 'yes' ? 'unknown' : f.schedule ?? 'unknown', limits: f.limits ?? '', files: parse(r.media, []).map(m => { try { return { name: m.name, path: m.path, ready: describeFile(m.path).sha256 === m.sha256 }; } catch { return { name: m.name, path: m.path, ready: false }; } }), byHand: true, checkFirst: `Post only as ${a.name} ${a.handle}`.trim(), twins: twins(r) };
   }
   /** What really happened on the platform. "Published" needs the real link. */
   function result(input) {
-    only(input, ['id', 'result', 'link', 'detail']); const r = raw(input.id), a = account(r.account_id), p = platform(a.platform);
+    only(input, ['id', 'result', 'link', 'detail', 'revision']); const r = raw(input.id), a = target(r), p = platform(a.platform);
     if (!['scheduled', 'published', 'problem', 'unsure', 'stopped', 'signed_out'].includes(input.result)) fail('invalid_input', 'Say scheduled, published, problem, unsure, stopped or signed_out.');
     if (input.result === 'signed_out') { signedOut(a.id); log(r, 'signed_out', 'The platform asked who is there. Nothing was sent.'); return post(r.id); }
+    if (input.revision !== r.revision) fail('changed', 'The post changed after it was handed over. Look again.', 409);
+    if (actor !== 'owner' && unsure(r) && !['published', 'unsure'].includes(input.result)) fail('owner_only', LOOK, 403);
+    if (actor !== 'owner' && input.result === 'scheduled' && !String(input.detail ?? '').trim()) fail('invalid_input', 'Say in detail where you saw it in the platform’s own queue, with day and time. If you did not see it, say unsure.');
     if (!older(r, input.result) && r.approved_revision !== r.revision) fail('not_approved', 'Approve this post first.', 409);
     if (r.status === 'published') fail('wrong_state', 'This post is already published.', 409);
     const detail = text(input.detail ?? '', 'detail', 1000);
@@ -221,8 +239,8 @@ export function createPlanner(db, userId, actor = 'owner', home = '') {
       link = postLink(r, p, input.link);
     }
     const said = { unsure: 'Not sure if it went out. Look at the account first.', stopped: detail || 'The platform stopped it. Finish it there.', problem: detail || 'It did not go out.' }, problem = said[input.result] ?? '', status = problem ? 'problem' : input.result;
-    run(`UPDATE ${T}posts SET status=?,link=?,published_at=?,link_check='',link_checked_at=NULL,problem=?,problem_kind=?,updated_at=? WHERE user_id=? AND id=?`, status, link, input.result === 'published' ? now() : null, problem, problem ? input.result : '', now(), userId, r.id);
-    log(r, input.result, link ? `${link} ${detail}`.trim() : detail); return post(r.id);
+    run(`UPDATE ${T}posts SET status=?,link=?,published_at=?,link_check='',link_checked_at=NULL,problem=?,problem_kind=?,sent_to=?,updated_at=? WHERE user_id=? AND id=?`, status, link, input.result === 'published' ? now() : null, problem, problem ? input.result : '', ['scheduled', 'published', 'unsure'].includes(input.result) ? sentTo(a) : r.sent_to, now(), userId, r.id);
+    log(r, input.result, [`${a.name} ${a.handle}`.trim(), r.day && `${r.day} ${r.time} ${r.zone}`, link, detail].filter(Boolean).join(' · ')); return post(r.id);
   }
   // A post copied from the older planner or a backup may already be out: the owner adds its link. Agents cannot.
   const older = (r, what) => actor === 'owner' && r.status === 'problem' && !!r.import_key && r.revision === 1 && what === 'published';
@@ -234,12 +252,13 @@ export function createPlanner(db, userId, actor = 'owner', home = '') {
   }
   /** The owner's "I posted it": look at the link, or take the owner's word after they looked. */
   async function checkLink(input, get) {
-    only(input, ['id', 'link', 'seen']); let r = raw(input.id); const a = account(r.account_id), p = platform(a.platform), out = r.status === 'published';
+    only(input, ['id', 'link', 'seen', 'revision']); let r = raw(input.id); const a = target(r), p = platform(a.platform), out = r.status === 'published';
+    if (!out && input.revision !== r.revision) fail('changed', 'The post changed after it was handed over. Look again.', 409);
     if (!out && !older(r, 'published') && r.approved_revision !== r.revision) fail('not_approved', 'Approve this post first.', 409);
     const link = postLink(r, p, input.link || r.link), look = input.seen === true ? { state: 'seen' } : await lookAtLink(p.id, a, r, link, get);
     if (!['match', 'seen'].includes(look.state)) return { ...look, link, platform: p.name };
     const revision = r.revision; r = raw(r.id); if (r.revision !== revision) fail('changed', 'The post changed after you looked at it. Look again.', 409);
-    if (!out) result({ id: r.id, result: 'published', link });
+    if (!out) result({ id: r.id, result: 'published', link, revision });
     run(`UPDATE ${T}posts SET link=?,link_check=?,link_checked_at=?,updated_at=? WHERE user_id=? AND id=?`, link, look.state === 'match' ? 'platform' : 'you', now(), now(), userId, r.id); log(r, 'link_checked', look.state === 'match' ? `${p.name} answered` : 'The owner looked');
     return { ...look, link, platform: p.name, post: post(r.id) };
   }

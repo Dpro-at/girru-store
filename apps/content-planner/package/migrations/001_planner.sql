@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS app_content_planner__posts (
   format TEXT NOT NULL DEFAULT 'text', media TEXT NOT NULL DEFAULT '[]', media_key TEXT NOT NULL DEFAULT '', day TEXT, time TEXT, zone TEXT NOT NULL DEFAULT 'UTC',
   status TEXT NOT NULL DEFAULT 'draft', revision INTEGER NOT NULL DEFAULT 1, approved_revision INTEGER, approved_at TEXT,
   link TEXT, published_at TEXT, link_check TEXT NOT NULL DEFAULT '', link_checked_at TEXT, problem TEXT NOT NULL DEFAULT '', problem_kind TEXT NOT NULL DEFAULT '', topic TEXT NOT NULL DEFAULT '', note TEXT NOT NULL DEFAULT '', source TEXT NOT NULL DEFAULT '',
-  poster TEXT, tidied_at TEXT, reminded_at TEXT, import_key TEXT, removed_at TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL
+  sent_to TEXT NOT NULL DEFAULT '', poster TEXT, tidied_at TEXT, reminded_at TEXT, import_key TEXT, removed_at TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL
 );
 CREATE TABLE IF NOT EXISTS app_content_planner__events (
   id TEXT PRIMARY KEY, user_id TEXT NOT NULL, post_id TEXT NOT NULL, revision INTEGER NOT NULL, actor TEXT NOT NULL, action TEXT NOT NULL,
