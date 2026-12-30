@@ -298,13 +298,18 @@
           },
           {
             "path": "index.js",
-            "sha256": "cbb16627c81bf2700d3f0cb3596dc44b9dcb8ed45887d7d7040f3b3fbc360968",
-            "size": 858
+            "sha256": "ae50fd7d2f11dd0d0c36e4ad3f47c7ff866b9ce33a58a7338852e3fe0b52f97d",
+            "size": 1101
           },
           {
             "path": "migrations/001_planner.sql",
             "sha256": "6c6f05d49bbe3fd02d54233eae0c41898a400fe63dfc1b45b811f258b298eab8",
             "size": 3109
+          },
+          {
+            "path": "migrations/002_told.sql",
+            "sha256": "1de869f16a4d68edebf4d555cde28d7120a033879a52c787f34f146e1408056a",
+            "size": 245
           },
           {
             "path": "package.json",
@@ -332,14 +337,19 @@
             "size": 4403
           },
           {
+            "path": "src/news.js",
+            "sha256": "3f6acf4f8d56fc19735fedd3676968d8915b21298f0aba5095cf0396cd539223",
+            "size": 7629
+          },
+          {
             "path": "src/own-files.js",
             "sha256": "20cf52143da0e64f39006cf0397239aeb7f38498139ba4693e3b5e8e447f81df",
             "size": 5241
           },
           {
             "path": "src/planner.js",
-            "sha256": "16f9d75d323af054543025f6e8134a4d0306d0ed2334bce6725807640562b9ef",
-            "size": 47279
+            "sha256": "5af8794591393ea4c0e6ac0dce398e77551c58cf3072a4bf677d351e0bb24afb",
+            "size": 48006
           },
           {
             "path": "src/platforms.js",
@@ -347,22 +357,17 @@
             "size": 4444
           },
           {
-            "path": "src/reminders.js",
-            "sha256": "e08881c87761318ee8715a30aca9fbb0465486cfd837453aec69caf72d519bae",
-            "size": 984
-          },
-          {
             "path": "src/routes.js",
-            "sha256": "9b35095ec012b22696d4389d2bd4d1c22bed17f210517ca6419c6549ff59f4b2",
-            "size": 4882
+            "sha256": "882083a5288e8f9478c6ab9ea362feeef2653a37933f09264255348363a9d027",
+            "size": 4923
           },
           {
             "path": "src/tools.js",
-            "sha256": "d75f0cd1f00f4e470829eb4ba554eaeb87139b26e92d167cb0fcfb9ab7557a3e",
-            "size": 8819
+            "sha256": "9701784189e8b50168a6713242a868581d18e14862314b525bf77746a6f51899",
+            "size": 10410
           }
         ],
-        "sha256": "cd61c163d6271af8b8d2d4ea8290629e7dc070392a0913f637021623fd07d500"
+        "sha256": "cfed424fbfed8ffd39862e4d09a5c29724566188eb8bbad7f8bcff83f03df76d"
       }
     },
     {

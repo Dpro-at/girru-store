@@ -28,6 +28,8 @@ const localDay = (timeZone, plus = 0) => new Intl.DateTimeFormat('en-CA', { time
 const HOSTS = { youtube: ['youtube.com', 'youtu.be'], x: ['x.com', 'twitter.com'] };
 const STRATEGY = { about: 4000, topics: 2000, language: 100, tone: 500, daily: 60, times: 300, hashtags: 1000, rules: 4000, lesson: 4000 };
 
+/** The post the owner has open in a chat card: "this" in their next message. Kept in memory only. */
+const ON_SCREEN = new Map(), LOOKS_FOR = 30 * 60_000;
 export function createPlanner(db, userId, actor = 'owner', home = '') {
   if (typeof userId !== 'string' || !userId) fail('forbidden', 'Sign in first.', 401);
   const all = (sql, ...p) => db.prepare(sql).all(...p), one = (sql, ...p) => db.prepare(sql).get(...p), run = (sql, ...p) => db.prepare(sql).run(...p);
@@ -124,7 +126,7 @@ export function createPlanner(db, userId, actor = 'owner', home = '') {
   // --- posts
   const rows = (where, ...p) => all(`SELECT * FROM ${T}posts WHERE user_id=? AND removed_at IS NULL ${where}`, userId, ...p);
   const raw = id => one(`SELECT * FROM ${T}posts WHERE user_id=? AND id=? AND removed_at IS NULL`, userId, String(id)) ?? fail('not_found', 'This post is not there any more.', 404);
-  const postOut = r => ({ id: r.id, account: r.account_id, title: r.title, body: r.body, format: r.format, media: parse(r.media, []).map(m => ({ name: m.name, type: m.type, size: m.size, path: m.path, seconds: m.seconds ?? null, own: isOwn(home, userId, m.path), tidied: m.tidied === true })), day: r.day, time: r.time, zone: r.zone, status: r.status, revision: r.revision, approvedAt: r.approved_at, link: r.link, publishedAt: r.published_at, problem: r.problem, problemKind: r.problem_kind, linkCheck: r.link_check, linkCheckedAt: r.link_checked_at, tidiedAt: r.tidied_at, topic: r.topic, note: r.note, source: r.source, hasPoster: !!r.poster });
+  const postOut = r => ({ id: r.id, account: r.account_id, title: r.title, body: r.body, format: r.format, media: parse(r.media, []).map(m => ({ name: m.name, type: m.type, size: m.size, path: m.path, seconds: m.seconds ?? null, own: isOwn(home, userId, m.path), tidied: m.tidied === true, ...(m.sha256 ? { sha256: m.sha256 } : {}) })), day: r.day, time: r.time, zone: r.zone, status: r.status, revision: r.revision, approvedAt: r.approved_at, link: r.link, publishedAt: r.published_at, problem: r.problem, problemKind: r.problem_kind, linkCheck: r.link_check, linkCheckedAt: r.link_checked_at, tidiedAt: r.tidied_at, topic: r.topic, note: r.note, source: r.source, hasPoster: !!r.poster });
   const post = id => postOut(raw(id));
   const withdraw = (r, why) => { run(`UPDATE ${T}posts SET status='needs_review',approved_revision=NULL,approved_at=NULL,updated_at=? WHERE user_id=? AND id=?`, now(), userId, r.id); log(r, 'approval_withdrawn', why); };
   /** The same film or text on the same account. Told quietly; the owner decides. */
@@ -177,7 +179,7 @@ export function createPlanner(db, userId, actor = 'owner', home = '') {
     const poster = old && old.media_key === n.media_key ? old.poster : null, keep = changed ? null : old.approved_revision;
     if (old) run(`UPDATE ${T}posts SET account_id=?,title=?,body=?,format=?,media=?,media_key=?,day=?,time=?,zone=?,topic=?,note=?,source=?,revision=?,status=?,approved_revision=?,approved_at=?,problem=?,problem_kind=?,poster=?,reminded_at=?,updated_at=? WHERE user_id=? AND id=?`, n.account_id, n.title, n.body, n.format, n.media, n.media_key, n.day, n.time, n.zone, n.topic, n.note, n.source, revision, status, keep, keep ? old.approved_at : null, changed ? '' : old.problem, changed ? '' : old.problem_kind, poster, changed ? null : old.reminded_at, now(), userId, id);
     else run(`INSERT INTO ${T}posts (id,user_id,account_id,title,body,format,media,media_key,day,time,zone,topic,note,source,revision,status,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`, id, userId, n.account_id, n.title, n.body, n.format, n.media, n.media_key, n.day, n.time, n.zone, n.topic, n.note, n.source, revision, status, now(), now());
-    const r = raw(id); if (changed) log(r, old ? 'changed' : 'created', old?.status === 'approved' ? 'The yes was taken back.' : '');
+    const r = raw(id); if (changed) log(r, old ? 'changed' : 'created', [old?.status === 'approved' ? 'The yes was taken back.' : '', old?.day && old.time && (old.day !== r.day || old.time !== r.time) ? `Time before: ${old.day} ${old.time}` : ''].filter(Boolean).join(' '));
     return { post: postOut(r), twins: twins(r) };
   }
   function removePost(id, removed = true) {
@@ -386,6 +388,8 @@ export function createPlanner(db, userId, actor = 'owner', home = '') {
     }
     return out;
   }
+  const look = id => { ON_SCREEN.set(userId, { id: raw(id).id, at: Date.now() }); return { ok: true }; };
+  const onScreen = () => { const s = ON_SCREEN.get(userId); if (!s || Date.now() - s.at > LOOKS_FOR) return null; const r = one(`SELECT id,title,revision FROM ${T}posts WHERE user_id=? AND id=? AND removed_at IS NULL`, userId, s.id); return r ? { ...r } : null; };
   const reminded = id => run(`UPDATE ${T}posts SET reminded_at=? WHERE user_id=? AND id=?`, now(), userId, String(id));
-  return { platforms, savePlatform, removePlatform, gonePlatforms, signedOut, twinsOf, reschedule, checkLink, tidyLook, tidy, backup, restore, restoreLook, importLook, due, reminded, accounts, account, saveAccount, removeAccount, calendar, post, savePost, removePost, askReview, approve, takeBack, handoff, result, history, needsYou, freeSlots, notes, saveNote, removeNote, settings, saveSettings, setPoster, posters, mediaItem, importPostStudio };
+  return { look, onScreen, platforms, savePlatform, removePlatform, gonePlatforms, signedOut, twinsOf, reschedule, checkLink, tidyLook, tidy, backup, restore, restoreLook, importLook, due, reminded, accounts, account, saveAccount, removeAccount, calendar, post, savePost, removePost, askReview, approve, takeBack, handoff, result, history, needsYou, freeSlots, notes, saveNote, removeNote, settings, saveSettings, setPoster, posters, mediaItem, importPostStudio };
 }

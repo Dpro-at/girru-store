@@ -19,6 +19,7 @@ export function registerPlannerRoutes(scope, db, home) {
   const daily = (p, user) => { const d = new Date().toISOString().slice(0, 10); if (tidied.get(user) === d) return; tidied.set(user, d); try { p.tidy(); } catch { /* tomorrow again */ } };
   scope.get('/state', answer((p, _b, user) => (daily(p, user), { platforms: p.platforms(), gonePlatforms: p.gonePlatforms(), accounts: p.accounts(), settings: p.settings(), notes: p.notes(), needs: p.needsYou().count, importReady: fs.existsSync(postStudioFile()) })));
   post('/post', (p, b) => ({ post: p.post(b.id) }));
+  post('/look', (p, b) => p.look(b.id));
   post('/twins', (p, b) => p.twinsOf(b));
   post('/check-link', (p, b) => p.checkLink(b));
   post('/reschedule', (p, b) => ({ post: p.reschedule(b) }));
