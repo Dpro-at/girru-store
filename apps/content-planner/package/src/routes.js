@@ -4,6 +4,7 @@ import path from 'node:path';
 import fs from 'node:fs';
 import { createPlanner, PlannerError } from './planner.js';
 import { readChunk } from './media.js';
+import { plannerTools } from './tools.js';
 import { startUpload, addPart, endFilm, readBackup, dropUpload } from './own-files.js';
 export const postStudioFile = () => path.join(os.homedir(), 'Library', 'Application Support', 'Post Studio', 'State.json');
 const tidied = new Map();
@@ -53,6 +54,13 @@ export function registerPlannerRoutes(scope, db, home) {
   post('/backup', (p, b) => p.backup(b));
   post('/restore-look', (p, b, user) => p.restoreLook(readBackup(user, b.id)));
   post('/restore', (p, b, user) => { const r = p.restore(readBackup(user, b.id)); dropUpload(user, b.id); return r; });
+  // Coding apps on this computer (Claude Code, Codex) reach the agents' tools here, as an agent and never as the owner.
+  const tools = new Map(plannerTools(home, db).map(t => [t.name, t]));
+  post('/tool', async (_p, b, user) => {
+    const tool = typeof b.tool === 'string' ? tools.get(b.tool) : undefined; if (!tool) throw new PlannerError('not_found', 'The planner has no such tool.', 404);
+    const r = await tool.execute(b.args, { userId: user, accessOwnerId: user, agentId: 'coding-app' }), text = r.content[0].text;
+    return r.is_error ? { ok: false, code: r.error, message: text.replace(`${r.error}: `, '') } : { ok: true, result: JSON.parse(text) };
+  }, { bodyLimit: 1024 * 1024 });
   // Only this one file of the older planner is read; the page never names a file here.
   post('/import-look', p => p.importLook(postStudioFile()));
   post('/import', (p, b) => p.importPostStudio(postStudioFile(), b.zone));

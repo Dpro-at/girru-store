@@ -353,8 +353,8 @@
           },
           {
             "path": "src/routes.js",
-            "sha256": "d6ca4df674a87f72dea69dde75380769da762659e8448ad04bb1d9a5c27eb604",
-            "size": 4141
+            "sha256": "9b35095ec012b22696d4389d2bd4d1c22bed17f210517ca6419c6549ff59f4b2",
+            "size": 4882
           },
           {
             "path": "src/tools.js",
@@ -362,7 +362,7 @@
             "size": 8819
           }
         ],
-        "sha256": "3b081b4883de7f85c96bfc3ad5fd8b8ee1b3488ba6d476fb73e6ade20fac0f82"
+        "sha256": "cd61c163d6271af8b8d2d4ea8290629e7dc070392a0913f637021623fd07d500"
       }
     },
     {

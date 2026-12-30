@@ -47,6 +47,11 @@ const send=(home,user,kind,name,bytes)=>{const u=own.startUpload(home,user,{kind
 const setup=()=>{process.env.AGENT_PLAYER_DATA_DIR=fs.mkdtempSync(path.join(dir,'.data-'));const home=own.plannerHome(),db=mk(),p=createPlanner(db,'u1','owner',home);return {home,db,p};};
 const movie=n=>Buffer.concat([Buffer.from([0,0,0,24]),Buffer.from('ftypisom'),Buffer.alloc(1.5e6,n)]);
 const oembed=(status,body)=>async()=>new Response(typeof body==='string'?body:JSON.stringify(body),{status});
+test('coding apps come in as an agent, never as the owner',async()=>{const {home,db,p}=setup(),{registerPlannerRoutes}=await import(P+'/src/routes.js'),routes=new Map();registerPlannerRoutes({get(){},post(n,_o,f){routes.set(n,f);}},()=>db,home);
+ const go=(tool,args,user='u1')=>new Promise(done=>{const reply={code(c){this.c=c;return this;},send(b){done({status:this.c,...b});}};routes.get('/tool')({authUserId:user,body:{tool,args}},reply).then(b=>b!==undefined&&b!==reply&&done(b));});
+ const {account}=(await go('planner_save_account',{platform:'x',name:'Me',handle:'@me'})).result,{post}=(await go('planner_save_post',{account:account.id,body:'hello',day:'2027-01-01',time:'09:00'})).result;assert.equal((await go('planner_history',{id:post.id})).result.events[0].actor,'agent:coding-app');
+ const no=await go('planner_handoff',{id:post.id});assert.deepEqual([no.ok,no.code],[false,'not_approved']);assert.ok(!no.message.startsWith('not_approved'));assert.equal((await go('planner_save_account',{id:account.id,checked:true})).code,'owner_only');
+ for(const t of ['planner_approve','approve','constructor',5,undefined])assert.equal((await go(t,{})).status,404);assert.equal((await go('planner_overview',{},'')).status,401);assert.equal(p.calendar().posts.length,1);});
 test('several filters at once, with quiet counts',()=>{const {p}=setup(),y=p.saveAccount({platform:'youtube',name:'Y',handle:'@y'}),x=p.saveAccount({platform:'x',name:'X',handle:'@x'});
  for(const [a,format] of [[y,'text'],[y,'link'],[x,'text']])p.savePost({account:a.id,body:'b '+a.name+format,format,day:'2027-03-02',time:'09:00'});
  const c=p.calendar({account:x.id,format:['text','link'],counts:true});assert.equal(c.posts.length,1);assert.deepEqual(c.counts,{[y.id]:2,[x.id]:1});
