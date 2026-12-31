@@ -20,6 +20,7 @@
       "title": "New in the store",
       "items": [
         "agentschat",
+        "flatkey",
         "anubis-router",
         "martllm",
         "magic-hour",
@@ -29,8 +30,7 @@
         "seo-agent",
         "agent-connect",
         "browser",
-        "seo",
-        "waf-security"
+        "seo"
       ]
     }
   ],
@@ -897,6 +897,59 @@
         "model": "usage",
         "billedBy": "provider"
       }
+    },
+    {
+      "id": "flatkey",
+      "kind": "mcp",
+      "source": "girru",
+      "name": "Flatkey",
+      "summary": "Make pictures and videos from your agents with Nano Banana 3, GPT Image, Seedream, Seedance, Kling and Wan.",
+      "description": "Flatkey is an AI infrastructure platform for picture, video and text models. This item gives your agents its picture and video tools through one remote MCP server. An agent can make a picture from text, change a picture or follow up to 5 reference pictures; make a video from text, from a first and last frame, or from reference pictures and clips; fetch a picture or a video that takes longer than one call; list the models; and read your balance. Picture models include Nano Banana 3, GPT Image and Seedream. Video models include Seedance, Kling, Wan, HappyWan, MiniMax H3 and Magi, most of them for clips of 4 to 15 seconds and some for up to 30 or 45. Add it in MCP connections as a web address: https://console.flatkey.ai/mcp (streamable HTTP), with the header Authorization: Bearer <your Flatkey API key> (create a key at https://console.flatkey.ai/keys, where you can also give it a spending limit). The connection starts switched off, and you choose which agents may use which tools. Girru waits 30 seconds for a tool, so tell your agents two things. For a picture: set wait_seconds to 20, and if the answer says processing, fetch the picture with get_image and the task id. For a video: set wait_seconds to 0 and fetch the clip later with get_video. You pay for a picture or clip once, however often an agent asks for it. Results come back as links, and picture links expire, so save what you want to keep. Pictures and clips an agent works from need a public https link. Listing it in the Store is free, using it is not: every picture and clip is billed pay-as-you-go to your own prepaid Flatkey balance, and a failed video is refunded. Listing models, reading the balance and checking on a picture or video cost nothing. There is no subscription. Prices: https://flatkey.ai/models. Girru takes no part in billing. What an agent sends goes to Flatkey and from there to the service that runs the model. Docs: https://docs.flatkey.ai/guides/flatkey-mcp",
+      "icon": null,
+      "maker": "Flatkey",
+      "verified": true,
+      "version": "1.0.0",
+      "updated": "2026-12-30",
+      "category": "marketing",
+      "permissions": [
+        "Connects only to Flatkey at console.flatkey.ai, with your own Flatkey API key",
+        "Sends the prompts, settings and picture and video links an agent passes to a tool, so the tool can run",
+        "Pictures and videos are billed to your own Flatkey balance",
+        "Reads your Flatkey balance and the list of models your key can use",
+        "Gives no tools to an agent until you grant them in Girru"
+      ],
+      "worksWith": [
+        "Flatkey"
+      ],
+      "languages": [
+        "English"
+      ],
+      "pricing": {
+        "model": "usage",
+        "billedBy": "provider"
+      },
+      "iconImage": {
+        "path": "mcp/flatkey/media/icon.png",
+        "sha256": "74a591464b6b74115464420fa465f981638a367f8791c1b82e62aee85ce1b137",
+        "size": 76983,
+        "type": "image/png"
+      },
+      "images": [
+        {
+          "path": "mcp/flatkey/media/cover.jpg",
+          "sha256": "3d26f93b06d00bf626f994b09075a71c66966ca7177efe301526bdac5b40ebc4",
+          "size": 181124,
+          "type": "image/jpeg",
+          "alt": "Flatkey, pictures and videos from your agents. Three pictures of a black water bottle made with Flatkey: on rocks in a misty forest, on a wet stone in morning light, and on the same stone in the rain."
+        },
+        {
+          "path": "mcp/flatkey/media/bottle.webp",
+          "sha256": "8be915728990574e156565dd855987dea1292beab391779e5d2fe7729cf5fc59",
+          "size": 607080,
+          "type": "image/webp",
+          "alt": "A 5-second clip made with Flatkey: a black water bottle stands on a wet stone and the camera moves slowly closer."
+        }
+      ]
     },
     {
       "id": "health-vietnam",
