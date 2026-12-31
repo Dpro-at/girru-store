@@ -50,8 +50,8 @@
   "iconImage": "media/icon.gif",
   "images": [
     {
-      "src": "media/cover.jpg",
-      "alt": "GenVR World SDK cover with illustrated voxel, stylized 3D and realistic environments, by Dpro."
+      "src": "media/cover-v2.webp",
+      "alt": "A teal tree and pool inside a white cube."
     },
     {
       "src": "media/studio-voxel.jpg",

@@ -29,18 +29,18 @@
       },
       "images": [
         {
-          "path": "setups/clinic/media/cover-v1.jpg",
-          "sha256": "bc3da44444a823db72f4141614ae12d010e57db3f0ed26bebe1b91cbfad04e54",
-          "size": 92704,
-          "type": "image/jpeg",
-          "alt": "Pink clinic reception desk with a booked calendar, heart, bell and plants"
+          "path": "setups/clinic/media/cover-v2.webp",
+          "sha256": "e15785c1c81ab871b24364656f7d4a53b6821ce98c9e4bd4fcdeb64d2f507407",
+          "size": 38052,
+          "type": "image/webp",
+          "alt": "A clinic reception desk with a heart, a bell and an appointment calendar."
         },
         {
-          "path": "setups/clinic/media/banner-v1.jpg",
-          "sha256": "84a52492f628f8454b585e2914bba26948f98a0e140147cfa1849b241937a0b0",
-          "size": 70963,
-          "type": "image/jpeg",
-          "alt": "Wide pink scene with a clinic calendar, heart, bell and plants"
+          "path": "setups/clinic/media/banner-v2.webp",
+          "sha256": "e96ba41eec54d1615875c529281a58c7eef8e609b308d1b9bb15b488e7325685",
+          "size": 32868,
+          "type": "image/webp",
+          "alt": "A clinic reception desk with a heart, a bell and an appointment calendar."
         }
       ],
       "setup": {
@@ -169,18 +169,18 @@
       },
       "images": [
         {
-          "path": "setups/marketing-agency/media/cover-v1.jpg",
-          "sha256": "5979d80c3c962bc37732f176bf7a6c109d2d415a542032410695483de6f96d4f",
-          "size": 96190,
-          "type": "image/jpeg",
-          "alt": "Violet creative studio with a content calendar, post cards and a megaphone"
+          "path": "setups/marketing-agency/media/cover-v2.webp",
+          "sha256": "11f8be3dcbf8606556554f3f204cde5e503d8855b9890b7e3e1c75269b4fb153",
+          "size": 56396,
+          "type": "image/webp",
+          "alt": "A desk with a content calendar, pictures, a megaphone and a paper plane."
         },
         {
-          "path": "setups/marketing-agency/media/banner-v1.jpg",
-          "sha256": "5d26cac216e1b87f0e15cfe5a2989531c7c805cecc2d2c81e9ffce93a0198e99",
-          "size": 74255,
-          "type": "image/jpeg",
-          "alt": "Wide violet scene with a calendar, post cards and a megaphone"
+          "path": "setups/marketing-agency/media/banner-v2.webp",
+          "sha256": "36200583cfce48d89b54ce163687a672575c9f89eee64c7c6f7a4d13d7595f79",
+          "size": 32478,
+          "type": "image/webp",
+          "alt": "A desk with a content calendar, pictures, a megaphone and a paper plane."
         }
       ],
       "setup": {
@@ -330,18 +330,18 @@
       },
       "images": [
         {
-          "path": "setups/tech-support/media/cover-v1.jpg",
-          "sha256": "98d6e94d274ef72b8acd057c6af0a7decd00d84edff49a01aff80b3e91c540b1",
-          "size": 89371,
-          "type": "image/jpeg",
-          "alt": "Teal help desk with a headset, chat bubbles and ticket cards"
+          "path": "setups/tech-support/media/cover-v2.webp",
+          "sha256": "6a27f17d3534c94d9d89dd529499172ad09b39ce2006eb6c949244756d835084",
+          "size": 35790,
+          "type": "image/webp",
+          "alt": "A support desk with a headset, a laptop and stacks of tickets."
         },
         {
-          "path": "setups/tech-support/media/banner-v1.jpg",
-          "sha256": "9c70f253f382a46f28c91cbc92ea7c1defec4e0d8edcec6cbf468fecf1cb6b61",
-          "size": 69302,
-          "type": "image/jpeg",
-          "alt": "Wide teal scene with a headset, chat bubbles and ticket cards"
+          "path": "setups/tech-support/media/banner-v2.webp",
+          "sha256": "9c65d07b590a8d820d500b8654c5789e0be2af169fad2d9a0004d182d31f210d",
+          "size": 22828,
+          "type": "image/webp",
+          "alt": "A support desk with a headset, a laptop and stacks of tickets."
         }
       ],
       "setup": {

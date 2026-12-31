@@ -92,11 +92,11 @@
       },
       "images": [
         {
-          "path": "apps/agent-connect/media/cover-v1.jpg",
-          "sha256": "23772191d6eaea41568cfaf66f1089aca1d8e824706fc13348da6bf63ea624a3",
-          "size": 132206,
-          "type": "image/jpeg",
-          "alt": "A golden Girru mascot coordinating messaging services with purple teammates."
+          "path": "apps/agent-connect/media/cover-v2.webp",
+          "sha256": "b31a5568f2b488d4fab2836b448dfe70378d0283613e1e730f75dadade541cfd",
+          "size": 25478,
+          "type": "image/webp",
+          "alt": "A translucent green chat bubble overlapping a white one."
         },
         {
           "path": "apps/agent-connect/media/screenshot-workspace-v1.png",
@@ -161,11 +161,11 @@
       },
       "images": [
         {
-          "path": "apps/browser/media/cover-v1.jpg",
-          "sha256": "9261735461cd081eb80a8799364c68f2ea5e6acf6f5b732fe46a390bb24a469f",
-          "size": 128143,
-          "type": "image/jpeg",
-          "alt": "Girru mascots researching with a sculptural purple browser window."
+          "path": "apps/browser/media/cover-v2.webp",
+          "sha256": "b6eb601fcb4c6a8d6ed28c90bf5f9f217e9e41ae521f73e82fae0c28608ea240",
+          "size": 63796,
+          "type": "image/webp",
+          "alt": "A blue globe in a white window frame."
         },
         {
           "path": "apps/browser/media/screenshot-new-tab-v2.png",
@@ -228,11 +228,11 @@
       },
       "images": [
         {
-          "path": "apps/code/media/cover-v1.jpg",
-          "sha256": "97633e3a895d5bc69951f8777e79989f4bf217fc1d4dcee6f52a6354644ed4aa",
-          "size": 129570,
-          "type": "image/jpeg",
-          "alt": "Girru mascots collaborating around a sculptural purple code editor."
+          "path": "apps/code/media/cover-v2.webp",
+          "sha256": "4a25561195d86005e9a7e8dba3f8962321b7c9d5323cde8b98e4f33f05d79454",
+          "size": 31326,
+          "type": "image/webp",
+          "alt": "White braces around an indigo cursor."
         },
         {
           "path": "apps/code/media/screenshot-editor-v1.png",
@@ -302,11 +302,11 @@
       },
       "images": [
         {
-          "path": "apps/genvr/media/cover.jpg",
-          "sha256": "2ee4d3d4bc3967602d8c13677d1f6ed11699ae7980317c81f1a248579a5e7011",
-          "size": 351240,
-          "type": "image/jpeg",
-          "alt": "GenVR World SDK cover with illustrated voxel, stylized 3D and realistic environments, by Dpro."
+          "path": "apps/genvr/media/cover-v2.webp",
+          "sha256": "c131f156d30e70917578b58d40eecf5d175301a768ea3beb3a1557168d1d43af",
+          "size": 25578,
+          "type": "image/webp",
+          "alt": "A teal tree and pool inside a white cube."
         },
         {
           "path": "apps/genvr/media/studio-voxel.jpg",
@@ -509,11 +509,11 @@
       },
       "images": [
         {
-          "path": "apps/seo/media/cover-v1.jpg",
-          "sha256": "9d3cdfd46f3abcd78741e419e9b411e7596bc32228bd1c79aa52cdeba739f35a",
-          "size": 134676,
-          "type": "image/jpeg",
-          "alt": "Girru mascots planning content around a calendar and campaign desk."
+          "path": "apps/seo/media/cover-v2.webp",
+          "sha256": "c5ea3130d6cf86d985144bed8e98186a45910780f0f947602f0718c09859e76f",
+          "size": 25686,
+          "type": "image/webp",
+          "alt": "Three rising bars with a pink top bar and a silver curve."
         },
         {
           "path": "apps/seo/media/screenshot-workspace-v1.png",
@@ -549,11 +549,11 @@
       },
       "images": [
         {
-          "path": "apps/terminal/media/cover-v1.jpg",
-          "sha256": "40861137f18be0aebbe4480d71e814d2e6c8a7bfa26a8e4715b6637ec054c286",
-          "size": 90432,
-          "type": "image/jpeg",
-          "alt": "A golden and purple Girru mascot beside a sculptural command prompt."
+          "path": "apps/terminal/media/cover-v2.webp",
+          "sha256": "34383cd48468d91af30169d509d0646c6c878b0d7ca0710a7ecbd52c930c8ff9",
+          "size": 23854,
+          "type": "image/webp",
+          "alt": "A graphite terminal with a prompt sign and a white cursor."
         },
         {
           "path": "apps/terminal/media/screenshot-workspace-v1.png",
@@ -789,11 +789,11 @@
       },
       "images": [
         {
-          "path": "apps/waf-security/media/cover-v1.jpg",
-          "sha256": "12db09b2b7f184ae706e6a28cdc7263ec7224aa60394bdaeb390b74d395e69b8",
-          "size": 123360,
-          "type": "image/jpeg",
-          "alt": "Girru mascots inspecting a purple shield and monitoring panel."
+          "path": "apps/waf-security/media/cover-v2.webp",
+          "sha256": "1acfd7df0d32120244654535d3c6fe8d782a364ae840ba076f8a5b4a3e12e3ee",
+          "size": 20498,
+          "type": "image/webp",
+          "alt": "An emerald shield layered over mint and white."
         },
         {
           "path": "apps/waf-security/media/screenshot-workspace-v1.png",
