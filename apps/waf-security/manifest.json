@@ -24,7 +24,7 @@
   "pricing": {
     "model": "free"
   },
-  "hidden": false,
+  "hidden": true,
   "images": [
     {
       "src": "media/cover-v2.webp",
