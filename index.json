@@ -368,7 +368,16 @@
           }
         ],
         "sha256": "6c5dce4a71623fa3c0aa7fdcc2de211e012144fee02b7e40fd7343041b9544b7"
-      }
+      },
+      "images": [
+        {
+          "path": "apps/content-planner/media/cover-v1.webp",
+          "sha256": "5d1a28d7cee857588a89302f8dff6873c3ceab989ae77881e326bdd2f41bb5e5",
+          "size": 23794,
+          "type": "image/webp",
+          "alt": "A white desk calendar with a coral play key."
+        }
+      ]
     },
     {
       "id": "genvr",

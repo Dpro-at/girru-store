@@ -25,5 +25,11 @@
   ],
   "pricing": {
     "model": "free"
-  }
+  },
+  "images": [
+    {
+      "src": "media/cover-v1.webp",
+      "alt": "A white desk calendar with a coral play key."
+    }
+  ]
 }
