@@ -24,12 +24,12 @@
   },
   "images": [
     {
-      "src": "media/cover-v1.jpg",
-      "alt": "Violet creative studio with a content calendar, post cards and a megaphone"
+      "src": "media/cover-v2.webp",
+      "alt": "A desk with a content calendar, pictures, a megaphone and a paper plane."
     },
     {
-      "src": "media/banner-v1.jpg",
-      "alt": "Wide violet scene with a calendar, post cards and a megaphone"
+      "src": "media/banner-v2.webp",
+      "alt": "A desk with a content calendar, pictures, a megaphone and a paper plane."
     }
   ],
   "setup": {

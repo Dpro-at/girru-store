@@ -24,12 +24,12 @@
   },
   "images": [
     {
-      "src": "media/cover-v1.jpg",
-      "alt": "Pink clinic reception desk with a booked calendar, heart, bell and plants"
+      "src": "media/cover-v2.webp",
+      "alt": "A clinic reception desk with a heart, a bell and an appointment calendar."
     },
     {
-      "src": "media/banner-v1.jpg",
-      "alt": "Wide pink scene with a clinic calendar, heart, bell and plants"
+      "src": "media/banner-v2.webp",
+      "alt": "A clinic reception desk with a heart, a bell and an appointment calendar."
     }
   ],
   "setup": {
