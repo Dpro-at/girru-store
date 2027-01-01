@@ -289,8 +289,8 @@
           },
           {
             "path": "client.css",
-            "sha256": "fe8d663cc213e9c0419f726f5b018425cdd8ef10ba278497d77c5fbddc6ac906",
-            "size": 19373
+            "sha256": "e9c76b454aff5fc2395c7e71593f67ddaf5bc7176fca2c58da616c1a340b9043",
+            "size": 19432
           },
           {
             "path": "client.js",
@@ -368,7 +368,7 @@
             "size": 10410
           }
         ],
-        "sha256": "3a8dbf68f5d4a63e2eef4c7f1f4d3ce8ec1eac7efbed4bc131e1a7706a798852"
+        "sha256": "6032971bdeb9507091d7c95ce22e8a061a707ca33302522268b55da04b80f528"
       },
       "images": [
         {
