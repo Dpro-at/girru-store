@@ -336,48 +336,6 @@ export function createPlanner(db, userId, actor = 'owner', home = '') {
   const posters = ids => { if (!Array.isArray(ids) || ids.length > 60) fail('invalid_input', 'Too many pictures.'); return Object.fromEntries(ids.map(id => [id, one(`SELECT poster FROM ${T}posts WHERE user_id=? AND id=?`, userId, String(id))?.poster ?? null])); };
   const mediaItem = (id, index = 0) => parse(raw(id).media, [])[index] ?? fail('not_found', 'This post has no such file.', 404);
 
-  /** Copies the posts of the older Post Studio file. Reads only; a second run adds only what is new. */
-  function readPostStudio(file) {
-    let st; try { st = fs.statSync(file); } catch { fail('not_found', 'No Post Studio data on this computer.', 404); }
-    if (!st.isFile() || st.size > 50e6) fail('invalid_input', 'This file cannot be read.');
-    const data = parse(fs.readFileSync(file, 'utf8'), null); if (!isObject(data) || !Array.isArray(data.posts)) fail('invalid_input', 'This is not a Post Studio file.');
-    return data;
-  }
-  /** Only a look: how much would come in. Nothing is written. */
-  function importLook(file) {
-    const data = readPostStudio(file), known = (table, key) => !!one(`SELECT id FROM ${T}${table} WHERE user_id=? AND import_key=?`, userId, key), list = (v, body) => (Array.isArray(v) ? v : []).filter(n => typeof n?.id === 'string' && body(n) && !known('notes', `post-studio:${n.id}`)).length;
-    const posts = data.posts.filter(p => typeof p?.id === 'string'), fresh = posts.filter(p => !known('posts', `post-studio:${p.id.slice(0, 300)}`)).length;
-    return { posts: fresh, known: posts.length - fresh, notes: list(data.notes, n => typeof n.note === 'string' && n.note), ideas: list(data.trends, n => n.tag || n.angle), zone: settings().zone };
-  }
-  function importPostStudio(file, chosen) {
-    const data = readPostStudio(file), z = chosen === undefined ? settings().zone : zone(chosen);
-    const folder = file.replace(/[^/\\]+$/, 'Attachments/'), names = { YouTube: 'youtube', X: 'x', Instagram: 'instagram', Facebook: 'facebook', LinkedIn: 'linkedin', TikTok: 'tiktok' };
-    platforms(); let added = 0, known = 0, skipped = 0, noFile = 0; const ids = new Map();
-    const accountFor = (p, name) => {
-      const key = `post-studio:${p}:${name}`; if (ids.has(key)) return ids.get(key);
-      let id = one(`SELECT id FROM ${T}accounts WHERE user_id=? AND import_key=?`, userId, key)?.id;
-      if (!id) { id = randomUUID(); run(`INSERT INTO ${T}accounts (id,user_id,platform_id,type,name,handle,import_key,position,updated_at) VALUES (?,?,?,?,?,?,?,?,?)`, id, userId, p, p === 'youtube' ? 'channel' : 'profile', name, name, key, ids.size, now()); }
-      ids.set(key, id); return id;
-    };
-    const seen = new Map(), describe = f => { if (!seen.has(f)) { try { seen.set(f, describeFile(f)); } catch { seen.set(f, null); } } return seen.get(f); };
-    const state = { 'Needs review': 'needs_review', Ready: 'needs_review' };
-    for (const p of data.posts) {
-      if (!isObject(p) || !names[p.platform] || typeof p.id !== 'string' || typeof p.account !== 'string') { skipped++; continue; }
-      const key = `post-studio:${p.id.slice(0, 300)}`; if (one(`SELECT id FROM ${T}posts WHERE user_id=? AND import_key=?`, userId, key)) { known++; continue; }
-      const name = typeof p.asset === 'string' && p.asset ? p.asset.replace(/^.*[/\\]/, '') : '', m = name ? describe(folder + name) : null; if (name && !m) noFile++;
-      const link = /https:\/\/(?:(?:www\.)?youtube\.com\/(?:shorts\/|watch\?v=)|youtu\.be\/|x\.com\/[^/\s]+\/status\/)[\w-]+/.exec(String(p.notes ?? ''))?.[0] ?? null, out = p.status === 'Published' && link;
-      const id = randomUUID(), t = now(); let d = null, h = null; try { d = p.date ? day(p.date) : null; } catch { d = null; } try { h = p.time ? time(p.time) : null; } catch { h = null; }
-      run(`INSERT INTO ${T}posts (id,user_id,account_id,title,body,format,media,media_key,day,time,zone,status,problem,problem_kind,link,published_at,topic,note,source,import_key,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
-        id, userId, accountFor(names[p.platform], p.account.slice(0, 120)), String(p.title ?? '').slice(0, 300), String(p.body ?? '').slice(0, 65000), m ? (m.type.startsWith('video/') ? 'short-video' : 'image') : p.format === 'Link' ? 'link' : 'text', JSON.stringify(m ? [m] : []), m?.sha256 ?? '', d, h, z,
-        out ? 'published' : p.status === 'Published' ? 'problem' : state[p.status] ?? 'draft', p.status === 'Published' && !out ? 'It was marked as published, but the link is missing.' : name && !m ? 'The film was not found.' : '', p.status === 'Published' && !out ? 'unsure' : '', link, out ? t : null, String(p.pillar ?? '').slice(0, 200), String(p.notes ?? '').slice(0, 8000), String(p.source ?? '').slice(0, 2000), key, t, t);
-      added++;
-    }
-    for (const [list, body, src] of [[data.notes, n => n.note, () => ''], [data.trends, n => `${n.tag ?? ''} ${n.angle ?? ''}`.trim(), n => n.url ?? '']]) for (const n of Array.isArray(list) ? list : []) {
-      const b = body(n), key = `post-studio:${n?.id}`; if (typeof b !== 'string' || !b || one(`SELECT id FROM ${T}notes WHERE user_id=? AND import_key=?`, userId, key)) continue;
-      const a = [...ids].find(([k]) => k.endsWith(':' + n.account))?.[1] ?? null; run(`INSERT INTO ${T}notes (id,user_id,account_id,body,source,import_key,created_at) VALUES (?,?,?,?,?,?,?)`, randomUUID(), userId, a, b.slice(0, 8000), String(src(n)).slice(0, 2000), key, now());
-    }
-    return { added, known, skipped, noFile };
-  }
   /** Approved posts whose time has come. Each is told once. */
   function due() {
     const list = accounts().filter(a => !a.paused && !a.signedOut), out = [];
@@ -391,5 +349,5 @@ export function createPlanner(db, userId, actor = 'owner', home = '') {
   const look = id => { ON_SCREEN.set(userId, { id: raw(id).id, at: Date.now() }); return { ok: true }; };
   const onScreen = () => { const s = ON_SCREEN.get(userId); if (!s || Date.now() - s.at > LOOKS_FOR) return null; const r = one(`SELECT id,title,revision FROM ${T}posts WHERE user_id=? AND id=? AND removed_at IS NULL`, userId, s.id); return r ? { ...r } : null; };
   const reminded = id => run(`UPDATE ${T}posts SET reminded_at=? WHERE user_id=? AND id=?`, now(), userId, String(id));
-  return { look, onScreen, platforms, savePlatform, removePlatform, gonePlatforms, signedOut, twinsOf, reschedule, checkLink, tidyLook, tidy, backup, restore, restoreLook, importLook, due, reminded, accounts, account, saveAccount, removeAccount, calendar, post, savePost, removePost, askReview, approve, takeBack, handoff, result, history, needsYou, freeSlots, notes, saveNote, removeNote, settings, saveSettings, setPoster, posters, mediaItem, importPostStudio };
+  return { look, onScreen, platforms, savePlatform, removePlatform, gonePlatforms, signedOut, twinsOf, reschedule, checkLink, tidyLook, tidy, backup, restore, restoreLook, due, reminded, accounts, account, saveAccount, removeAccount, calendar, post, savePost, removePost, askReview, approve, takeBack, handoff, result, history, needsYou, freeSlots, notes, saveNote, removeNote, settings, saveSettings, setPoster, posters, mediaItem };
 }
