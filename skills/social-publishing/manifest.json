@@ -1,0 +1,22 @@
+{
+  "id": "social-publishing",
+  "kind": "skill",
+  "name": "Social publishing",
+  "summary": "Take approved posts from the plan to the real platform, by hand and without duplicates.",
+  "description": "Take finished posts from an approved plan to the real platform, by hand and without duplicates. Use when a post, film or campaign must be scheduled, handed over or posted, when a result or link must be recorded, or when someone asks what a platform can do or schedule. Works with the Content Planner app, or with a written publishing record.",
+  "icon": null,
+  "maker": "Girru",
+  "version": "1.0.0",
+  "updated": "2027-01-01",
+  "category": "marketing",
+  "permissions": [
+    "Written guidance only: it never gives tools, connections or memory"
+  ],
+  "worksWith": [],
+  "languages": [
+    "English"
+  ],
+  "pricing": {
+    "model": "free"
+  }
+}
