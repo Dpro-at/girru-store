@@ -18,6 +18,7 @@
       "id": "new",
       "title": "New in the store",
       "items": [
+        "mint-free-3d-models",
         "agentschat",
         "genvr",
         "anubis-router",
@@ -28,8 +29,7 @@
         "seo-agent",
         "agent-connect",
         "browser",
-        "seo",
-        "code"
+        "seo"
       ]
     }
   ],
@@ -755,6 +755,35 @@
       "pricing": {
         "model": "usage",
         "billedBy": "provider"
+      }
+    },
+    {
+      "id": "mint-free-3d-models",
+      "kind": "mcp",
+      "source": "girru",
+      "name": "Mint Free 3D Models",
+      "summary": "Find free CC0 3D models for games, scenes and web pages. No account or key.",
+      "description": "Connects your agents to Mint's read-only model library through one remote MCP server. Agents search with one or two plain words, such as pine tree or street lamp, and get models by Poly Haven, Kenney, Quaternius and the Smithsonian Institution with maker, style, size in meters, triangle count, a preview picture and a direct GLB link. There are more than 700 models, made or scanned by people. All are CC0: commercial use is allowed and no credit is required. Add it in MCP connections as a remote server: address https://mcp.mint.gg/mcp/library (streamable HTTP), with no header. It has two tools, search_free_3d_models and show_free_3d_model, and both only read. Mint's AI 3D model generator is a separate server with its own account and paid Credits, and is not part of this item. Docs: https://docs.mint.gg/integrations/mcp",
+      "icon": null,
+      "maker": "Mint",
+      "verified": true,
+      "version": "1.0.0",
+      "updated": "2027-01-01",
+      "category": "worlds",
+      "permissions": [
+        "Connects only to Mint's public read-only server at mcp.mint.gg, without an account or key",
+        "Sends the search words and model names an agent asks for",
+        "Returns links to preview pictures and GLB files on mint.gg, and changes or buys nothing",
+        "Gives no tools to an agent until you grant them in Girru"
+      ],
+      "worksWith": [
+        "Mint"
+      ],
+      "languages": [
+        "English"
+      ],
+      "pricing": {
+        "model": "free"
       }
     },
     {
