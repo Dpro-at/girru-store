@@ -1,12 +1,8 @@
 /** The page talks to these; every rule is in planner.js. */
-import os from 'node:os';
-import path from 'node:path';
-import fs from 'node:fs';
 import { createPlanner, PlannerError } from './planner.js';
 import { readChunk } from './media.js';
 import { plannerTools } from './tools.js';
 import { startUpload, addPart, endFilm, readBackup, dropUpload } from './own-files.js';
-export const postStudioFile = () => path.join(os.homedir(), 'Library', 'Application Support', 'Post Studio', 'State.json');
 const tidied = new Map();
 export function registerPlannerRoutes(scope, db, home) {
   const answer = fn => async (request, reply) => {
@@ -17,7 +13,7 @@ export function registerPlannerRoutes(scope, db, home) {
   const post = (name, fn, options = {}) => scope.post(name, options, answer(fn));
   // Once a day, when the owner opens the planner and only if tidying is on.
   const daily = (p, user) => { const d = new Date().toISOString().slice(0, 10); if (tidied.get(user) === d) return; tidied.set(user, d); try { p.tidy(); } catch { /* tomorrow again */ } };
-  scope.get('/state', answer((p, _b, user) => (daily(p, user), { platforms: p.platforms(), gonePlatforms: p.gonePlatforms(), accounts: p.accounts(), settings: p.settings(), notes: p.notes(), needs: p.needsYou().count, importReady: fs.existsSync(postStudioFile()) })));
+  scope.get('/state', answer((p, _b, user) => (daily(p, user), { platforms: p.platforms(), gonePlatforms: p.gonePlatforms(), accounts: p.accounts(), settings: p.settings(), notes: p.notes(), needs: p.needsYou().count })));
   post('/post', (p, b) => ({ post: p.post(b.id) }));
   post('/look', (p, b) => p.look(b.id));
   post('/twins', (p, b) => p.twinsOf(b));
@@ -62,7 +58,4 @@ export function registerPlannerRoutes(scope, db, home) {
     const r = await tool.execute(b.args, { userId: user, accessOwnerId: user, agentId: 'coding-app' }), text = r.content[0].text;
     return r.is_error ? { ok: false, code: r.error, message: text.replace(`${r.error}: `, '') } : { ok: true, result: JSON.parse(text) };
   }, { bodyLimit: 1024 * 1024 });
-  // Only this one file of the older planner is read; the page never names a file here.
-  post('/import-look', p => p.importLook(postStudioFile()));
-  post('/import', (p, b) => p.importPostStudio(postStudioFile(), b.zone));
 }

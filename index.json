@@ -253,7 +253,7 @@
       "icon": "calendar",
       "maker": "Girru",
       "verified": true,
-      "version": "0.1.0",
+      "version": "0.1.1",
       "updated": "2027-01-01",
       "category": "marketing",
       "permissions": [
@@ -262,7 +262,6 @@
         "Keeps its own copy of a film you drop in or send from the Film Studio",
         "Reminds you when an approved post is due",
         "Asks YouTube, X or TikTok about the link of a post when you press Check, without signing in",
-        "Reads the plan of the older Post Studio app on a Mac, only to bring it over",
         "Gives your agents and connected coding apps tools to plan and prepare posts, never to approve or send them"
       ],
       "worksWith": [],
@@ -280,7 +279,7 @@
         "files": [
           {
             "path": "agentplayer.plugin.json",
-            "sha256": "dd16d1e6183206b9790c4156ac68aa73cea2cad1e66cbb20549e9f46880b7653",
+            "sha256": "2248e8e08454dd4e6d0ef8be6d1aa751779cce264ff2f49ef9e9340937d02332",
             "size": 341
           },
           {
@@ -295,12 +294,12 @@
           },
           {
             "path": "client.js",
-            "sha256": "55044b6918ea51e92ac4c11609a6a3ad2a4fc1c326172b95e82c06f40a0b8eef",
-            "size": 453611
+            "sha256": "4948f0b56db5981cc9720485c478c301133d576c4ba5ad8bd4f62f0f75a571e6",
+            "size": 448166
           },
           {
             "path": "index.js",
-            "sha256": "ae50fd7d2f11dd0d0c36e4ad3f47c7ff866b9ce33a58a7338852e3fe0b52f97d",
+            "sha256": "82b0b41fd26fa93c55bce9e367d12b9bb2643112c46214b538bef16713b5eaac",
             "size": 1101
           },
           {
@@ -350,8 +349,8 @@
           },
           {
             "path": "src/planner.js",
-            "sha256": "5af8794591393ea4c0e6ac0dce398e77551c58cf3072a4bf677d351e0bb24afb",
-            "size": 48006
+            "sha256": "76023be2b74355b1f0933dd5aadd6602284ff35c5f54ad5f7152f8a6044d766f",
+            "size": 43154
           },
           {
             "path": "src/platforms.js",
@@ -360,8 +359,8 @@
           },
           {
             "path": "src/routes.js",
-            "sha256": "882083a5288e8f9478c6ab9ea362feeef2653a37933f09264255348363a9d027",
-            "size": 4923
+            "sha256": "d22280df772356f75573aa6b1e1e2d69ee310ac38fb12e22c5840776f1373dee",
+            "size": 4447
           },
           {
             "path": "src/tools.js",
@@ -369,7 +368,7 @@
             "size": 10410
           }
         ],
-        "sha256": "e5fc72d36d7206ac3224c3056d377ab14c0400716589282ce1fb78d7426c95af"
+        "sha256": "3a8dbf68f5d4a63e2eef4c7f1f4d3ce8ec1eac7efbed4bc131e1a7706a798852"
       },
       "images": [
         {

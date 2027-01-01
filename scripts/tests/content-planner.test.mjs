@@ -135,7 +135,10 @@ test('show posts as cards, "this" is the open one, a move keeps the time before'
  assert.match((await tools.get('planner_show').execute({ids:[post.id]},ctx)).content[0].text,new RegExp(`^\\{"show":\\["${post.id}"\\]`));assert.equal((await tools.get('planner_show').execute({ids:['nope']},ctx)).is_error,true);
  assert.equal((await run('planner_overview',{})).onScreen,null);p.look(post.id);assert.equal((await run('planner_overview',{})).onScreen.id,post.id);assert.equal(createPlanner(db,'u2').onScreen(),null);
  await run('planner_save_post',{id:post.id,day:'2030-01-05'});assert.match(p.history(post.id)[0].detail,/Time before: 2030-01-02 09:00/);});
-test('the import can be looked at first',()=>{const {p}=setup(),f=path.join(dir,'State.json');fs.writeFileSync(f,JSON.stringify({posts:[{id:'1',platform:'X',account:'me',title:'t',body:'b',status:'Ready',date:'2027-01-01',time:'09:00',format:'Text',notes:'',source:'',pillar:'Stories'}],notes:[{id:'n',note:'hi'}],trends:[{id:'t',tag:'#a'}]}));
- const l=p.importLook(f);assert.deepEqual([l.posts,l.notes,l.ideas],[1,1,1]);assert.equal(p.calendar().posts.length,0);p.importPostStudio(f,'Asia/Tokyo');const x=p.calendar().posts[0];assert.equal(x.zone,'Asia/Tokyo');assert.equal(x.topic,'Stories');assert.notEqual(x.status,'approved');assert.equal(p.importLook(f).known,1);});
-test('import a copy of the real planner',{skip:!process.env.STATE},()=>{const db=mk(),p=createPlanner(db,'u1');const before=fs.readFileSync(process.env.STATE);console.time('import');const r=p.importPostStudio(process.env.STATE);console.timeEnd('import');console.log(r);assert.ok(before.equals(fs.readFileSync(process.env.STATE)));const again=p.importPostStudio(process.env.STATE);assert.equal(again.added,0);
- console.log(p.accounts().map(a=>a.platform+':'+a.name),db.prepare("select status,format,count(*) n from app_content_planner__posts group by 1,2").all(),db.prepare("select title,problem,note from app_content_planner__posts where problem<>'' limit 4").all(),p.needsYou().count,p.needsYou().later);});
+
+test('a post that needs a picture or a video cannot be approved without one',()=>{const {p}=setup(),a=p.saveAccount({platform:'instagram',name:'A',handle:'@a'}),mk=(format,more={})=>p.savePost({account:a.id,title:format,body:'Text of '+format,format,day:'2027-03-02',time:'09:00',...more}).post;
+ for(const f of ['image','short-video','long-video','carousel','story']){const x=mk(f);assert.throws(()=>p.approve(x.id,1),code('no_file'),f);assert.equal(p.post(x.id).status,'draft');}
+ for(const f of ['text','link'])assert.equal(p.approve(mk(f).id,1).status,'approved');
+ const x=mk('short-video'),full=p.savePost({id:x.id,files:[film]}).post;assert.equal(p.approve(full.id,full.revision).status,'approved');
+ const gone=p.savePost({id:x.id,format:'short-video',files:[]}).post;assert.equal(gone.status,'needs_review');assert.throws(()=>p.approve(gone.id,gone.revision),code('no_file'));
+});
