@@ -196,6 +196,7 @@ export function createPlanner(db, userId, actor = 'owner', home = '') {
     if (unsure(r)) fail('look_first', LOOK, 409);
     account(r.account_id);
     if (!r.day || !r.time) fail('no_time', 'Choose a day and a time first.', 409);
+    if (!['text', 'link'].includes(r.format) && !parse(r.media, []).length) fail('no_file', r.format.endsWith('video') ? 'Add the video first, then approve.' : r.format === 'image' ? 'Add the picture first, then approve.' : 'Add the picture or video first, then approve.', 409);
     for (const m of parse(r.media, [])) if (describeFile(m.path).sha256 !== m.sha256) fail('file_changed', 'The film changed after it was added. Add it again.', 409);
     run(`UPDATE ${T}posts SET status='approved',approved_revision=?,approved_at=?,problem='',problem_kind='',sent_to='',reminded_at=NULL,updated_at=? WHERE user_id=? AND id=?`, r.revision, now(), now(), userId, r.id); log(r, 'approved'); return post(id);
   }

@@ -135,3 +135,10 @@ test('show posts as cards, "this" is the open one, a move keeps the time before'
  assert.match((await tools.get('planner_show').execute({ids:[post.id]},ctx)).content[0].text,new RegExp(`^\\{"show":\\["${post.id}"\\]`));assert.equal((await tools.get('planner_show').execute({ids:['nope']},ctx)).is_error,true);
  assert.equal((await run('planner_overview',{})).onScreen,null);p.look(post.id);assert.equal((await run('planner_overview',{})).onScreen.id,post.id);assert.equal(createPlanner(db,'u2').onScreen(),null);
  await run('planner_save_post',{id:post.id,day:'2030-01-05'});assert.match(p.history(post.id)[0].detail,/Time before: 2030-01-02 09:00/);});
+
+test('a post that needs a picture or a video cannot be approved without one',()=>{const {p}=setup(),a=p.saveAccount({platform:'instagram',name:'A',handle:'@a'}),mk=(format,more={})=>p.savePost({account:a.id,title:format,body:'Text of '+format,format,day:'2027-03-02',time:'09:00',...more}).post;
+ for(const f of ['image','short-video','long-video','carousel','story']){const x=mk(f);assert.throws(()=>p.approve(x.id,1),code('no_file'),f);assert.equal(p.post(x.id).status,'draft');}
+ for(const f of ['text','link'])assert.equal(p.approve(mk(f).id,1).status,'approved');
+ const x=mk('short-video'),full=p.savePost({id:x.id,files:[film]}).post;assert.equal(p.approve(full.id,full.revision).status,'approved');
+ const gone=p.savePost({id:x.id,format:'short-video',files:[]}).post;assert.equal(gone.status,'needs_review');assert.throws(()=>p.approve(gone.id,gone.revision),code('no_file'));
+});

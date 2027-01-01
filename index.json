@@ -349,8 +349,8 @@
           },
           {
             "path": "src/planner.js",
-            "sha256": "3aa19354aad0e61d7babf3224efe36c3ad9ebb2e22633447d2d36c1b91930b2c",
-            "size": 42875
+            "sha256": "76023be2b74355b1f0933dd5aadd6602284ff35c5f54ad5f7152f8a6044d766f",
+            "size": 43154
           },
           {
             "path": "src/platforms.js",
@@ -368,7 +368,7 @@
             "size": 10410
           }
         ],
-        "sha256": "27920039a60d8e5702eb12160cce6031481d2f4503e682333c80165cc79e781e"
+        "sha256": "3a8dbf68f5d4a63e2eef4c7f1f4d3ce8ec1eac7efbed4bc131e1a7706a798852"
       },
       "images": [
         {
