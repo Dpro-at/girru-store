@@ -4,7 +4,7 @@ class Database extends DatabaseSync{transaction(fn){return (...a)=>{this.exec('B
 const P=fileURLToPath(new URL('../../apps/content-planner/package',import.meta.url));const {createPlanner}=await import(P+'/src/planner.js');const {readChunk}=await import(P+'/src/media.js');const {plannerTools}=await import(P+'/src/tools.js');const own=await import(P+'/src/own-files.js');const {tellNews,setProgress}=await import(P+'/src/news.js');
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),'girru-planner-test-'));process.on('exit',()=>fs.rmSync(dir,{recursive:true,force:true}));
 const film=path.join(dir,'a.mp4');fs.writeFileSync(film,Buffer.concat([Buffer.from([0,0,0,24]),Buffer.from('ftypisom'),Buffer.alloc(2e6,7)]));
-const mk=()=>{const db=new Database(':memory:');for(const f of ['001_planner','002_told'])db.exec(fs.readFileSync(P+`/migrations/${f}.sql`,'utf8'));return db;};
+const mk=()=>{const db=new Database(':memory:');for(const f of ['001_planner','002_told','003_browser'])db.exec(fs.readFileSync(P+`/migrations/${f}.sql`,'utf8'));return db;};
 const code=c=>e=>e.code===c||(console.error(e),false);
 test('the whole way from draft to a real link',()=>{const db=mk(),p=createPlanner(db,'u1');
  assert.equal(p.platforms().length,6);assert.ok(p.platforms().every(x=>x.allowsProgram!=='yes'));
@@ -142,3 +142,9 @@ test('a post that needs a picture or a video cannot be approved without one',()=
  const x=mk('short-video'),full=p.savePost({id:x.id,files:[film]}).post;assert.equal(p.approve(full.id,full.revision).status,'approved');
  const gone=p.savePost({id:x.id,format:'short-video',files:[]}).post;assert.equal(gone.status,'needs_review');assert.throws(()=>p.approve(gone.id,gone.revision),code('no_file'));
 });
+test('each account keeps the browser its owner signs in with',()=>{const {db,p,home}=setup(),a=p.saveAccount({platform:'x',name:'A',handle:'@a'}),b=p.saveAccount({platform:'x',name:'B',handle:'@b'}),safari={id:'Safari',name:'Safari'};
+ assert.equal(a.browser,null);p.saveAccount({id:a.id,checked:true});const c=p.saveAccount({id:a.id,browser:safari});assert.deepEqual(c.browser,safari);assert.ok(c.checkedAt);assert.equal(p.accounts().find(x=>x.id===b.id).browser,null);
+ assert.deepEqual(p.saveAccount({id:a.id,name:'A2'}).browser,safari);assert.deepEqual(p.signedOut(a.id).browser,safari);assert.equal(p.saveAccount({id:a.id,browser:null}).browser,null);
+ for(const bad of ['Safari',{id:'Safari'},{id:'',name:'x'},{id:'x',name:'y',path:'/bin/sh'},{id:'x'.repeat(200),name:'y'}])assert.throws(()=>p.saveAccount({id:a.id,browser:bad}),code('invalid_input'));
+ assert.throws(()=>createPlanner(db,'u1','agent:a',home).saveAccount({id:a.id,browser:safari}),code('owner_only'));
+ assert.equal(p.saveSettings({openIn:'Google Chrome'}).openIn,'Google Chrome');assert.equal(p.saveSettings({view:'week'}).openIn,'Google Chrome');for(const bad of ['',5,null,'x'.repeat(200)])assert.throws(()=>p.saveSettings({openIn:bad}),code('invalid_input'));});

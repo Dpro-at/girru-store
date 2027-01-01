@@ -253,7 +253,7 @@
       "icon": "calendar",
       "maker": "Girru",
       "verified": true,
-      "version": "0.1.1",
+      "version": "0.1.2",
       "updated": "2027-01-01",
       "category": "marketing",
       "permissions": [
@@ -279,7 +279,7 @@
         "files": [
           {
             "path": "agentplayer.plugin.json",
-            "sha256": "2248e8e08454dd4e6d0ef8be6d1aa751779cce264ff2f49ef9e9340937d02332",
+            "sha256": "1f45ba621f918a156e478d6eca879692204ad3c6719de2543a7933ecb1996f9d",
             "size": 341
           },
           {
@@ -289,18 +289,18 @@
           },
           {
             "path": "client.css",
-            "sha256": "e9c76b454aff5fc2395c7e71593f67ddaf5bc7176fca2c58da616c1a340b9043",
-            "size": 19432
+            "sha256": "db3746b4ac104a854841e3a867f0a3af7811a96080915ed4d1f9cafe6c70ac14",
+            "size": 20091
           },
           {
             "path": "client.js",
-            "sha256": "4948f0b56db5981cc9720485c478c301133d576c4ba5ad8bd4f62f0f75a571e6",
-            "size": 448166
+            "sha256": "6174c706780757a181a124911d8a88c9572676c96682694a7ce8b7772192c135",
+            "size": 459338
           },
           {
             "path": "index.js",
-            "sha256": "82b0b41fd26fa93c55bce9e367d12b9bb2643112c46214b538bef16713b5eaac",
-            "size": 1101
+            "sha256": "b3cf88d5692ec1b506ea7b24bd0ef86b0587bdfee00703e9d44488a3beab4b96",
+            "size": 1174
           },
           {
             "path": "migrations/001_planner.sql",
@@ -311,6 +311,11 @@
             "path": "migrations/002_told.sql",
             "sha256": "1de869f16a4d68edebf4d555cde28d7120a033879a52c787f34f146e1408056a",
             "size": 245
+          },
+          {
+            "path": "migrations/003_browser.sql",
+            "sha256": "bcbd4c6e1b90738170d5598bd4091b7645e5e82b9eb7432d4dd327ee229eaec6",
+            "size": 289
           },
           {
             "path": "package.json",
@@ -349,8 +354,8 @@
           },
           {
             "path": "src/planner.js",
-            "sha256": "76023be2b74355b1f0933dd5aadd6602284ff35c5f54ad5f7152f8a6044d766f",
-            "size": 43154
+            "sha256": "ed00794a2ef1e3814cb0f0bbc19891fb0a246c9ece3bdf4f19568d61c10b8d99",
+            "size": 44014
           },
           {
             "path": "src/platforms.js",
@@ -368,7 +373,7 @@
             "size": 10410
           }
         ],
-        "sha256": "6032971bdeb9507091d7c95ce22e8a061a707ca33302522268b55da04b80f528"
+        "sha256": "002ade304c8ab67641879ef4550f6fa45f30c6eebd0234dd42716d05d668cdd7"
       },
       "images": [
         {

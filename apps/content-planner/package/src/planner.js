@@ -87,7 +87,8 @@ export function createPlanner(db, userId, actor = 'owner', home = '') {
   }
 
   // --- accounts
-  const accountOut = r => ({ id: r.id, platform: r.platform_id, type: r.type, name: r.name, handle: r.handle, url: r.url, checkedAt: r.checked_at, signedInAs: r.signed_in_as, signedOut: !!r.signed_out_at, paused: !!r.paused_at, strategy: parse(r.strategy, {}) });
+  const browserOf = id => { const b = one(`SELECT browser,name FROM ${T}browsers WHERE user_id=? AND account_id=?`, userId, id); return b ? { id: b.browser, name: b.name } : null; };
+  const accountOut = r => ({ id: r.id, platform: r.platform_id, type: r.type, name: r.name, handle: r.handle, url: r.url, checkedAt: r.checked_at, signedInAs: r.signed_in_as, signedOut: !!r.signed_out_at, paused: !!r.paused_at, browser: browserOf(r.id), strategy: parse(r.strategy, {}) });
   const accounts = () => all(`SELECT * FROM ${T}accounts WHERE user_id=? AND removed_at IS NULL ORDER BY position,name`, userId).map(accountOut);
   const account = id => { const r = one(`SELECT * FROM ${T}accounts WHERE user_id=? AND id=? AND removed_at IS NULL`, userId, String(id)); return r ? accountOut(r) : fail('not_found', 'This account is not in the planner.', 404); };
   function strategyOf(input, old = {}) {
@@ -96,9 +97,11 @@ export function createPlanner(db, userId, actor = 'owner', home = '') {
     return out;
   }
   function saveAccount(input) {
-    only(input, ['id', 'platform', 'type', 'name', 'handle', 'url', 'checked', 'strategy', 'paused', 'signedInAs']);
+    only(input, ['id', 'platform', 'type', 'name', 'handle', 'url', 'checked', 'strategy', 'paused', 'signedInAs', 'browser']);
     // Only a person can say "this is me".
     if (actor !== 'owner' && (input.checked !== undefined || input.signedInAs !== undefined)) fail('owner_only', 'Only the owner confirms who is signed in.', 403);
+    if (actor !== 'owner' && input.browser !== undefined) fail('owner_only', 'Only the owner chooses where they sign in.', 403);
+    if (input.browser) { only(input.browser, ['id', 'name']); text(input.browser.id, 'browser', 120, { empty: false }); text(input.browser.name, 'browser', 120, { empty: false }); }
     const old = input.id ? account(input.id) : null, p = platform(input.platform ?? old?.platform);
     const type = input.type ?? old?.type ?? 'profile'; if (!TYPES.includes(type)) fail('invalid_input', 'Choose profile, page, group or channel.');
     const name = text(input.name ?? old?.name ?? '', 'name', 120, { empty: false }).trim(), handle = text(input.handle ?? old?.handle ?? '', 'handle', 200).trim(), url = web(input.url ?? old?.url ?? '', 'link');
@@ -112,6 +115,8 @@ export function createPlanner(db, userId, actor = 'owner', home = '') {
       ON CONFLICT(id) DO UPDATE SET platform_id=excluded.platform_id,type=excluded.type,name=excluded.name,handle=excluded.handle,url=excluded.url,checked_at=excluded.checked_at,strategy=excluded.strategy,updated_at=excluded.updated_at`,
       id, userId, p.id, type, name, handle, url, checked, JSON.stringify(input.strategy === undefined ? old?.strategy ?? {} : strategyOf(input.strategy, old?.strategy)), accounts().length, now());
     if (input.paused !== undefined) run(`UPDATE ${T}accounts SET paused_at=? WHERE user_id=? AND id=?`, input.paused === true ? now() : null, userId, id);
+    if (input.browser) run(`INSERT INTO ${T}browsers (user_id,account_id,browser,name) VALUES (?,?,?,?) ON CONFLICT(user_id,account_id) DO UPDATE SET browser=excluded.browser,name=excluded.name`, userId, id, input.browser.id, input.browser.name);
+    else if (input.browser !== undefined) run(`DELETE FROM ${T}browsers WHERE user_id=? AND account_id=?`, userId, id);
     if (checked !== (old?.checkedAt ?? null) || input.signedInAs !== undefined) run(`UPDATE ${T}accounts SET signed_in_as=?${checked ? ',signed_out_at=NULL' : ''} WHERE user_id=? AND id=?`, checked ? text(input.signedInAs ?? old?.signedInAs ?? '', 'name', 200).trim() : '', userId, id);
     if (moved) for (const post of rows(`AND account_id=? AND status='approved'`, id)) { run(`UPDATE ${T}posts SET revision=revision+1 WHERE user_id=? AND id=?`, userId, post.id); withdraw(raw(post.id), 'The account changed.'); }
     return account(id);
@@ -299,7 +304,7 @@ export function createPlanner(db, userId, actor = 'owner', home = '') {
   function removeNote(id, removed = true) { if (!run(`UPDATE ${T}notes SET removed_at=? WHERE user_id=? AND id=?`, removed ? now() : null, userId, String(id)).changes) fail('not_found', 'This note is not there any more.', 404); return { ok: true }; }
   const settings = () => ({ zone: defaultZone, view: 'day', last: 'day', tidy: 0, openIn: 'girru', ...parse(one(`SELECT value FROM ${T}settings WHERE user_id=?`, userId)?.value ?? '{}', {}) });
   function saveSettings(input) {
-    only(input, ['zone', 'view', 'last', 'tidy', 'openIn']); const next = { ...settings(), ...input }; zone(next.zone); if (!['day', 'week', 'month', 'last'].includes(next.view) || !['day', 'week', 'month'].includes(next.last)) fail('invalid_input', 'Unknown view.'); if (!['girru', 'system'].includes(next.openIn)) fail('invalid_input', 'Unknown browser.'); days(next.tidy, true);
+    only(input, ['zone', 'view', 'last', 'tidy', 'openIn']); const next = { ...settings(), ...input }; zone(next.zone); if (!['day', 'week', 'month', 'last'].includes(next.view) || !['day', 'week', 'month'].includes(next.last)) fail('invalid_input', 'Unknown view.'); text(next.openIn, 'browser', 120, { empty: false }); days(next.tidy, true);
     run(`INSERT INTO ${T}settings (user_id,value) VALUES (?,?) ON CONFLICT(user_id) DO UPDATE SET value=excluded.value`, userId, JSON.stringify(next)); return next;
   }
   // --- tidying up: only the planner's own copies, only after every post that uses one is out, checked and old enough

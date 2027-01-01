@@ -6,7 +6,7 @@
   "description": "One calendar for every account, page, group and channel you post to. Each account keeps its own voice, topics and usual times. Write posts yourself or ask an agent to prepare them, link a film or picture, and see the day, the week or the month. You approve every post. At its time Girru reminds you with the text and the file ready, you post it by hand on the platform's own page, and the planner checks the link. Agents can plan and prepare, but they can never approve or send. For each platform the app shows what works, what can be scheduled there and where that is written, and anything unknown says so. Tidy up published film copies, and save the whole plan as one file. No passwords and no platform keys are asked for, and the plan stays on this computer.",
   "icon": "calendar",
   "maker": "Girru",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "updated": "2027-01-01",
   "category": "marketing",
   "permissions": [
