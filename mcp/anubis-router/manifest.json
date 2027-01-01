@@ -1,0 +1,30 @@
+{
+  "id": "anubis-router",
+  "kind": "mcp",
+  "name": "Anubis Router",
+  "summary": "Hand work to other AI models: delegate tasks, review code, ask for a second opinion and compare answers, paid from your own Anubis Router balance.",
+  "description": "Gives your agents the eight tools of Anubis Router, an AI model gateway, through one remote MCP server. Five send work to another model and bring its answer back: delegate_task (one complete task), delegate_batch (up to 10 tasks in one call), review_code (bugs and security problems in a diff or a file, most serious first), ask_model (a second opinion) and compare_models (the same question to 2 to 4 models, answers side by side). Three only read: list_models, get_usage and get_balance. The other model sees only the text and images the agent puts in the call; the tools cannot open files or run anything on your computer. delegate_task and ask_model return a thread the agent can continue for up to 1 hour. Add it in MCP connections as a remote server: address https://api.anubisrouter.com/mcp (streamable HTTP), with the header Authorization: Bearer <your Anubis Router API key> (create a key at https://anubisrouter.com/console/keys). The connection starts switched off, and you choose which agents may use which tools. Listing it in the Store costs nothing. Each task, review, question and comparison is billed pay-as-you-go to your own prepaid Anubis Router balance, at the price of the model that answers (https://anubisrouter.com/models), and the answer says what it cost; model lookups, usage and balance checks are not billed. You can set a daily or monthly spending limit on the key. Girru takes no part in billing. To answer, Anubis Router passes what the agent sends to the provider that serves the chosen model (the lab that made it or a partner that hosts it), which handles it under its own policy: https://anubisrouter.com/privacy. Docs: https://anubisrouter.com/muse",
+  "icon": null,
+  "maker": "Anubis Router",
+  "version": "1.0.0",
+  "updated": "2026-12-28",
+  "category": "developer",
+  "permissions": [
+    "Connects only to Anubis Router at api.anubisrouter.com, with your own Anubis Router API key",
+    "Sends the tasks, code, diffs, questions and images an agent passes to a tool to the AI model that answers, through the provider that serves it",
+    "Tasks, reviews, questions and comparisons are billed to your own Anubis Router balance",
+    "Reads your Anubis Router balance, usage and model list",
+    "Keeps the thread of a task or question for up to 1 hour, so the agent can continue it",
+    "Gives no tools to an agent until you grant them in Girru"
+  ],
+  "worksWith": [
+    "Anubis Router"
+  ],
+  "languages": [
+    "English"
+  ],
+  "pricing": {
+    "model": "usage",
+    "billedBy": "provider"
+  }
+}

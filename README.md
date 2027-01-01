@@ -165,7 +165,7 @@ Besides the usual fields it has a `version` like `1.0.0` and a `setup` block:
 - `team`: 1 to 8 agents; `specialty`, `skills` and `apps` must be items of this store. A `portrait` is a 512 × 512 picture in the setup's `media/` folder.
 - `work.when.repeat`: `daily`, or `weekly` with a `day` (`mon` … `sun`); `time` is `HH:MM`.
 - `{company}` and `{offer}` are filled with what the owner writes when adding the setup.
-- Covers are 1280 × 640 (`media/cover-v1.jpg`); a page banner is 2400 × 400 (`media/banner-v1.jpg`).
+- Covers are 1280 × 640 (`media/cover-v2.webp`); a page banner is 2400 × 400 (`media/banner-v2.webp`).
 
 ## An avatar
 

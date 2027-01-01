@@ -23,7 +23,7 @@ test('a setup is listed with its team, portraits, apps and regular work',async t
  assert.equal(s.id,'marketing-agency');assert.equal(s.setup.team.length,4);
  assert.match(s.setup.team[0].portrait.path,/^setups\/marketing-agency\/media\/agent-mira-v1\.png$/);assert.match(s.setup.team[0].portrait.sha256,/^[a-f0-9]{64}$/);
  assert.deepEqual(s.setup.apps,['seo','browser']);assert.ok(s.setup.work.every(w=>['daily','weekly'].includes(w.when.repeat)));
- assert.equal(s.images[0].path,'setups/marketing-agency/media/cover-v1.jpg');
+ assert.equal(s.images[0].path,'setups/marketing-agency/media/cover-v2.webp');
 });
 test('a setup may only point at items of this store',async t=>{
  for(const change of [m=>{m.setup.team[0].specialty='no-such-specialty';return m;},m=>{m.setup.team[0].skills=['no-such-skill'];return m;},m=>{m.setup.apps=['no-such-app'];return m;},m=>{m.setup.work[0].by='nobody';return m;}])

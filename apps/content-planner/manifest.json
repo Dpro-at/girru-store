@@ -7,21 +7,24 @@
   "icon": "calendar",
   "maker": "Girru",
   "version": "0.1.0",
-  "updated": "2026-12-30",
+  "updated": "2027-01-01",
   "category": "marketing",
   "permissions": [
     "Keeps your plan in Girru's own database on this computer",
     "Reads the pictures and films you link to a post",
     "Keeps its own copy of a film you drop in or send from the Film Studio",
     "Reminds you when an approved post is due",
-    "Opens the link of a post on YouTube, X or TikTok to check account and text",
-    "Gives your agents tools to plan and prepare posts, never to approve or send them"
+    "Asks YouTube, X or TikTok about the link of a post when you press Check, without signing in",
+    "Reads the plan of the older Post Studio app on a Mac, only to bring it over",
+    "Gives your agents and connected coding apps tools to plan and prepare posts, never to approve or send them"
   ],
   "worksWith": [],
   "languages": [
     "English",
     "Arabic",
-    "German"
+    "German",
+    "Spanish",
+    "Turkish"
   ],
   "pricing": {
     "model": "free"
@@ -30,6 +33,14 @@
     {
       "src": "media/cover-v1.webp",
       "alt": "A white desk calendar with a coral play key."
+    },
+    {
+      "src": "media/screenshot-week-v1.png",
+      "alt": "Actual Content Planner screenshot showing a week of posts for four sample accounts, with one post open and waiting for approval."
+    },
+    {
+      "src": "media/screenshot-handoff-v1.png",
+      "alt": "Actual Content Planner screenshot showing an approved sample post ready to post by hand, with its text, file and account."
     }
   ]
 }

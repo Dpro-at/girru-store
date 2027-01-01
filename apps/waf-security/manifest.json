@@ -2,8 +2,8 @@
   "id": "waf-security",
   "kind": "app",
   "name": "Security",
-  "summary": "Watch the security of the servers and sites you own \u2014 scans, findings and a server overview.",
-  "description": "One place for the security of what you own. Add a server or a site you own and Security checks its open ports and services, TLS and certificate, security headers and CORS, and firewall behaviour, then lists findings with evidence and a fix hint and lets you retest. A self-audit checks this Girru\u2019s own headers, sign-in and rate limits. Campaigns repeat a check on a schedule and track its score over time. Defensive only: it tests owned or authorized targets, never attacks, and never scans anything you have not added. Replaces the separate Server Monitor and WAF Security previews.",
+  "summary": "Watch the security of the servers and sites you own — scans, findings and a server overview.",
+  "description": "One place for the security of what you own. Add a server or a site you own and Security checks its open ports and services, TLS and certificate, security headers and CORS, and firewall behaviour, then lists findings with evidence and a fix hint and lets you retest. A self-audit checks this Girru’s own headers, sign-in and rate limits. Campaigns repeat a check on a schedule and track its score over time. Defensive only: it tests owned or authorized targets, never attacks, and never scans anything you have not added. Replaces the separate Server Monitor and WAF Security previews.",
   "icon": "shield",
   "maker": "Girru",
   "version": "2.0.0",
@@ -14,7 +14,7 @@
     "Refuses local and private network addresses unless you allow them in Settings",
     "Keeps your assets, findings, evidence and campaigns in its own tables",
     "Runs your scheduled campaigns in the background",
-    "Sends requests to this Girru\u2019s own address when you run a self-audit",
+    "Sends requests to this Girru’s own address when you run a self-audit",
     "Adds a waf_scan tool your agents can use once you allow them"
   ],
   "worksWith": [],
@@ -24,11 +24,11 @@
   "pricing": {
     "model": "free"
   },
-  "hidden": false,
+  "hidden": true,
   "images": [
     {
-      "src": "media/cover-v1.jpg",
-      "alt": "Girru mascots inspecting a purple shield and monitoring panel."
+      "src": "media/cover-v2.webp",
+      "alt": "An emerald shield layered over mint and white."
     },
     {
       "src": "media/screenshot-workspace-v1.png",

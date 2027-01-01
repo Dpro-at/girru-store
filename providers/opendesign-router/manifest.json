@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "kind": "provider",
+  "id": "opendesign-router",
+  "name": "OpenDesign Router",
+  "summary": "One OpenAI-compatible API key for leading LLMs, coding models, and multimodal workflows.",
+  "maker": "Powerformer Inc.",
+  "version": "1.0.0",
+  "updated": "2026-12-29",
+  "website": "https://router.open-design.ai",
+  "docsUrl": "https://router.open-design.ai/docs/",
+  "supportUrl": "https://github.com/nexu-io/open-design/issues",
+  "api": {
+    "protocol": "openai-chat-completions",
+    "baseUrl": "https://amr-link.open-design.ai/v1",
+    "auth": {
+      "type": "bearer",
+      "keyPageUrl": "https://open-design.ai/cloud/api-keys"
+    }
+  },
+  "models": {
+    "source": "api"
+  },
+  "capabilities": {
+    "streaming": true,
+    "tools": true,
+    "imageInput": true,
+    "reasoning": true
+  },
+  "limits": {
+    "firstTokenSeconds": 60,
+    "docsUrl": "https://router.open-design.ai/docs/"
+  },
+  "privacy": {
+    "policyUrl": "https://open-design.ai/privacy/",
+    "termsUrl": "https://open-design.ai/terms/",
+    "regions": ["global"],
+    "trainsOnUserData": "no",
+    "retentionDays": null,
+    "forwardsToOthers": true,
+    "subprocessorsUrl": "https://open-design.ai/privacy/"
+  },
+  "pricing": {
+    "model": "usage",
+    "billedBy": "provider",
+    "url": "https://open-design.ai/pricing/"
+  },
+  "test": {
+    "model": "deepseek-v4.1-flash"
+  }
+}

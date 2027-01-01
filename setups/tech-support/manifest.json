@@ -24,12 +24,12 @@
   },
   "images": [
     {
-      "src": "media/cover-v1.jpg",
-      "alt": "Teal help desk with a headset, chat bubbles and ticket cards"
+      "src": "media/cover-v2.webp",
+      "alt": "A support desk with a headset, a laptop and stacks of tickets."
     },
     {
-      "src": "media/banner-v1.jpg",
-      "alt": "Wide teal scene with a headset, chat bubbles and ticket cards"
+      "src": "media/banner-v2.webp",
+      "alt": "A support desk with a headset, a laptop and stacks of tickets."
     }
   ],
   "setup": {
