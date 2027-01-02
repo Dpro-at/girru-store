@@ -17,6 +17,14 @@ Setups are ready teams for a kind of business, such as a clinic or a marketing a
 - **Your company runs a model API or a router?** Add it as a [model provider](docs/model-providers.md): one manifest file, your logo and no code.
 - **Your company runs tools for agents?** Add your MCP server under `mcp/`.
 
+## Company partnerships
+
+After your Store pull request merges, you can [add your item to Girru’s community list](https://github.com/Dpro-at/Girru/blob/develop/COMMUNITY.md#add-your-item-to-this-list). If you represent a company, you can also [request a partner profile](https://girru.dev/partnership/). Use the email link there to send the merged pull request, company name, preferred website and a short description. Confirm that we may publish the name, description and link. A logo is optional and needs separate permission.
+
+Keep partnership requests out of the Store manifest and generated index. Partnership is optional and does not affect review, acceptance or Store ranking. If you’d like to publish a Girru setup guide on your site, we’re happy to help. No return link is required.
+
+Maintainers can use the [post-merge thank-you example](https://github.com/Dpro-at/Girru/blob/develop/docs/contributing/agent-workflow.md#thank-contributors-after-merging) to thank the contributor and invite their company once.
+
 ## Review
 
 - Every pull request is first checked by an automated security review: what the item can reach, what it sends, and whether it asks for more than it needs.
