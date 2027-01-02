@@ -1,0 +1,25 @@
+{
+  "id": "genplenty",
+  "kind": "mcp",
+  "name": "GenPlenty",
+  "summary": "Quote image and video jobs, turn a still into a clip and retrieve the finished media.",
+  "description": "Connect a GenPlenty account to compare models, prepare an estimate and track a render. The hosted MCP endpoint is https://genplenty.com/api/mcp. See https://github.com/CreativeValue/genplenty-mcp for OAuth setup, permissions and examples.",
+  "icon": null,
+  "maker": "Creative Value Technology Limited",
+  "version": "1.0.0",
+  "updated": "2027-01-02",
+  "category": "marketing",
+  "permissions": [
+    "Connects to genplenty.com using your GenPlenty account through OAuth.",
+    "Sends the prompts, settings and media references you provide to estimate or create images and videos.",
+    "Reads model options, quotes, generation status and final credit costs.",
+    "Can spend your credits without a separate confirmation within the limits of any automatic generation permissions you enable.",
+    "With file access, requests links to preview or download your generated images and videos."
+  ],
+  "worksWith": ["GenPlenty"],
+  "languages": ["English"],
+  "pricing": {
+    "model": "paid",
+    "billedBy": "provider"
+  }
+}
