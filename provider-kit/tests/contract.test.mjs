@@ -57,14 +57,23 @@ test('key: a wrong key is refused, and its text never comes back', async () => {
   await fails(client({ key: 'mock-key-wrong' }).chat(HI), 'invalid_key', { status: 401 });
   mock.mode = 'forbidden'; await fails(client().chat(HI), 'invalid_key', { status: 403 });
 });
-test('key: header sign-in sends only that header', async () => {
-  const other = await startMock({ authHeader: 'x-api-key' });
+for (const header of ['x-api-key', 'api-key']) test(`key: sends only ${header}`, async () => {
+  const other = await startMock({ authHeader: header });
   try {
-    const m = { ...manifest, api: { ...manifest.api, auth: { type: 'header', header: 'x-api-key', keyPageUrl: 'https://router.example/keys' } } };
+    const m = { ...manifest, api: { ...manifest.api, auth: { type: 'header', header, keyPageUrl: 'https://router.example/keys' } } };
     await createProviderClient({ manifest: m, key: GOOD_KEY, enabled: true, fetchImpl: other.fetchFor(m), timeouts }).chat(HI);
-    assert.equal(other.requests[0].headers['x-api-key'], GOOD_KEY);
+    assert.equal(other.requests[0].headers[header], GOOD_KEY);
     assert.equal(other.requests[0].headers.authorization, undefined);
   } finally { await other.close(); }
+});
+
+test('unknown or inconsistent authentication never reaches the network', async () => {
+  for (const auth of [null, { type: 'other' }, { type: 'header' }, { type: 'header', header: 'x-custom' }, { type: 'bearer', header: 'api-key' }]) {
+    const m = { ...manifest, api: { ...manifest.api, auth } };
+    let called = false;
+    await fails(client({ manifest: m, fetchImpl: async () => { called = true; } }).chat(HI), 'provider_rejected');
+    assert.equal(called, false);
+  }
 });
 
 test('streaming: text cut inside a character, comments, thinking and usage', async () => {

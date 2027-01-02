@@ -37,7 +37,13 @@ export function createProviderClient({ manifest, key, enabled = false, fetchImpl
     if (/[^\x21-\x7e]/.test(key)) throw new ProviderError('invalid_key');
     const url = new URL(`${manifest.api.baseUrl}${path}`);
     if (url.protocol !== 'https:' || url.host !== base.host) throw new ProviderError('provider_rejected');
-    const auth = manifest.api.auth.type === 'bearer' ? { Authorization: `Bearer ${key}` } : { [manifest.api.auth.header]: key };
+    // Match the provider schema even when the caller supplied an unvalidated manifest.
+    const { type, header } = manifest.api.auth ?? {};
+    let auth;
+    if (type === 'bearer' && header === undefined) auth = { Authorization: `Bearer ${key}` };
+    else if (type === 'header' && header === 'x-api-key') auth = { 'x-api-key': key };
+    else if (type === 'header' && header === 'api-key') auth = { 'api-key': key };
+    else throw new ProviderError('provider_rejected');
     let res;
     try {
       res = await fetchImpl(url.href, { ...init, headers: { Accept: 'application/json', ...init.headers, ...auth }, redirect: 'manual', signal });
