@@ -148,3 +148,18 @@ test('each account keeps the browser its owner signs in with',()=>{const {db,p,h
  for(const bad of ['Safari',{id:'Safari'},{id:'',name:'x'},{id:'x',name:'y',path:'/bin/sh'},{id:'x'.repeat(200),name:'y'}])assert.throws(()=>p.saveAccount({id:a.id,browser:bad}),code('invalid_input'));
  assert.throws(()=>createPlanner(db,'u1','agent:a',home).saveAccount({id:a.id,browser:safari}),code('owner_only'));
  assert.equal(p.saveSettings({openIn:'Google Chrome'}).openIn,'Google Chrome');assert.equal(p.saveSettings({view:'week'}).openIn,'Google Chrome');for(const bad of ['',5,null,'x'.repeat(200)])assert.throws(()=>p.saveSettings({openIn:bad}),code('invalid_input'));});
+
+test('X embed text only accepts a complete paragraph and never returns markup', async () => {
+  const { lookAtLink } = await import(P + '/src/link-check.js');
+  const check = html => lookAtLink('x', { handle: 'me' }, { body: 'Hello world' }, 'https://x.com/me/status/1',
+    oembed(200, { author_url: 'https://x.com/me', html }));
+  const ok = await check('<p lang="en">Hello<br/>world <a href="https://example.com/">link</a></p>');
+  assert.equal(ok.state, 'match');
+  assert.equal(ok.title, 'Hello world');
+  for (const html of ['<p>Hello <em>world</em></p>', '<p>Hello world', '<p>Hello <a>world</p>', '<p>Hello <<br>world</p>']) {
+    const result = await check(html);
+    assert.equal(result.state, 'account_only');
+    assert.equal(result.title, '');
+  }
+  assert.doesNotMatch((await check('<p>&lt;sample&gt; &amp; text</p>')).title, /[<>]/);
+});

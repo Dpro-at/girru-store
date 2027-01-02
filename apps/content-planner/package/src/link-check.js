@@ -9,8 +9,34 @@ const ASK = {
 };
 export const canCheck = platform => Object.hasOwn(ASK, platform);
 const plain = v => String(v ?? '').replace(/https?:\/\/\S+/g, ' ').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-const ENTITY = { amp: '&', lt: '<', gt: '>', quot: '"', nbsp: ' ', mdash: '—', '#39': "'" };
-const paragraph = html => (/<p[^>]*>([\s\S]*?)<\/p>/.exec(String(html ?? ''))?.[1] ?? '').replace(/<a[^>]*>[\s\S]*?<\/a>/g, ' ').replace(/<br\s*\/?>/g, ' ').replace(/<[^>]*>/g, '').replace(/&([a-z]+|#39);/g, (m, k) => ENTITY[k] ?? ' ');
+const ENTITY = { amp: '&', quot: '"', nbsp: ' ', mdash: '—', '#39': "'" };
+// Read only plain text, line breaks and links in the first embed paragraph.
+// An unexpected tag or broken structure leaves the text check to the owner.
+function paragraph(html) {
+  if (typeof html !== 'string') return '';
+  const start = /<p(?:\s[^<>]*)?>/i.exec(html);
+  if (!start) return '';
+  const parts = [];
+  let inLink = false, at = start.index + start[0].length;
+  while (at < html.length) {
+    const next = html.indexOf('<', at);
+    if (next < 0) return '';
+    if (!inLink) parts.push(html.slice(at, next));
+    const end = html.indexOf('>', next);
+    if (end < 0) return '';
+    const tag = html.slice(next + 1, end).trim().toLowerCase();
+    if (tag === '/p' && !inLink) {
+      return parts.join('').replace(/&([a-z]+|#39);/g, (_, k) => Object.hasOwn(ENTITY, k) ? ENTITY[k] : ' ')
+        .replace(/[<>]/g, ' ');
+    }
+    if (!inLink && /^a(?:\s[^<>]*)?$/.test(tag)) { inLink = true; parts.push(' '); }
+    else if (inLink && tag === '/a') inLink = false;
+    else if (/^br\s*\/?$/.test(tag)) parts.push(' ');
+    else return '';
+    at = end + 1;
+  }
+  return '';
+}
 const key = v => String(v ?? '').trim().replace(/^@/, '').toLowerCase();
 const lastPart = url => { try { return key(decodeURIComponent(new URL(url).pathname.split('/').filter(Boolean).pop() ?? '')); } catch { return ''; } };
 const alike = (a, b) => { const x = plain(a), y = plain(b); if (!x || !y) return null; const n = Math.min(40, x.length, y.length); return x.includes(y.slice(0, n)) || y.includes(x.slice(0, n)); };
