@@ -1,0 +1,27 @@
+{
+  "id": "infron-docs",
+  "kind": "mcp",
+  "name": "Infron Docs",
+  "summary": "Look up Infron API parameters, read routing examples and report problems in the documentation.",
+  "description": "For example, search for provider routing, then open the guide to check how order and allow_fallbacks interact. Add https://infronai.gitbook.io/docs/~gitbook/mcp as a remote Streamable HTTP connection. Searching and reading pages needs no account or API key. For lookup only, grant searchDocumentation and getPage. The optional askQuestion tool sends a question to GitBook for a synthesized answer. The sendFeedback tool submits a report to the documentation team. Review reports before sending, and keep API keys and private request data out of all inputs. This server cannot run inference or manage your account. The public documentation lists the endpoint at https://infron.ai/docs/llms.txt",
+  "icon": null,
+  "maker": "Infron",
+  "version": "1.0.0",
+  "updated": "2027-01-01",
+  "category": "developer",
+  "permissions": [
+    "Sends search terms and page addresses to infronai.gitbook.io to retrieve public documentation",
+    "Sends questions to GitBook when askQuestion is enabled",
+    "Submits documentation issues to the Infron docs team when sendFeedback is enabled"
+  ],
+  "worksWith": [
+    "GitBook",
+    "Infron"
+  ],
+  "languages": [
+    "English"
+  ],
+  "pricing": {
+    "model": "free"
+  }
+}
