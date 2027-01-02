@@ -4,7 +4,7 @@ import { plannerTools } from './src/tools.js';
 import { plannerHome } from './src/own-files.js';
 import { tellNews } from './src/news.js';
 export default {
-  id: 'content-planner', name: 'Content Planner', version: '0.1.2',
+  id: 'content-planner', name: 'Content Planner', version: '0.1.3',
   async register(api) {
     await api.runMigrations([fileURLToPath(new URL('./migrations/001_planner.sql', import.meta.url)), fileURLToPath(new URL('./migrations/002_told.sql', import.meta.url)), fileURLToPath(new URL('./migrations/003_browser.sql', import.meta.url))]);
     const home = plannerHome();
